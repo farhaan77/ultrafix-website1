@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import hero from '../assets/about-hero.png';
+import facility from '../assets/facility.png';
+import plaster from '../assets/about-hands.png';
+import blocks from '../assets/block-application.png';
+import tiles from '../assets/tile-application.png';
+import '../styles/content-pages.css';
+
+const values = [
+  { icon: 'gear', line1: 'Quality', line2: 'Focused' },
+  { icon: 'flask', line1: 'Technology', line2: 'Driven' },
+  { icon: 'users', line1: 'Customer', line2: 'Centric' },
+  { icon: 'shield', line1: 'Reliable &', line2: 'Consistent' },
+] as const;
+const solutions = [
+  { title: 'Repair', description: 'Construction solutions for concrete, blockwork and masonry.', image: blocks, alt: 'Gloved hands working with concrete blocks' },
+  { title: 'Fixing', description: 'Find a suitable adhesive for your tile and stone application.', image: tiles, alt: 'Gloved hands positioning a tile over notched adhesive' },
+  { title: 'Finishing', description: 'Bring a smooth, consistent finish to your wall surfaces.', image: plaster, alt: 'Gloved hands smoothing fresh wall plaster with a trowel' },
+];
+---
+<PageLayout
+  title="About Us | UltraFix"
+  description="Learn about UltraFix and our approach to construction chemical solutions for repair, fixing and finishing."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
+>
+  <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix silos and yellow safety railings at a construction chemicals facility" />
+
+  <section class="about-page-intro" aria-labelledby="about-intro-title">
+    <div class="container about-page-intro-grid">
+      <div class="about-page-facility" data-reveal>
+        <Image src={facility} alt="Stainless steel construction chemical mixing vessels, pipework and yellow safety railings, without people" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 44vw" format="webp" quality={87} loading="lazy" />
+      </div>
+      <div class="about-page-intro-copy" data-reveal>
+        <p class="eyebrow">ABOUT ULTRAFIX</p>
+        <h2 id="about-intro-title">A TRUSTED NAME IN<br /><span>CONSTRUCTION CHEMICALS</span></h2>
+        <p>UltraFix develops construction chemical solutions for repair, fixing and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
+        <p>We work to support stronger, safer and more durable spaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-page-values" aria-label="Our values">
+    <div class="container about-page-values-grid">
+      {values.map(value => <div class="about-page-value" data-reveal><Icon name={value.icon} size={55} /><h3>{value.line1}<br />{value.line2}</h3></div>)}
+    </div>
+  </section>
+
+  <section class="about-page-purpose" aria-label="Our purpose and approach">
+    <div class="container about-page-purpose-grid">
+      <div class="about-page-purpose-copy" data-reveal><span class="about-page-rule" aria-hidden="true"></span><h2>Our Purpose</h2><p>To deliver dependable construction solutions that repair, protect and enhance built spaces.</p></div>
+      <div class="about-page-purpose-copy" data-reveal><span class="about-page-rule" aria-hidden="true"></span><h2>Our Approach</h2><p>To provide the right products and practical guidance for correct product selection and application.</p></div>
+      <div class="about-page-purpose-image" data-reveal><Image src={tiles} alt="Close-up of gloved hands working with tile adhesive" widths={[400, 650, 900]} sizes="(max-width: 760px) 100vw, 30vw" format="webp" quality={85} loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="about-page-solutions" aria-labelledby="about-solutions-title">
+    <div class="container">
+      <div class="about-page-solutions-heading" data-reveal><p class="eyebrow">REPAIR. PROTECT. MAINTAIN.</p><h2 id="about-solutions-title">SOLUTIONS THAT BUILD <span>CONFIDENCE</span></h2></div>
+      <div class="about-page-solutions-grid">
+        {solutions.map(solution => <a class="about-page-solution" href="/products/" data-reveal><div class="about-page-solution-image"><Image src={solution.image} alt={solution.alt} widths={[400, 650, 900]} sizes="(max-width: 760px) 100vw, 33vw" format="webp" quality={85} loading="lazy" /></div><div class="about-page-solution-copy"><h3>{solution.title}</h3><p>{solution.description}</p><span class="about-page-solution-arrow"><Icon name="arrow" size={23} /></span></div></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="about-page-cta" aria-labelledby="about-cta-title">
+    <div class="container about-page-cta-inner"><h2 id="about-cta-title">Let's build stronger spaces.</h2><a class="button button-dark-outline" href="/contact/">Contact Our Team <Icon name="arrow" size={23} /></a></div>
+  </section>
+</PageLayout>

@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const home = path === '/';
+const products = path.startsWith('/products');
+const about = path.startsWith('/about');
+const contact = path.startsWith('/contact');
+---
+<header class="site-header" data-header data-menu-open="false">
+  <div class="container header-inner">
+    <Logo />
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+      <a class:list={['nav-link', { 'is-current': home }]} href="/" aria-current={home ? 'page' : undefined}>Home</a>
+      <details class="nav-products">
+        <summary class:list={['nav-link', { 'is-current': products }]}>Products <Icon name="chevron" size={13} /></summary>
+        <div class="nav-dropdown">
+          <a href="/products/" aria-current={path === '/products/' ? 'page' : undefined}>All Products <Icon name="arrow" size={16} /></a>
+          <a href="/products/#block-jointer">Block Jointer</a>
+          <a href="/products/#ready-mix-plaster">Ready Mix Plaster</a>
+          <a href="/products/#tile-stone-adhesives">Tile &amp; Stone Adhesives</a>
+        </div>
+      </details>
+      <a class:list={['nav-link', { 'is-current': about }]} href="/about/" aria-current={about ? 'page' : undefined}>About Us</a>
+      <a class:list={['nav-link', { 'is-current': contact }]} href="/contact/" aria-current={contact ? 'page' : undefined}>Contact Us</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-button search-toggle" type="button" aria-label="Search products" aria-haspopup="dialog" data-open-search><Icon name="search" size={23} /></button>
+      <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle><span></span><span></span></button>
+    </div>
+  </div>
+</header>

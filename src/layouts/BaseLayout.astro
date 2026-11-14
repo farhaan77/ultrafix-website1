@@ -1,0 +1,52 @@
+---
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-700-italic.css';
+import '@fontsource/barlow-condensed/latin-800-italic.css';
+import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2?url';
+import bodyFont from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import hero from '../assets/hero-scene.png';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; structuredData?: Record<string, unknown>; noindex?: boolean }
+const { title = 'UltraFix | Professional Construction Chemical Solutions', description = 'Explore UltraFix construction chemical solutions for repair, fixing and finishing. Block jointer, ready mix plaster, and tile and stone adhesives for stronger spaces.', structuredData, noindex = site.isPreview } = Astro.props;
+const isNotFound = ['/404', '/404/', '/404.html'].includes(Astro.url.pathname);
+const canonical = site.url && !isNotFound ? new URL(Astro.url.pathname, `${site.url}/`).href : undefined;
+const socialImage = site.url ? await getImage({ src: hero, width: 1200, format: 'jpg', quality: 82 }) : undefined;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, ...(site.url ? { url: site.url } : {}), ...(site.phone ? { telephone: site.phone } : {}), ...(site.email ? { email: site.email } : {}) },
+  ...(structuredData ? [structuredData] : []),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11191d" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={new URL(socialImage.src, `${site.url}/`).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={new URL(socialImage.src, `${site.url}/`).href} />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <noscript><style>.menu-toggle,.search-toggle{display:none!important}.primary-nav{visibility:visible!important;position:static!important;display:flex!important;transform:none!important;opacity:1!important;flex-wrap:wrap}.header-inner{flex-wrap:wrap}.nav-products .nav-dropdown{position:absolute}</style></noscript>
+  </head>
+  <body id="page-top"><a class="skip-link" href="#main-content">Skip to content</a><slot /><script>import '../scripts/home';</script></body>
+</html>

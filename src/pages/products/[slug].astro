@@ -1,0 +1,47 @@
+---
+import { Image, getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import CatalogueCard from '../../components/CatalogueCard.astro';
+import Icon from '../../components/Icon.astro';
+import { products, categories, enquiryLink, type Product } from '../../data/products';
+import { site } from '../../data/site';
+import applicationDetail from '../../assets/about-hands.png';
+import supportScene from '../../assets/products-hero.png';
+import blockSurface from '../../assets/block-application.png';
+export function getStaticPaths() { return products.map(product => ({ params: { slug: product.slug }, props: { product } })); }
+interface Props { product: Product }
+const { product } = Astro.props;
+const category = categories.find(item => item.id === product.categoryId)!;
+const related = product.related.map(slug => products.find(item => item.slug === slug)!).filter(Boolean);
+const images = await Promise.all([
+  { source: product.bag, alt: product.bagAlt, label: 'Product packaging' },
+  { source: product.photo, alt: product.photoAlt, label: 'Application detail' },
+  product.categoryId === 'ready-mix-plaster'
+    ? { source: blockSurface, alt: 'Gloved hands working with a concrete block surface', label: 'Substrate context' }
+    : { source: applicationDetail, alt: 'Hands applying and smoothing plaster with a trowel', label: 'Surface preparation' },
+].map(async image => ({ ...image, optimized: await getImage({ src: image.source, width: 900, format: 'webp', quality: 88 }) })));
+const schema = { '@context': 'https://schema.org', '@type': 'Product', name: `UltraFix ${product.name}`, description: product.summary, category: category.title, brand: { '@type': 'Brand', name: 'UltraFix' }, ...(site.url ? { url: `${site.url}/products/${product.slug}/`, image: new URL(images[0].optimized.src, `${site.url}/`).href } : {}) };
+const tabs = [{ id: 'overview', label: 'Overview' }, { id: 'features', label: 'Key Features' }, { id: 'applications', label: 'Applications' }, { id: 'technical', label: 'Technical Data' }, { id: 'packaging', label: 'Packaging' }];
+---
+<PageLayout title={`${product.name} | UltraFix`} description={product.summary} breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products/' }, { label: product.name }]} structuredData={schema}>
+  <div class="product-top-band" slot="hero" aria-hidden="true"></div>
+  <section class="container product-detail-hero" aria-labelledby="product-title">
+    <div class="product-gallery">
+      <div class="product-thumbnails" role="group" aria-label="Product images">{images.map((image, index) => <button class:list={['gallery-thumb', { 'is-active': index === 0 }]} aria-label={`View ${image.label.toLowerCase()}`} aria-pressed={index === 0 ? 'true' : 'false'} data-gallery-item data-gallery-src={image.optimized.src} data-gallery-alt={image.alt} data-gallery-width={image.optimized.attributes.width} data-gallery-height={image.optimized.attributes.height}><Image src={image.source} alt="" width={180} format="webp" quality={82} loading={index === 0 ? 'eager' : 'lazy'} /></button>)}</div>
+      <div class="product-main-visual"><img {...images[0].optimized.attributes} src={images[0].optimized.src} alt={product.bagAlt} fetchpriority="high" decoding="async" data-gallery-main /><p class="sr-only" data-gallery-status aria-live="polite">Product packaging</p></div>
+    </div>
+    <div class="product-detail-intro"><p class="product-category-label" data-hero-animate>{category.title}</p><h1 id="product-title" data-hero-animate>{product.displayPrefix}<br />{product.displayTitle}</h1><p class="product-detail-summary" data-hero-animate>{product.summary}</p><ul class="product-hero-features" data-hero-animate>{product.features.map(feature => <li><span><Icon name="check" size={18} /></span>{feature}</li>)}</ul><div class="product-hero-actions" data-hero-animate><a class="button button-yellow" href={enquiryLink(product.slug)}>Enquire About This Product <Icon name="arrow" size={22} /></a><a class="button button-outline" href={enquiryLink(product.slug, 'Technical support')}><Icon name="download" size={21} /> Request Technical Data Sheet</a></div><p class="product-document-note">Ask our team for current specifications and product documentation.</p></div>
+  </section>
+  <section class="container product-information" aria-label="Product information">
+    <div class="product-tabs" role="tablist" aria-label="Product information tabs">{tabs.map((tab, index) => <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} class:list={['product-tab', { 'is-active': index === 0 }]} data-product-tab={tab.id}>{tab.label}</button>)}</div>
+    <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" data-product-panel="overview"><h2>Product Overview</h2><p class="product-overview-copy">{product.description}</p><div class="application-guidance"><Image src={product.photo} alt={product.photoAlt} widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 45vw" format="webp" quality={86} loading="lazy" /><div><h3>Application Guidance</h3><ol><li><span>1</span><div><strong>Prepare the surface</strong><p>Confirm a clean, sound and suitable surface before application.</p></div></li><li><span>2</span><div><strong>Mix and apply</strong><p>Follow the current product instructions for preparation and application.</p></div></li><li><span>3</span><div><strong>Fix and finish</strong><p>Complete the work and follow the recommended finishing and curing guidance.</p></div></li></ol></div></div></div>
+    <div id="panel-features" role="tabpanel" aria-labelledby="tab-features" tabindex="0" data-product-panel="features" hidden><h2>Key Features</h2><ul class="information-feature-list">{product.features.map(feature => <li><Icon name="check" size={24} /><span>{feature}</span></li>)}</ul><p class="product-panel-note">Confirm product suitability for your specific surface and conditions with the UltraFix team.</p></div>
+    <div id="panel-applications" role="tabpanel" aria-labelledby="tab-applications" tabindex="0" data-product-panel="applications" hidden><h2>Applications</h2><ul class="information-feature-list">{product.applications.map(application => <li><Icon name="layers" size={24} /><span>{application}</span></li>)}</ul><p class="product-panel-note">Preparation, mixing, coverage and installation requirements should follow the current technical documentation.</p><a class="text-link" href={enquiryLink(product.slug, 'Technical support')}>Discuss Your Application <Icon name="arrow" size={22} /></a></div>
+    <div id="panel-technical" role="tabpanel" aria-labelledby="tab-technical" tabindex="0" data-product-panel="technical" hidden><h2>Technical Data</h2><p class="product-overview-copy">Get the current technical data sheet for product-specific values, surface suitability and application instructions.</p><dl class="technical-table"><div><dt>Product</dt><dd>{product.name}</dd></div><div><dt>Range</dt><dd>{category.title}</dd></div><div><dt>Technical documentation</dt><dd>Available on request</dd></div><div><dt>Application requirements</dt><dd>Confirm against the current technical data sheet</dd></div></dl><a class="button button-yellow" href={enquiryLink(product.slug, 'Technical support')}>Request Technical Data Sheet <Icon name="arrow" size={22} /></a></div>
+    <div id="panel-packaging" role="tabpanel" aria-labelledby="tab-packaging" tabindex="0" data-product-panel="packaging" hidden><h2>Packaging</h2><div class="packaging-panel"><Image src={product.bag} alt={product.bagAlt} width={300} format="webp" quality={88} loading="lazy" /><div><h3>Plan your product requirements.</h3><p>Ask our team about current pack sizes, availability, storage guidance and the quantity suited to your project.</p><a class="text-link" href={enquiryLink(product.slug)}>Enquire About Packaging <Icon name="arrow" size={22} /></a></div></div></div>
+    <noscript><style>[data-product-panel][hidden]{display:block!important;margin-top:35px}.product-tabs{display:none}</style></noscript>
+  </section>
+  <section class="container product-support" data-reveal><Image src={supportScene} alt="Construction framework" width={1000} format="webp" quality={80} loading="lazy" /><div><h2>Planning your application?</h2><p>Ask our team for product suitability, packaging and technical documentation.</p><a class="text-link" href={enquiryLink(product.slug, 'Technical support')}>Request Technical Support <Icon name="arrow" size={23} /></a></div></section>
+  <section class="container related-products" aria-labelledby="related-title"><div class="section-heading" data-reveal><h2 id="related-title">Explore <span>Related Products</span></h2></div><div class="related-grid">{related.map(item => <CatalogueCard product={item} />)}</div></section>
+</PageLayout>
+<script>import '../../scripts/product';</script>

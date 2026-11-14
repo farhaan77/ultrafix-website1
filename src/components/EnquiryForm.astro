@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+import { products } from '../data/products';
+import Icon from './Icon.astro';
+interface Props { id?: string }
+const { id = 'enquiry-form' } = Astro.props;
+const preview = !site.enquiryEndpoint;
+---
+<div class="enquiry-widget" data-enquiry-widget>
+  <div data-enquiry-form-view>
+    <form class="enquiry-form" id={id} method="post" action={site.enquiryEndpoint || undefined} data-enquiry-form data-endpoint={site.enquiryEndpoint} data-preview-mode={preview ? 'true' : 'false'}>
+      <div class="form-grid">
+        <label for={`${id}-name`}><span>Your Name <b aria-hidden="true">*</b></span><input id={`${id}-name`} name="name" autocomplete="name" maxlength="100" required /></label>
+        <label for={`${id}-phone`}><span>Phone Number</span><input id={`${id}-phone`} type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+      </div>
+      <div class="form-grid">
+        <label for={`${id}-email`}><span>Email Address <b aria-hidden="true">*</b></span><input id={`${id}-email`} type="email" name="email" autocomplete="email" maxlength="180" required /></label>
+        <label for={`${id}-type`}><span>Enquiry Type</span><select id={`${id}-type`} name="enquiryType"><option>Product enquiry</option><option>Technical support</option><option>Project assistance</option><option>General enquiry</option></select></label>
+      </div>
+      <label for={`${id}-product`}><span>Product of Interest</span><select id={`${id}-product`} name="product"><option value="">Help me choose a product</option>{products.map(product => <option value={product.slug}>{product.name}</option>)}</select></label>
+      <label for={`${id}-message`}><span>Your Message <b aria-hidden="true">*</b></span><textarea id={`${id}-message`} name="message" rows="5" maxlength="2000" placeholder="Tell us about your surface, application and project…" required></textarea></label>
+      <div class="form-honeypot" aria-hidden="true"><label for={`${id}-website`}>Leave this field empty<input id={`${id}-website`} name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="form-required">Fields marked * are required.</p>
+      {preview && <p class="form-note">Client preview: enquiries are not sent. You can preview your message below.</p>}
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      <button class="button button-yellow form-submit" type="submit" data-form-submit disabled><span data-submit-label>{preview ? 'Preview Enquiry' : 'Submit Enquiry'}</span><Icon name="arrow" size={22} /></button>
+      <noscript><p class="form-note">Please enable JavaScript to use this enquiry form.</p></noscript>
+    </form>
+  </div>
+  <div class="enquiry-result" data-enquiry-preview hidden>
+    <span class="preview-check"><Icon name="check" size={29} /></span>
+    <h3 tabindex="-1" data-result-title>Your enquiry preview</h3>
+    <p class="dialog-intro" data-result-message>This is a preview. No message has been sent.</p>
+    <dl class="enquiry-summary"><div><dt>Name</dt><dd data-preview-name></dd></div><div><dt>Email</dt><dd data-preview-email></dd></div><div><dt>Phone</dt><dd data-preview-phone></dd></div><div><dt>Enquiry</dt><dd data-preview-enquiryType></dd></div><div><dt>Product</dt><dd data-preview-product></dd></div><div><dt>Message</dt><dd data-preview-message></dd></div></dl>
+    <button class="button button-outline" type="button" data-edit-enquiry>Edit Enquiry <Icon name="arrow" size={20} /></button>
+  </div>
+</div>
+<script>import '../scripts/enquiry';</script>

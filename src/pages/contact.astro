@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import hero from '../assets/contact-hero.png';
+import blockBag from '../assets/block-bag.png';
+import plasterBag from '../assets/plaster-bag.png';
+import adhesiveBags from '../assets/adhesive-bags.png';
+import '../styles/content-pages.css';
+---
+<PageLayout
+  title="Contact Us | UltraFix"
+  description="Contact UltraFix for product enquiries, technical information and support with your construction chemical application."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]}
+>
+  <PageHero slot="hero" title="Contact Us" description="Product enquiries, technical support and project assistance." image={hero} imageAlt="Customer support headset resting on a desk" />
+
+  <section class="contact-page-main" aria-labelledby="contact-page-title">
+    <div class="container contact-page-main-grid">
+      <div class="contact-page-intro" data-reveal>
+        <p class="eyebrow">HERE TO HELP</p>
+        <h2 id="contact-page-title">LET'S TALK ABOUT<br />YOUR <span>PROJECT</span></h2>
+        <p class="contact-page-intro-text">Tell us what you're working on. Our team can help you choose a suitable UltraFix solution.</p>
+        <div class="contact-page-details">
+          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="phone" size={37} /></span><div><h3>Call Us</h3>{site.phone ? <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a> : <p>[Phone number]</p>}</div></div>
+          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="mail" size={37} /></span><div><h3>Email Us</h3>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <p>[Email address]</p>}</div></div>
+          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="pin" size={37} /></span><div><h3>Visit Us</h3><p>{site.address || '[Company address]'}</p></div></div>
+        </div>
+        {(!site.phone || !site.email || !site.address) && <p class="contact-page-placeholder-note">Contact details to be confirmed.</p>}
+      </div>
+      <div class="contact-page-form-card" id="enquiry" data-reveal>
+        <h2>Send Us a Message</h2>
+        <EnquiryForm id="contact-enquiry" />
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-page-location" aria-label="Location and product support">
+    <div class="container contact-page-location-grid">
+      <div class="contact-page-map" data-reveal>
+        <div class="contact-page-map-art" aria-hidden="true"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice"><rect width="600" height="500" fill="#e9eae8"/><g fill="#dfe1de"><path d="m18 25 95-20 34 84-97 33Z"/><path d="m187 20 100 0-12 79-71 26Z"/><path d="m345 30 87-25 50 80-110 45Z"/><path d="m50 210 117-28 20 103-101 34Z"/><path d="m248 187 105 8 6 94-117 13Z"/><path d="m448 178 98-11 29 102-105 36Z"/><path d="m19 382 116-26 37 102-129 37Z"/><path d="m239 366 108-24 30 104-115 28Z"/><path d="m452 375 130-22 33 105-142 38Z"/></g><g stroke="#fff" stroke-width="16" fill="none"><path d="M-30 172 620 11M-20 367 629 180M-25 540 625 343M110-35 278 540M310-35 466 540M508-35 647 440M-30 98 510 540M99-40 625 360"/></g><g stroke="#f9faf8" stroke-width="7" fill="none"><path d="M-20 249 620 63M-10 438 625 257M29-35 186 535M411-35 566 540"/></g></svg></div>
+        <div class="contact-page-map-marker" aria-hidden="true"><svg viewBox="0 0 64 82" fill="none"><path d="M32 1C14.9 1 1 14.7 1 31.6 1 54.5 32 81 32 81s31-26.5 31-49.4C63 14.7 49.1 1 32 1Z" fill="#ffc400"/><circle cx="32" cy="31" r="12" fill="#fff"/></svg></div>
+        <div class="contact-page-map-label">{site.mapUrl ? <><span>{site.address || 'Find UltraFix'}</span><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open Map <Icon name="arrow" size={17} /></a></> : <p>Location map — address to be confirmed</p>}</div>
+      </div>
+      <aside class="contact-page-support" data-reveal>
+        <p class="eyebrow">THE RIGHT SOLUTION STARTS HERE</p>
+        <h2>Need product<br /><span>guidance?</span></h2>
+        <p>Share your surface, application and project requirements.</p>
+        <ul class="contact-page-support-list"><li><Icon name="layers" size={30} /><span>Product Selection</span></li><li><Icon name="flask" size={30} /><span>Application Support</span></li><li><Icon name="building" size={30} /><span>Project Enquiries</span></li></ul>
+        <div class="contact-page-pack-row" aria-label="UltraFix construction chemical range"><Image src={blockBag} alt="UltraFix Block Jointer" width={150} format="webp" quality={87} loading="lazy" /><Image src={plasterBag} alt="UltraFix Ready Mix Plaster" width={150} format="webp" quality={87} loading="lazy" /><Image src={adhesiveBags} alt="UltraFix T-01, T-02 and T-03 tile adhesive bags" width={420} format="webp" quality={88} loading="lazy" /></div>
+      </aside>
+    </div>
+  </section>
+</PageLayout>

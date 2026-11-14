@@ -1,0 +1,15 @@
+---
+import { categories, products } from '../data/products';
+import Icon from './Icon.astro';
+---
+<dialog id="search-dialog" class="site-dialog search-dialog" aria-labelledby="search-title">
+  <div class="dialog-top"><p class="eyebrow">THE ULTRAFIX RANGE</p><button class="icon-button dialog-close" aria-label="Close product search" data-close-dialog><Icon name="close" /></button></div>
+  <h2 id="search-title">Find your <span>solution.</span></h2>
+  <label class="sr-only" for="product-search">Search products</label>
+  <div class="search-field"><Icon name="search" /><input id="product-search" type="search" placeholder="Try tile adhesive, plaster or block…" autocomplete="off" /></div>
+  <p class="search-status" data-search-status aria-live="polite">Explore all {products.length} products</p>
+  <div class="search-results">
+    {products.map(product => <a class="search-result" href={`/products/${product.slug}/`} data-search-result data-search-text={`${product.name} ${product.summary} ${categories.find(c => c.id === product.categoryId)?.title}`.toLowerCase()}><span><strong>{product.name}</strong><small>{categories.find(c => c.id === product.categoryId)?.title}</small></span><Icon name="arrow" size={23} /></a>)}
+  </div>
+  <p class="no-results" data-no-results hidden>No products found. Try “tile”, “plaster” or “block”.</p>
+</dialog>

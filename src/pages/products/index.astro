@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CatalogueCard from '../../components/CatalogueCard.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, products } from '../../data/products';
+import banner from '../../assets/products-hero.png';
+---
+<PageLayout title="Our Products | UltraFix" description="Explore UltraFix Block Jointer, Ready Mix Plaster, and tile and stone adhesives. Find product information and application guidance." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]}>
+  <PageHero slot="hero" title="Our Products" description="Construction chemical solutions for repair, fixing and finishing." image={banner} imageAlt="Construction framework and tower crane with yellow safety railings" />
+  <section class="container catalogue-categories" aria-labelledby="category-title">
+    <div class="section-heading" data-reveal><p class="eyebrow">OUR PRODUCT RANGE</p><h2 id="category-title">FIND THE RIGHT <span>SOLUTION</span></h2><p>Explore our construction chemical range by application.</p></div>
+    <div class="category-grid">{categories.map(category => <article class="category-tile" id={category.id} data-reveal><a href={`?category=${category.id}#product-range`} class="category-tile-visual" data-select-category={category.id} aria-label={`Explore ${category.title}`}><Image src={category.bag} alt={category.bagAlt} widths={[400, 640, 900]} sizes="(max-width: 760px) 75vw, 350px" format="webp" quality={89} loading="lazy" /></a><div class="category-tile-copy"><h3>{category.title}</h3><p>{category.shortDescription}</p><a class="button button-yellow" href={`?category=${category.id}#product-range`} data-select-category={category.id}>Explore Range <Icon name="arrow" size={20} /></a></div></article>)}</div>
+  </section>
+  <section class="catalogue-range" id="product-range" aria-labelledby="range-heading">
+    <div class="container"><div class="section-heading" data-reveal><p class="eyebrow">PRODUCT INFORMATION</p><h2 id="range-heading">EXPLORE OUR <span>PRODUCTS</span></h2></div>
+      <div class="catalogue-toolbar"><div class="catalogue-filters" role="group" aria-label="Filter products by range"><button class="filter-chip is-active" type="button" data-product-filter="all" aria-pressed="true">All Products</button>{categories.map(category => <button class="filter-chip" type="button" data-product-filter={category.id} aria-pressed="false">{category.title}</button>)}</div><p data-product-count aria-live="polite">{products.length} products shown</p></div>
+      <div class="catalogue-grid">{products.map(product => <CatalogueCard product={product} />)}</div>
+    </div>
+  </section>
+  <section class="interior-cta"><div class="container"><h2>Not sure which product to choose?</h2><a class="button button-yellow" href="/contact/#enquiry">Talk to Our Team <Icon name="arrow" size={22} /></a></div></section>
+</PageLayout>
+<script>import '../../scripts/catalogue';</script>

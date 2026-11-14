@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Dialogs from '../components/Dialogs.astro';
+import { categories } from '../data/products';
+import hero from '../assets/hero-scene.png';
+import about from '../assets/about-hands.png';
+const benefits = [
+  { icon: 'clock', line1: 'Long-Lasting', line2: 'Performance' },
+  { icon: 'layers', line1: 'High', line2: 'Bond Strength' },
+  { icon: 'drop', line1: 'Water &', line2: 'Weather Resistant' },
+  { icon: 'weight', line1: 'Heavy-Duty', line2: 'Applications' },
+  { icon: 'leaf', line1: 'Low', line2: 'Maintenance' },
+] as const;
+---
+<BaseLayout>
+  <div id="home"></div>
+  <Header />
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <Image src={hero} alt="UltraFix Block Jointer, Ready Mix Plaster and three tile adhesives on a concrete plinth beside a gloved hand applying tile adhesive" widths={[640, 960, 1440, 1920]} sizes="100vw" format="webp" quality={88} loading="eager" fetchpriority="high" class="hero-image" />
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-geometric" aria-hidden="true"><span></span><span></span></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-hero-animate>PROFESSIONAL SOLUTIONS FOR</p>
+          <h1 id="hero-title" data-hero-animate>REPAIR &amp;<br /><span>MAINTENANCE</span></h1>
+          <p class="hero-description" data-hero-animate>High-performance construction chemicals for<br class="desktop-break" /> strong, durable and long-lasting spaces.</p>
+          <div class="hero-pillars" data-hero-animate><div><Icon name="layers" size={43} /><span>REPAIR</span></div><div><Icon name="shield" size={43} /><span>PROTECT</span></div><div><Icon name="gear" size={43} /><span>MAINTAIN</span></div></div>
+          <a class="button button-yellow hero-button" href="#products" data-hero-animate>Explore Our Products <Icon name="arrow" size={24} /></a>
+        </div>
+      </div>
+      <span class="hero-edge-accent" aria-hidden="true"></span>
+    </section>
+
+    <section class="benefit-strip" aria-label="The UltraFix advantage">
+      <div class="container benefit-grid">{benefits.map(benefit => <div class="benefit"><Icon name={benefit.icon} size={44} /><p>{benefit.line1}<br />{benefit.line2}</p></div>)}</div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="about-photo-wrap"><Image src={about} alt="Only gloved hands using a steel trowel to smooth plaster on a wall" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 47vw" format="webp" quality={86} loading="lazy" class="about-photo" /></div>
+      <div class="about-wireframe" aria-hidden="true"><svg viewBox="0 0 320 440" fill="none" stroke="currentColor" stroke-width=".7"><path d="M45 440V216l51-31v255m0-255 50 31v224M45 216l51 30 50-30m-50-31v61M173 440V82l61-38 61 38v358M173 82l61 38 61-38m-61-38v396M173 132l61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38M15 440V320l34-20m94 140V316l31-18"/><path d="M192 70v370m21-382v382m42-382v382m20-370v370M63 205v235m65-235v235"/></svg></div>
+      <div class="container about-container"><div class="about-copy" data-reveal><p class="eyebrow">ABOUT ULTRAFIX</p><h2 id="about-title">BUILT FOR<br /><span>STRONGER SPACES</span></h2><p>UltraFix delivers reliable construction chemical solutions for the repair, fixing and finishing of modern spaces.</p><p class="about-secondary">From the first bond to the final finish, build with confidence.</p><a class="button button-outline" href="/about/">Know More About Us <Icon name="arrow" size={22} /></a></div></div>
+      <span class="about-yellow-corner" aria-hidden="true"></span>
+    </section>
+
+    <section class="products-section" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-heading" data-reveal><p class="eyebrow">OUR PRODUCT RANGE</p><h2 id="products-title">SOLUTIONS FOR <span>EVERY SURFACE</span></h2><p>Purpose-built solutions for repair, fixing and finishing.</p></div>
+        <div class="product-grid">{categories.map((category, index) => <ProductCard category={category} index={index} />)}</div>
+        <div class="approach-note" id="our-approach" data-reveal><span class="approach-icon"><Icon name="shield" size={28} /></span><p><strong>The right product. The right application.</strong><span>Our focus is dependable performance, practical guidance and stronger spaces.</span></p><a class="text-link" href="/contact/#enquiry">Find Your Solution <Icon name="arrow" size={22} /></a></div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner"><h2 id="contact-title" data-reveal>Need the right<br />construction chemical solution?</h2><div class="contact-action" data-reveal><p>Get guidance on product selection<br />and application.</p><a class="button button-dark-outline" href="/contact/#enquiry">Contact Our Team <Icon name="arrow" size={23} /></a></div></div>
+    </section>
+  </main>
+  <Footer />
+  <Dialogs />
+</BaseLayout>

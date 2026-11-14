@@ -1,0 +1,5 @@
+---
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+---
+<a href="/" class:list={['wordmark', { 'wordmark-footer': footer }]} aria-label="UltraFix home">UltraFix<span aria-hidden="true">™</span></a>

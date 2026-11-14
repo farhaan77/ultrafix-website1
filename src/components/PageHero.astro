@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { title: string; description: string; image: ImageMetadata; imageAlt: string }
+const { title, description, image, imageAlt } = Astro.props;
+---
+<section class="page-hero" aria-labelledby="page-title">
+  <Image src={image} alt={imageAlt} widths={[640, 960, 1440, 1920]} sizes="100vw" format="webp" quality={86} loading="eager" fetchpriority="high" class="page-hero-image" />
+  <div class="page-hero-shade" aria-hidden="true"></div>
+  <div class="container page-hero-content"><h1 id="page-title" data-hero-animate>{title}</h1><p data-hero-animate>{description}</p></div>
+  <span class="page-hero-accent" aria-hidden="true"></span>
+</section>
