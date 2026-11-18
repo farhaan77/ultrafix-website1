@@ -10,10 +10,10 @@ import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-lat
 import bodyFont from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
-import hero from '../assets/hero-scene.png';
+import hero from '../assets/hero-background.png';
 import { site } from '../data/site';
 interface Props { title?: string; description?: string; structuredData?: Record<string, unknown>; noindex?: boolean }
-const { title = 'UltraFix | Professional Construction Chemical Solutions', description = 'Explore UltraFix construction chemical solutions for repair, fixing and finishing. Block jointer, ready mix plaster, and tile and stone adhesives for stronger spaces.', structuredData, noindex = site.isPreview } = Astro.props;
+const { title = 'UltraFix | Stronger Bonds. Better Builds.', description = 'Explore UltraFix construction chemical solutions for building, bonding and finishing. Block jointer, ready mix plaster, and tile and stone adhesives for stronger spaces.', structuredData, noindex = site.isPreview } = Astro.props;
 const isNotFound = ['/404', '/404/', '/404.html'].includes(Astro.url.pathname);
 const canonical = site.url && !isNotFound ? new URL(Astro.url.pathname, `${site.url}/`).href : undefined;
 const socialImage = site.url ? await getImage({ src: hero, width: 1200, format: 'jpg', quality: 82 }) : undefined;

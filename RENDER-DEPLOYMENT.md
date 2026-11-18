@@ -34,7 +34,7 @@ Use one setup method for this website; there is no need to create both services.
 
 ## Client-preview behavior
 
-- All pages, product filters, galleries, tabs, search and animations are included.
+- All pages, product filters, galleries, section links, expandable application guides, search and animations are included.
 - Business phone, email and address remain placeholders.
 - Enquiries stay in preview mode and are not sent.
 - The preview is excluded from search indexing with metadata and robots rules. This is a shareable website, not a password-protected service.

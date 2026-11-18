@@ -1,14 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
+import ProductPack from '../components/ProductPack.astro';
+import { allProductPackaging } from '../data/products';
 import { site } from '../data/site';
 import hero from '../assets/contact-hero.png';
-import blockBag from '../assets/block-bag.png';
-import plasterBag from '../assets/plaster-bag.png';
-import adhesiveBags from '../assets/adhesive-bags.png';
 import '../styles/content-pages.css';
 ---
 <PageLayout
@@ -50,7 +48,7 @@ import '../styles/content-pages.css';
         <h2>Need product<br /><span>guidance?</span></h2>
         <p>Share your surface, application and project requirements.</p>
         <ul class="contact-page-support-list"><li><Icon name="layers" size={30} /><span>Product Selection</span></li><li><Icon name="flask" size={30} /><span>Application Support</span></li><li><Icon name="building" size={30} /><span>Project Enquiries</span></li></ul>
-        <div class="contact-page-pack-row" aria-label="UltraFix construction chemical range"><Image src={blockBag} alt="UltraFix Block Jointer" width={150} format="webp" quality={87} loading="lazy" /><Image src={plasterBag} alt="UltraFix Ready Mix Plaster" width={150} format="webp" quality={87} loading="lazy" /><Image src={adhesiveBags} alt="UltraFix T-01, T-02 and T-03 tile adhesive bags" width={420} format="webp" quality={88} loading="lazy" /></div>
+        <div class="contact-page-pack-row" aria-label="UltraFix construction chemical range"><ProductPack images={allProductPackaging} sizes="(max-width: 760px) 16vw, 85px" /></div>
       </aside>
     </div>
   </section>

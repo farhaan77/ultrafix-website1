@@ -1,17 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CatalogueCard from '../../components/CatalogueCard.astro';
+import ProductPack from '../../components/ProductPack.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, products } from '../../data/products';
 import banner from '../../assets/products-hero.png';
 ---
 <PageLayout title="Our Products | UltraFix" description="Explore UltraFix Block Jointer, Ready Mix Plaster, and tile and stone adhesives. Find product information and application guidance." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]}>
-  <PageHero slot="hero" title="Our Products" description="Construction chemical solutions for repair, fixing and finishing." image={banner} imageAlt="Construction framework and tower crane with yellow safety railings" />
+  <PageHero slot="hero" title="Our Products" description="Construction chemical solutions for building, bonding and finishing." image={banner} imageAlt="Construction framework and tower crane with yellow safety railings" />
   <section class="container catalogue-categories" aria-labelledby="category-title">
     <div class="section-heading" data-reveal><p class="eyebrow">OUR PRODUCT RANGE</p><h2 id="category-title">FIND THE RIGHT <span>SOLUTION</span></h2><p>Explore our construction chemical range by application.</p></div>
-    <div class="category-grid">{categories.map(category => <article class="category-tile" id={category.id} data-reveal><a href={`?category=${category.id}#product-range`} class="category-tile-visual" data-select-category={category.id} aria-label={`Explore ${category.title}`}><Image src={category.bag} alt={category.bagAlt} widths={[400, 640, 900]} sizes="(max-width: 760px) 75vw, 350px" format="webp" quality={89} loading="lazy" /></a><div class="category-tile-copy"><h3>{category.title}</h3><p>{category.shortDescription}</p><a class="button button-yellow" href={`?category=${category.id}#product-range`} data-select-category={category.id}>Explore Range <Icon name="arrow" size={20} /></a></div></article>)}</div>
+    <div class="category-grid">{categories.map(category => <article class="category-tile" id={category.id} data-reveal><a href={`?category=${category.id}#product-range`} class="category-tile-visual" data-select-category={category.id} aria-label={`Explore ${category.title}`}><ProductPack images={category.packs} sizes={category.packs.length === 1 ? '(max-width: 760px) 50vw, 240px' : '(max-width: 760px) 23vw, 120px'} /></a><div class="category-tile-copy"><h3>{category.title}</h3><p>{category.shortDescription}</p><a class="button button-yellow" href={`?category=${category.id}#product-range`} data-select-category={category.id}>Explore Range <Icon name="arrow" size={20} /></a></div></article>)}</div>
   </section>
   <section class="catalogue-range" id="product-range" aria-labelledby="range-heading">
     <div class="container"><div class="section-heading" data-reveal><p class="eyebrow">PRODUCT INFORMATION</p><h2 id="range-heading">EXPLORE OUR <span>PRODUCTS</span></h2></div>

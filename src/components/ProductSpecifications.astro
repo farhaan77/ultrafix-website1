@@ -1,0 +1,18 @@
+---
+import type { ProductSpecification } from '../data/product-details';
+interface Props { title: string; rows: ProductSpecification[] }
+const { title, rows } = Astro.props;
+---
+<div class="detail-spec-group">
+  <h3>{title}</h3>
+  <table class="detail-spec-table">
+    <caption class="sr-only">{title}</caption>
+    <thead><tr><th scope="col">Property</th><th scope="col">Specification</th></tr></thead>
+    <tbody>{rows.map(row => (
+      <tr>
+        <th scope="row">{row.label}</th>
+        <td><span class="detail-spec-value">{row.value}</span>{row.note && !row.confirm && <small>{row.note}</small>}</td>
+      </tr>
+    ))}</tbody>
+  </table>
+</div>

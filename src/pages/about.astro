@@ -17,14 +17,14 @@ const values = [
   { icon: 'shield', line1: 'Reliable &', line2: 'Consistent' },
 ] as const;
 const solutions = [
-  { title: 'Repair', description: 'Construction solutions for concrete, blockwork and masonry.', image: blocks, alt: 'Gloved hands working with concrete blocks' },
-  { title: 'Fixing', description: 'Find a suitable adhesive for your tile and stone application.', image: tiles, alt: 'Gloved hands positioning a tile over notched adhesive' },
+  { title: 'Building', description: 'Construction solutions for concrete, blockwork and masonry.', image: blocks, alt: 'Gloved hands working with concrete blocks' },
+  { title: 'Bonding', description: 'Find a suitable adhesive for your tile and stone application.', image: tiles, alt: 'Gloved hands positioning a tile over notched adhesive' },
   { title: 'Finishing', description: 'Bring a smooth, consistent finish to your wall surfaces.', image: plaster, alt: 'Gloved hands smoothing fresh wall plaster with a trowel' },
 ];
 ---
 <PageLayout
   title="About Us | UltraFix"
-  description="Learn about UltraFix and our approach to construction chemical solutions for repair, fixing and finishing."
+  description="Learn about UltraFix and our approach to construction chemical solutions for building, bonding and finishing."
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
 >
   <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix silos and yellow safety railings at a construction chemicals facility" />
@@ -37,7 +37,7 @@ const solutions = [
       <div class="about-page-intro-copy" data-reveal>
         <p class="eyebrow">ABOUT ULTRAFIX</p>
         <h2 id="about-intro-title">A TRUSTED NAME IN<br /><span>CONSTRUCTION CHEMICALS</span></h2>
-        <p>UltraFix develops construction chemical solutions for repair, fixing and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
+        <p>UltraFix develops construction chemical solutions for building, bonding and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
         <p>We work to support stronger, safer and more durable spaces.</p>
       </div>
     </div>
@@ -51,7 +51,7 @@ const solutions = [
 
   <section class="about-page-purpose" aria-label="Our purpose and approach">
     <div class="container about-page-purpose-grid">
-      <div class="about-page-purpose-copy" data-reveal><span class="about-page-rule" aria-hidden="true"></span><h2>Our Purpose</h2><p>To deliver dependable construction solutions that repair, protect and enhance built spaces.</p></div>
+      <div class="about-page-purpose-copy" data-reveal><span class="about-page-rule" aria-hidden="true"></span><h2>Our Purpose</h2><p>To help build stronger, more durable spaces through dependable construction solutions.</p></div>
       <div class="about-page-purpose-copy" data-reveal><span class="about-page-rule" aria-hidden="true"></span><h2>Our Approach</h2><p>To provide the right products and practical guidance for correct product selection and application.</p></div>
       <div class="about-page-purpose-image" data-reveal><Image src={tiles} alt="Close-up of gloved hands working with tile adhesive" widths={[400, 650, 900]} sizes="(max-width: 760px) 100vw, 30vw" format="webp" quality={85} loading="lazy" /></div>
     </div>
@@ -59,7 +59,7 @@ const solutions = [
 
   <section class="about-page-solutions" aria-labelledby="about-solutions-title">
     <div class="container">
-      <div class="about-page-solutions-heading" data-reveal><p class="eyebrow">REPAIR. PROTECT. MAINTAIN.</p><h2 id="about-solutions-title">SOLUTIONS THAT BUILD <span>CONFIDENCE</span></h2></div>
+      <div class="about-page-solutions-heading" data-reveal><p class="eyebrow">STRONGER BONDS. BETTER BUILDS.</p><h2 id="about-solutions-title">SOLUTIONS THAT BUILD <span>CONFIDENCE</span></h2></div>
       <div class="about-page-solutions-grid">
         {solutions.map(solution => <a class="about-page-solution" href="/products/" data-reveal><div class="about-page-solution-image"><Image src={solution.image} alt={solution.alt} widths={[400, 650, 900]} sizes="(max-width: 760px) 100vw, 33vw" format="webp" quality={85} loading="lazy" /></div><div class="about-page-solution-copy"><h3>{solution.title}</h3><p>{solution.description}</p><span class="about-page-solution-arrow"><Icon name="arrow" size={23} /></span></div></a>)}
       </div>

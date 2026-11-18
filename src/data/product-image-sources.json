@@ -1,0 +1,119 @@
+{
+  "updated": "2026-11-18",
+  "product_images": [
+    {
+      "source": "G:\\Clients\\UltraFix\\Product Images\\block jointer.png",
+      "source_sha256": "7f1831c58201d721e7acf39d85b2724b8653e6b83fd9555a604537f63cc8f8b7",
+      "asset": "src/assets/block-bag.png",
+      "source_size": [
+        4000,
+        3000
+      ],
+      "crop": [
+        1245,
+        450,
+        2744,
+        2703
+      ],
+      "asset_size": [
+        1499,
+        2253
+      ],
+      "asset_sha256": "44a8cc6488f3e2edb9a14e17d9ca79dd157ed6d40ff5aa917825c721eb4673ed",
+      "processing": "Trim transparent canvas only, retaining all visible RGBA pixels and 12 px transparent padding"
+    },
+    {
+      "source": "G:\\Clients\\UltraFix\\Product Images\\ready mix plaster.png",
+      "source_sha256": "146d3a2ca43ab3d3603033a7f3ece58a04afea80b33acf6137fd048bdebf2631",
+      "asset": "src/assets/plaster-bag.png",
+      "source_size": [
+        4000,
+        3000
+      ],
+      "crop": [
+        1245,
+        450,
+        2744,
+        2703
+      ],
+      "asset_size": [
+        1499,
+        2253
+      ],
+      "asset_sha256": "cfaea9e8d9e45c5655e13bf4beae53b49748ba7c3ffe02c629c4bb3f5455922d",
+      "processing": "Trim transparent canvas only, retaining all visible RGBA pixels and 12 px transparent padding"
+    },
+    {
+      "source": "G:\\Clients\\UltraFix\\Product Images\\new construction tile adhesive - T1.png",
+      "source_sha256": "92718572d98d252e540ffcf30cd42dc5ef06ac2957047844d42db9b401377298",
+      "asset": "src/assets/t01-bag.png",
+      "source_size": [
+        4000,
+        3000
+      ],
+      "crop": [
+        1245,
+        450,
+        2744,
+        2703
+      ],
+      "asset_size": [
+        1499,
+        2253
+      ],
+      "asset_sha256": "f4135b2fdc0866f90c0f47c5df4d3628ae96d354fb92331e4044370f6dc95995",
+      "processing": "Trim transparent canvas only, retaining all visible RGBA pixels and 12 px transparent padding"
+    },
+    {
+      "source": "G:\\Clients\\UltraFix\\Product Images\\non skid adhesive - T2.png",
+      "source_sha256": "7765ae510437328f13b209853ba1a6dcd35e49e03f03a400e555b14b1ae4c7f7",
+      "asset": "src/assets/t02-bag.png",
+      "source_size": [
+        4000,
+        3000
+      ],
+      "crop": [
+        1245,
+        450,
+        2744,
+        2703
+      ],
+      "asset_size": [
+        1499,
+        2253
+      ],
+      "asset_sha256": "1b21edc783b5390dcb26659b0ab32c77e1236ce168b436c4f97aaa7c83d6c790",
+      "processing": "Trim transparent canvas only, retaining all visible RGBA pixels and 12 px transparent padding"
+    },
+    {
+      "source": "G:\\Clients\\UltraFix\\Product Images\\stone tile adhesuv - T3.png",
+      "source_sha256": "938f240e0c5767a6351d4f69edee9f6b27c9333e7a3e2c3c107954e5ebd348e4",
+      "asset": "src/assets/t03-bag.png",
+      "source_size": [
+        4000,
+        3000
+      ],
+      "crop": [
+        1245,
+        450,
+        2744,
+        2703
+      ],
+      "asset_size": [
+        1499,
+        2253
+      ],
+      "asset_sha256": "22f319fee8bc89f8b1238ce2831e4ddb265ef83773a4b52e066d788aecd0ea9e",
+      "processing": "Trim transparent canvas only, retaining all visible RGBA pixels and 12 px transparent padding"
+    }
+  ],
+  "hero_background": {
+    "asset": "src/assets/hero-background.png",
+    "tool": "built-in image_gen",
+    "mode": "edit",
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied construction website banner. Remove all five UltraFix product bags from the image and remove their cast shadows. Inpaint those areas with the existing scene: continue the grey adhesive ridges and tiled background behind the former rear bags, and make the concrete plinth surface clean and empty beneath the former front bags. Preserve the original wide framing and camera perspective, dark charcoal textured negative space on the entire left side, diagonal yellow accent, right upper gloved hand with orange cuff using a notched trowel, lighting, concrete plinth location and its texture. The lower and centre right must be empty and ready for separate product photographs to be placed later. Do not add any packaging, bags, products, text, logos, new objects, faces or human bodies. Keep the single existing gloved hand only. Match the source aspect ratio and composition as closely as possible.",
+    "note": "Old packaging removed. Supplied product artwork is rendered separately in HTML.",
+    "layout_fix": "Unique clean background URL and separate text/product grid columns with 48\u201396 px desktop gap"
+  },
+  "adhesive_group": "T-01, T-02 and T-03 are rendered from the three individual supplied images."
+}

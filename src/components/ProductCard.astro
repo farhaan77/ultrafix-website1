@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import ProductPack from './ProductPack.astro';
 import type { categories } from '../data/products';
 interface Props { category: typeof categories[number]; index: number }
 const { category, index } = Astro.props;
@@ -9,7 +10,7 @@ const { category, index } = Astro.props;
   <div class="product-visual">
     <Image src={category.photo} alt={category.photoAlt} widths={[400, 640, 900]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" format="webp" quality={85} class="application-photo" loading="lazy" />
     <span class="product-index" aria-hidden="true">0{index + 1}</span>
-    <Image src={category.bag} alt={category.bagAlt} widths={[240, 400, 640]} sizes="(max-width: 600px) 240px, 280px" format="webp" quality={90} class:list={['product-bag', { 'product-bag-group': index === 2 }]} loading="lazy" />
+    <div class:list={['product-bag', { 'product-bag-group': index === 2 }]}><ProductPack images={category.packs} sizes={index === 2 ? '(max-width: 760px) 25vw, 120px' : '155px'} /></div>
   </div>
   <div class="product-content">
     <h3>{category.title}</h3>

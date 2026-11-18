@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "check": "astro check",
+    "check:preview": "node scripts/check-preview.mjs",
     "test": "astro build && node --test scripts/site.test.mjs",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1"

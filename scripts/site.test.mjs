@@ -39,6 +39,8 @@ test('all pages have complete metadata, valid links and optimized local assets',
   const titles = new Set();
   try {
     for (const [route, { document }] of loaded) {
+      assert.doesNotMatch(document.documentElement.outerHTML, /repair/i, `${route}: construction-focused wording throughout the page and metadata`);
+      assert.match(document.querySelector('.footer-bottom').textContent, /Stronger Bonds\. Better Builds\./);
       assert.equal(document.querySelectorAll('h1').length, 1, `${route}: one main heading`);
       assert.equal(document.documentElement.lang, 'en');
       assert.ok(document.title.includes('UltraFix'));
@@ -73,7 +75,8 @@ test('all pages have complete metadata, valid links and optimized local assets',
       for (const preload of document.querySelectorAll('link[rel="preload"]')) assert.ok(existsSync(path.join(dist, new URL(preload.href).pathname)));
     }
     assert.equal(loaded.get('/').document.querySelectorAll('.product-card').length, 3);
-    assert.equal(loaded.get('/').document.querySelectorAll('.benefit').length, 5);
+    assert.equal(loaded.get('/').document.querySelectorAll('.benefit').length, 4);
+    assert.equal(loaded.get('/').document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(), 'STRONGER BONDS. BETTER BUILDS.');
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Phone number\]/);
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Company address\]/);
     const robot = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
@@ -143,32 +146,131 @@ test('catalogue filters products and accepts category links', async () => {
   } finally { await p.close(); }
 });
 
-test('every product has a working gallery, keyboard tabs and enquiry context', async () => {
+test('every product has a working gallery, section navigation and enquiry context', async () => {
   for (const slug of slugs) {
     const p = page(`/products/${slug}/`);
     try {
       const { document: d, window: w } = p;
       const thumbs = d.querySelectorAll('[data-gallery-item]');
-      assert.notEqual(thumbs[1].dataset.gallerySrc, thumbs[2].dataset.gallerySrc);
+      assert.equal(thumbs.length, 2);
+      assert.notEqual(thumbs[0].dataset.gallerySrc, thumbs[1].dataset.gallerySrc);
       thumbs[1].click();
       assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumbs[1].dataset.gallerySrc);
       assert.equal(thumbs[1].getAttribute('aria-pressed'), 'true');
       assert.equal(thumbs[0].getAttribute('aria-pressed'), 'false');
-      const technical = d.querySelector('[data-product-tab="technical"]');
+      assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'application');
+      assert.equal(d.querySelector('[data-gallery-caption]').textContent, thumbs[1].dataset.galleryLabel);
+      thumbs[0].click();
+      assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'packaging');
+      const technical = d.querySelector('[data-product-section-link="technical"]');
       technical.click();
-      assert.equal(d.querySelector('[data-product-panel="technical"]').hidden, false);
-      assert.equal(d.querySelectorAll('[data-product-panel]:not([hidden])').length, 1);
-      technical.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'End', bubbles: true }));
-      assert.equal(d.querySelector('[data-product-tab="packaging"]').getAttribute('aria-selected'), 'true');
-      assert.equal(d.activeElement, d.querySelector('[data-product-tab="packaging"]'));
-      d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
-      assert.equal(d.querySelector('[data-product-panel="overview"]').hidden, false);
+      assert.equal(technical.getAttribute('aria-current'), 'location');
+      assert.equal(d.querySelectorAll('[data-product-section-link][aria-current]').length, 1);
+      assert.ok(d.getElementById('technical'));
+      assert.equal(d.querySelectorAll('[data-product-section][hidden]').length, 0);
+      w.history.replaceState(null, '', `/products/${slug}/#packaging`);
+      w.dispatchEvent(new w.HashChangeEvent('hashchange'));
+      assert.equal(d.querySelector('[data-product-section-link="packaging"]').getAttribute('aria-current'), 'location');
+      w.history.replaceState(null, '', `/products/${slug}/#overview`);
+      w.dispatchEvent(new w.HashChangeEvent('hashchange'));
+      assert.equal(d.querySelector('[data-product-section-link="overview"]').getAttribute('aria-current'), 'location');
       const link = new URL(d.querySelector('.product-hero-actions a').href);
       assert.equal(link.searchParams.get('product'), slug);
       assert.equal(link.pathname, '/contact/');
       assert.deepEqual(p.errors, []);
     } finally { await p.close(); }
   }
+});
+
+test('supplied product values and application guidance remain present without review badges', async () => {
+  const expected = {
+    't-01-tile-adhesive': { values: ['18–20%', '3 hours at 25°C', '15–20 minutes at 25°C', '10 kN', '45–55 sq ft', 'IS 15477-2019'], pack: '20 kg', shelf: '12 months' },
+    't-02-tile-adhesive': { values: ['20–23%', '3–4 hours at 25°C', '>25 minutes at 25°C', '12.5 kN', 'TYPE 2', 'EN 12004', 'ISO 13007'], pack: '20 kg', shelf: '12 months' },
+    'ready-mix-plaster': { values: ['17–20%', '16–18 sq ft', 'Minimum 10 MPs in 28 days', '1.7–1.8 kg/L'], pack: '40 kg', shelf: '6 months' },
+    'block-jointer': { values: ['25–30%', '>5.0 N/mm', '170–180 mm with 28% water at 27°C', '>0.32 N/mm square'], pack: '40 kg', shelf: '6 months' },
+  };
+  for (const [slug, expectedData] of Object.entries(expected)) {
+    const p = page(`/products/${slug}/`, { scripts: false });
+    try {
+      const d = p.document;
+      const specs = d.querySelector('.detail-specifications').textContent;
+      for (const value of expectedData.values) assert.ok(specs.includes(value), `${slug}: ${value}`);
+      assert.equal(d.querySelectorAll('.detail-confirm-label, .needs-confirmation, .detail-values-note, .catalogue-data-status').length, 0);
+      assert.doesNotMatch(d.querySelector('main').textContent, /Confirm with team|Confirm marked values|Confirm the marked values|Confirm the marked units/);
+      assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.pack));
+      assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.shelf));
+      const guides = [...d.querySelectorAll('[data-application-guide]')];
+      assert.equal(guides.length, 4);
+      assert.equal(guides[0].open, true);
+      assert.ok(guides.every(guide => guide.querySelectorAll('li').length > 0));
+      assert.equal(d.querySelectorAll('.detail-facts dl > div').length, 4);
+      assert.ok(!d.querySelector('main').textContent.includes('Skylark'));
+      if (slug.includes('tile-adhesive')) {
+        assert.match(d.querySelector('#application').textContent, /3–3.5 parts/);
+        assert.match(d.querySelector('#application').textContent, /24 hours/);
+      } else {
+        assert.equal(d.querySelectorAll('.detail-benefits-table tbody tr').length, 5);
+      }
+      if (slug === 'ready-mix-plaster') assert.match(d.querySelector('#application').textContent, /7–8 litres/);
+      if (slug === 'block-jointer') assert.match(d.querySelector('.detail-footnote').textContent, /Confirm the curing method/);
+    } finally { await p.close(); }
+  }
+});
+
+test('T-03 retains its specifications and instructions with clean headings and no review notices', async () => {
+  const p = page('/products/t-03-stone-tile-adhesive/', { scripts: false });
+  try {
+    const d = p.document;
+    assert.equal(d.querySelectorAll('.detail-data-status, .detail-validation, .detail-facts-note, .detail-spec-status, .detail-guidance-status, .detail-confirm-label, .catalogue-data-status').length, 0);
+    assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed specification|Proposed product facts|approval pending|awaiting approval|require manufacturer approval|provisional guidance|draft proposes/);
+    assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 17);
+    assert.equal(d.querySelectorAll('.detail-facts dl > div').length, 4);
+    const technical = d.querySelector('#technical').textContent;
+    for (const value of ['2–3 hours at 25°C', '45–55 sq ft per 20 kg at 3 mm', '24–27%', '4.8–5.4 litres per 20 kg', '3–12 mm', '25–30 minutes at 25°C', '≥1.5 N/mm² at 28 days', '≥1.0 N/mm²', '≤0.5 mm', 'Type 3 target']) {
+      assert.ok(technical.includes(value), `T-03 source value: ${value}`);
+    }
+    assert.ok([...d.querySelectorAll('.detail-spec-table thead tr')].every(row => row.textContent.includes('Specification')));
+    const slipRow = [...d.querySelectorAll('.detail-spec-table tbody tr')].find(row => row.querySelector('th').textContent === 'Slip resistance');
+    assert.match(slipRow.textContent, /≤0.5 mm — conditional target/);
+    assert.equal(slipRow.querySelector('small'), null);
+    const classRow = [...d.querySelectorAll('.detail-spec-table tbody tr')].find(row => row.querySelector('th').textContent === 'Target classification');
+    assert.match(classRow.textContent, /IS 15477:2019 — Type 3 target/);
+    assert.equal(classRow.querySelector('small'), null);
+    assert.equal(d.querySelectorAll('[data-application-guide]').length, 4);
+    const instructions = d.querySelector('#application').textContent;
+    assert.match(instructions, /4.8–5.4 litres/);
+    assert.match(instructions, /not a waterproofing system/);
+    assert.doesNotMatch(instructions, /3–3.5 parts|20–23%|18–20%/);
+    assert.match(d.querySelector('#packaging').textContent, /Bag size/);
+    assert.match(d.querySelector('#packaging').textContent, /Shelf life/);
+    assert.match(d.querySelector('#packaging').textContent, /20 kg/);
+    assert.match(d.querySelector('#packaging').textContent, /12 months/);
+    assert.doesNotMatch(d.querySelector('#packaging').textContent, /Proposed|Target|approval/);
+    assert.doesNotMatch(technical, /C2TE|S1 certified|certified to IS/);
+    const schema = [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => JSON.parse(script.textContent)).find(item => item['@type'] === 'Product');
+    assert.ok(schema, 'Product structured data is present');
+    assert.match(schema.description, /Polymer modified adhesive/);
+    assert.doesNotMatch(schema.description, /Proposed|provisional|approval/);
+  } finally { await p.close(); }
+});
+
+test('catalogue and related product cards omit review labels for every product', async () => {
+  const p = page('/products/', { scripts: false });
+  try {
+    const d = p.document;
+    assert.equal(d.querySelectorAll('.catalogue-data-status').length, 0);
+    assert.equal(d.querySelectorAll('[data-product-card]').length, 5);
+    assert.match(d.querySelector('#product-t-03-stone-tile-adhesive').textContent, /Polymer modified adhesive/);
+    assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed polymer modified/);
+    for (const slug of slugs) {
+      const productPage = page(`/products/${slug}/`, { scripts: false });
+      try {
+        assert.equal(productPage.document.querySelector('.detail-page').hasAttribute('data-product-data-status'), false);
+        assert.equal(productPage.document.querySelectorAll('[data-spec-status="provisional"], .catalogue-data-status').length, 0);
+        assert.doesNotMatch(productPage.document.querySelector('.related-products').textContent, /Provisional technical data|Proposed polymer modified/);
+      } finally { await productPage.close(); }
+    }
+  } finally { await p.close(); }
 });
 
 function fillForm(p) {

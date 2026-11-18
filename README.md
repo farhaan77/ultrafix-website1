@@ -1,6 +1,6 @@
 # UltraFix website
 
-Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. Business details and product-specific technical documentation remain provisional, as requested. Enquiries use preview mode until a delivery endpoint is configured.
+Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. All five product pages include supplied product information with consistent headings, specification tables and application guidance. Source-review notes are retained internally; product pages and cards omit disclaimer badges and approval notices as requested. Business contact details remain provisional. Enquiries use preview mode until a delivery endpoint is configured.
 
 For a shareable hosted client preview, see `RENDER-DEPLOYMENT.md`. The included `render.yaml` and `.node-version` configure a Render Static Site. Render's assigned URL is detected automatically at build time.
 
@@ -24,9 +24,17 @@ npm.cmd test
 
 The test command builds the current site and checks the production HTML and browser-side logic using a DOM simulator. It does not perform visual browser testing.
 
+While the local server is running, check its actual page, banner and logo image responses with:
+
+```powershell
+npm.cmd run check:preview
+```
+
+This also checks that all five product galleries contain only the packaging and application images. If the running preview retains an unresolved asset import after an image is moved or renamed, restart this project's preview with `npm.cmd run dev -- --force --port 4321`, then repeat the preview check.
+
 ## Pages and interactions
 
-- `/` - approved homepage, revised hands-only imagery, all three adhesive packs, shared header/footer and animations.
+- `/` - homepage with supplied packaging for all five products, hands-only imagery, all three adhesive packs, shared header/footer and animations.
 - `/products/` - category overview, catalogue and category filters.
 - `/products/block-jointer/`
 - `/products/ready-mix-plaster/`
@@ -37,19 +45,39 @@ The test command builds the current site and checks the production HTML and brow
 - `/contact/` - contact placeholders, location placeholder, enquiry form and product context.
 - Custom 404 page, `robots.txt`, and `sitemap.xml`.
 
-The product template provides image thumbnails, five keyboard-operable information tabs, related products and preselected enquiry links. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
+The product template provides a two-image gallery (product packaging and application), quick facts, sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
 
 ## Content updates
 
 - Product records: `src/data/products.ts`.
+- Product specifications, benefits, preparation, mixing, application and storage: `src/data/product-details.ts`.
+- Product detail layout: `src/pages/products/[slug].astro`, `src/components/ProductSpecifications.astro` and `src/styles/product-detail.css`.
 - Business details: environment variables defined in `.env.example`, consumed by `src/data/site.ts`.
 - Layout and shared styles: `src/layouts`, `src/components`, `src/styles`.
 - Page-specific content: `src/pages`.
 - Photography and packaging: `src/assets`.
+- Product image origins and exact transparent-canvas crops: `src/data/product-image-sources.json`.
+- Shared individual/group packaging rendering: `src/components/ProductPack.astro`.
 
-Product pack sizes, numerical performance values and certifications have not been invented. Technical document buttons start a product-specific support enquiry until confirmed documents are supplied.
+T-01, T-02, Ready Mix Plaster and Block Jointer content is adapted for the UltraFix client preview from the supplied Skylark reference sheets (`t1.jpeg`, `t2.jpeg`, `plater.jpeg`, `joiner.jpeg`). T-03 is adapted from `Skylark_T03_Tile_Adhesive_Technical_Data.docx`, which explicitly identifies all numerical values as proposed drafting targets. Confirm that the reference values apply to the UltraFix products before a public launch. Reference standards are not presented as independently verified certifications.
 
-ImageGen created the individual PNG assets. Astro creates responsive WebP versions at build time. The original prompts and manifests are under `../designs/asset-generation/`, including the additional inner-page asset records.
+T-03 includes working properties and performance targets, four application guides, packaging and storage. Its source-review status remains in the internal `provisional` metadata, and `reviewNotes` retain editorial concerns without rendering them on product pages. Specification rows marked `confirm` retain their review notes internally; the table omits their badges, highlighting and editorial notes. Quick facts, table headings and packaging labels use the same presentation across all five products. The Type 3 class remains a target and the slip-resistance value remains conditional. Comparison with official JSW, Sika and ARDEX ENDURA sources supports plausibility, not verification of this formulation. See `T03-TECHNICAL-REVIEW.md` for sources and findings.
+
+Ambiguous source values retain internal review flags, including the T-01 class, T-02 tensile adhesion units, plaster working time/strength units/sand parameter, and block jointer strength units/sand parameter. Application-specific guidance for cladding, joints, preparation depth, mixing and block jointer curing remains with the installation instructions. The original extraction document is retained outside the website source in the workspace's `output/doc` folder. Technical data sheet links start product-specific support enquiries until approved downloadable sheets are supplied.
+
+The five product packaging images now come from the supplied `../Product Images` folder. Web copies trim only the large transparent canvas and retain all visible RGBA pixels. The source mapping, original file hashes and crop bounds are recorded in `src/data/product-image-sources.json`. Original files in the supplied folder remain unchanged. Astro creates responsive WebP variants at build time.
+
+Homepage, category and contact range displays render the individual supplied files directly. The old combined adhesive image has been removed. The homepage construction background was edited with the built-in image tool to remove its old baked-in bags; the five supplied packs are placed separately in HTML. Other application photographs retain the earlier generated assets. Prompts and asset records are under `../designs/asset-generation/`, with this update recorded in `product-image-replacement-2026-11-18.json`.
+
+The clean banner uses the distinct `hero-background.png` asset path to prevent reuse of the previous banner URL. The headline and product display occupy separate desktop grid columns with a 48–96 px gutter. Mobile places the display below the text with a 40 px flow gap. Keep the products inside `hero-inner` so their layout does not collide with the headline.
+
+The main brand line is **Stronger Bonds. Better Builds.** Homepage pillars use **Build / Bond / Finish**, and the copy throughout the site focuses on building, bonding and finishing. The headline size accommodates the longer brand line within its own column.
+
+The header and footer use the supplied black UltraFix logo in a white rectangular patch via `src/components/Logo.astro`. The original PNG is retained unchanged at `src/assets/ultrafix-logo.png`, including its trademark. CSS balances the image's unequal white margins to center the artwork inside the patch, with proportional sizing for desktop, tablet and mobile. The logo links home and has accessible text.
+
+The homepage benefits strip highlights long-lasting performance, high bond strength, heavy-duty applications and low maintenance. It uses four equal columns on desktop and a two-by-two grid with aligned icons, readable labels and dividers on mobile.
+
+Product pages have a Download Brochure button below the enquiry action. It is disabled while `brochureUrl` in `src/data/site.ts` is empty. When the client supplies the final PDF, add it under `public/brochures/` and set `brochureUrl` to its public path, such as `/brochures/ultrafix-brochure.pdf`. The button then becomes a download link across all five product pages.
 
 ## Connecting real enquiries
 
