@@ -1,5 +1,58 @@
 # Website verification
 
+## Centered footer and packaging heading 22 November 2026
+
+- Combined copyright and brand attribution into one centered paragraph. The desktop grid keeps the text centered independently of the Back to top link, with natural text wrapping and a centered Back to top link at narrower widths.
+- Changed the text beside the footer logo to Built for Modern Construction. Preserved the automatic year and the external company link behavior.
+- Replaced Pack it right / Store it right with Packaging & Storage in the shared template for all five product pages.
+- Astro/TypeScript reports zero errors, warnings or hints across 32 files; the production build and all 11 integration tests pass. Local checks confirm nine content pages and 13 checked image responses return HTTP 200. Internal browser access returned Browser is not available: iab, so browser visual verification was unavailable.
+
+## Footer copyright and automatic year 22 November 2026
+
+- Added the requested copyright and bold brand attribution to the shared footer. Skylark Associates links to `https://www.skylarkgroup.co/` with `target="_blank"` and `rel="noopener noreferrer"`.
+- The build renders its current year as fallback. Browser code refreshes the year on load, schedules the New Year change with a capped daily timer, and refreshes on focus, page restoration and visibility changes.
+- Added a behavioral check for correcting cached 1999 markup, transitioning from 2030 to 2031 on an open page, and refreshing to 2032 after focus returns. Existing all-page footer assertions now cover the requested copyright and attribution.
+- Corrected the About page relationship sentence to UltraFix is a brand of Skylark Associates. The same correction flows to its description, Open Graph and Twitter metadata; the independent-brand paragraph remains below it.
+- Astro/TypeScript check passed across 32 files with zero errors, warnings or hints. Production build and all 11 integration tests pass, including the year rollover check. Live preview checks confirm nine content pages and all 13 checked image responses return HTTP 200.
+
+## About Us brand relationship 22 November 2026
+
+- Added the supplied two-paragraph statement to the About Us introduction, with UltraFix emphasized in the first paragraph. It identifies the Skylark Group brand relationship, Skylark Associates as operator, and UltraFix's own brand identity, products, services and support.
+- The same supplied text feeds the About page's description, Open Graph description and Twitter description through the shared layout. Existing construction-focused introduction text remains below it.
+- Verified both rendered paragraphs and all three description meta tags against the supplied wording. Production build and all ten integration tests pass; live checks confirm nine content pages and 13 checked image responses return HTTP 200.
+
+## Catalogue-inspired homepage hero 22 November 2026
+
+- Rebuilt the product arrangement with two larger Block Jointer / Ready Mix Plaster bags behind three smaller adhesive bags, using the individual supplied PNGs. A concrete-style CSS base supports the group; neither reference screenshot is embedded in the website.
+- Changed the hero headline to High-Performance Construction Solutions, with a light introductory line and two bold upright lines. Added Built for Modern Construction as the eyebrow and changed the three hero labels to Reliable, Durable and Efficient with matching existing icons.
+- The hero description and product descriptions are preserved. The synchronization guard compares the original hero description markup and product-data hash before updating deployment copies.
+- Measured the actual Barlow fonts and CSS geometry at 18 viewport widths from 320 to 2560 px. Both heading lines and the lead fit their copy column with at least 45.7 px internal clearance; approximately 77% of each rear bag remains visible above the front row. These are font/layout calculations, not browser-render measurements.
+- Astro/TypeScript check: 32 files with zero errors, warnings or hints. Production build and all ten integration tests pass. Live checks confirm nine content pages and all 13 checked image requests return HTTP 200. Internal browser control returned `Browser is not available: iab`, so a visual browser layout check could not be completed.
+
+## Reference descriptions and product icon highlights 22 November 2026
+
+- Replaced all five shared product summaries with the supplied reference image's descriptions. Catalogue cards, related products, page metadata and structured descriptions use the same copy. Homepage Block Jointer and Ready Mix Plaster copy is also aligned.
+- Replaced the hero tick-mark lists with three circular line-icon highlights per product, using the reference labels. Added chain, crack, trowel, waves, tile grid, badge, non-skid, weight and stone-texture icons to the existing SVG icon system.
+- The compact strip sits beneath the product description and above the enquiry/brochure actions. Three equal columns, dividers, proportional circles and 14 px labels support desktop and mobile. The former numerical facts strip stays removed.
+- Rendered and inspected a contact sheet of all 15 highlights from the actual SVG paths and product labels. Astro/TypeScript checks report zero errors, warnings or hints across 32 files. Production build and all ten existing integration tests pass; live checks confirm nine content pages and 13 checked image responses return HTTP 200. The icon contact sheet is asset QA, not a visual browser layout test.
+
+## Removed product quick-facts strip 22 November 2026
+
+- Removed the four-column facts strip from all five product detail pages and deleted its desktop, tablet and mobile styles.
+- Section navigation now follows the product hero directly. Reduced the hero's bottom padding to 40 px on desktop and 28 px on mobile to balance the spacing.
+- Updated the existing product-content assertions to require the strip to be absent. Specification, packaging and application coverage remain part of those checks.
+- Production build and all ten integration tests pass, including absence of the strip on all five product pages. Live checks confirm nine content pages and all 13 checked image requests return HTTP 200.
+
+## Product layout and photography feedback 22 November 2026
+
+- Raised the rear Block Jointer and Ready Mix Plaster packs from 29% to 42% of display height. Increased the display height with a 1.28 aspect ratio to contain the raised row and preserve the mobile text-to-display gap.
+- Removed Find the Right Solution from the catalogue. Homepage range images, Explore Products links and header category links now target the matching filtered products at `#product-range`. Legacy category hash URLs remain supported.
+- Removed Overview and its navigation item from all five product pages. Active-section restoration now uses the first remaining section, Benefits or Specifications.
+- Generated three distinct application photographs with the built-in image tool. Inspected the results for the requested hands-only composition: T-01 ceramic tile alignment, T-02 adhesive combing and T-03 natural stone wall setting. Each is used in its product gallery and How to use section. Supplied bag artwork remains unchanged.
+- Updated the existing integration checks for category navigation, removed sections, section restoration and distinct application images. The live preview checker now requests all five product application images as well as the homepage banner and logo assets.
+- Astro/TypeScript check: 32 files, zero errors, warnings or hints. Production build and all ten integration tests pass. Live checks confirm nine content pages and 13 image responses (six banner, two logo and five application images) return HTTP 200. The local preview had stopped and was restarted for review.
+- All five source application photographs were inspected for hands/work-surface framing. The browser-control inventory exposed no internal preview browser, so a visual browser layout check could not be completed. Build, DOM interaction and live HTTP checks do not measure rendered layout.
+
 ## Brochure button and centered logo 18 November 2026
 
 - Replaced the product hero's Explore specifications link with an outlined Download Brochure button and download icon on all five product pages. The enquiry action and specification-section navigation remain available.

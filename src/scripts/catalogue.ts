@@ -14,14 +14,15 @@ filters.forEach(button => button.addEventListener('click', () => {
   selectCategory(category);
   history.replaceState(null, '', category === 'all' ? '/products/#product-range' : `/products/?category=${category}#product-range`);
 }));
-document.querySelectorAll<HTMLAnchorElement>('[data-select-category]').forEach(link => link.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-  event.preventDefault();
-  history.pushState(null, '', link.href);
-  selectCategory(link.dataset.selectCategory ?? 'all');
-  document.getElementById('product-range')?.scrollIntoView({ block: 'start' });
-}));
-function applyLocation() { selectCategory(new URLSearchParams(window.location.search).get('category') || window.location.hash.slice(1)); }
+function applyLocation() {
+  const legacyCategory = window.location.hash.slice(1);
+  const category = new URLSearchParams(window.location.search).get('category') || legacyCategory;
+  selectCategory(category);
+  if (filters.some(button => button.dataset.productFilter === legacyCategory)) {
+    history.replaceState(null, '', `/products/?category=${category}#product-range`);
+    document.getElementById('product-range')?.scrollIntoView({ block: 'start' });
+  }
+}
 window.addEventListener('hashchange', applyLocation);
 window.addEventListener('popstate', applyLocation);
 applyLocation();

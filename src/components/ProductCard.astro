@@ -1,20 +1,20 @@
 ---
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import ProductPack from './ProductPack.astro';
 import type { categories } from '../data/products';
 interface Props { category: typeof categories[number]; index: number }
 const { category, index } = Astro.props;
+const catalogueHref = `/products/?category=${category.id}#product-range`;
 ---
 <article class="product-card" id={category.id} data-reveal style={`--reveal-order:${index}`}>
-  <div class="product-visual">
+  <a class="product-visual" href={catalogueHref} aria-label={`Explore ${category.title}`} tabindex="-1">
     <Image src={category.photo} alt={category.photoAlt} widths={[400, 640, 900]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" format="webp" quality={85} class="application-photo" loading="lazy" />
     <span class="product-index" aria-hidden="true">0{index + 1}</span>
     <div class:list={['product-bag', { 'product-bag-group': index === 2 }]}><ProductPack images={category.packs} sizes={index === 2 ? '(max-width: 760px) 25vw, 120px' : '155px'} /></div>
-  </div>
+  </a>
   <div class="product-content">
     <h3>{category.title}</h3>
     <p>{category.description}</p>
-    <a class="text-link" href={`/products/#${category.id}`}>Explore Range <Icon name="arrow" size={24} /></a>
+    <a class="text-link" href={catalogueHref}>Explore Products</a>
   </div>
 </article>

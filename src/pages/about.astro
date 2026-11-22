@@ -10,6 +10,10 @@ import blocks from '../assets/block-application.png';
 import tiles from '../assets/tile-application.png';
 import '../styles/content-pages.css';
 
+const brandRelationship = 'is a brand of Skylark Associates.';
+const brandIdentity = 'UltraFix operates under its own brand identity, delivering dedicated products, services, and customer support.';
+const aboutDescription = `UltraFix ${brandRelationship} ${brandIdentity}`;
+
 const values = [
   { icon: 'gear', line1: 'Quality', line2: 'Focused' },
   { icon: 'flask', line1: 'Technology', line2: 'Driven' },
@@ -24,7 +28,7 @@ const solutions = [
 ---
 <PageLayout
   title="About Us | UltraFix"
-  description="Learn about UltraFix and our approach to construction chemical solutions for building, bonding and finishing."
+  description={aboutDescription}
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
 >
   <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix silos and yellow safety railings at a construction chemicals facility" />
@@ -37,6 +41,8 @@ const solutions = [
       <div class="about-page-intro-copy" data-reveal>
         <p class="eyebrow">ABOUT ULTRAFIX</p>
         <h2 id="about-intro-title">A TRUSTED NAME IN<br /><span>CONSTRUCTION CHEMICALS</span></h2>
+        <p><strong>UltraFix</strong> {brandRelationship}</p>
+        <p>{brandIdentity}</p>
         <p>UltraFix develops construction chemical solutions for building, bonding and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
         <p>We work to support stronger, safer and more durable spaces.</p>
       </div>

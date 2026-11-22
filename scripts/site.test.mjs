@@ -29,7 +29,8 @@ function page(route, { scripts = true, beforeScripts } = {}) {
     const source = script.getAttribute('src');
     // Evaluate only this project's trusted production code; no network or browser automation.
     const code = source ? readFileSync(path.join(dist, new URL(source, url).pathname), 'utf8') : script.textContent;
-    if (code.trim()) window.eval(code);
+    // Production module scripts have separate lexical scopes in a browser.
+    if (code.trim()) window.eval(`(() => {\n${code}\n})();`);
   }
   return { window, document: window.document, errors, close: () => window.happyDOM.close() };
 }
@@ -40,7 +41,8 @@ test('all pages have complete metadata, valid links and optimized local assets',
   try {
     for (const [route, { document }] of loaded) {
       assert.doesNotMatch(document.documentElement.outerHTML, /repair/i, `${route}: construction-focused wording throughout the page and metadata`);
-      assert.match(document.querySelector('.footer-bottom').textContent, /Stronger Bonds\. Better Builds\./);
+      assert.match(document.querySelector('.footer-bottom').textContent, /© \d{4} UltraFix\. All Rights Reserved\./);
+      assert.match(document.querySelector('.footer-brand').textContent, /A Brand of Skylark Associates\./);
       assert.equal(document.querySelectorAll('h1').length, 1, `${route}: one main heading`);
       assert.equal(document.documentElement.lang, 'en');
       assert.ok(document.title.includes('UltraFix'));
@@ -75,8 +77,17 @@ test('all pages have complete metadata, valid links and optimized local assets',
       for (const preload of document.querySelectorAll('link[rel="preload"]')) assert.ok(existsSync(path.join(dist, new URL(preload.href).pathname)));
     }
     assert.equal(loaded.get('/').document.querySelectorAll('.product-card').length, 3);
+    for (const card of loaded.get('/').document.querySelectorAll('.product-card')) {
+      for (const anchor of card.querySelectorAll('a')) {
+        const url = new URL(anchor.href);
+        assert.equal(url.pathname, '/products/');
+        assert.equal(url.hash, '#product-range');
+        assert.equal(url.searchParams.get('category'), card.id);
+      }
+    }
+    assert.equal(loaded.get('/products/').document.querySelector('.catalogue-categories'), null);
     assert.equal(loaded.get('/').document.querySelectorAll('.benefit').length, 4);
-    assert.equal(loaded.get('/').document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(), 'STRONGER BONDS. BETTER BUILDS.');
+    assert.equal(loaded.get('/').document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(), 'HIGH-PERFORMANCE CONSTRUCTION SOLUTIONS');
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Phone number\]/);
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Company address\]/);
     const robot = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
@@ -90,6 +101,50 @@ test('all pages have complete metadata, valid links and optimized local assets',
     }
     assert.ok(readdirSync(path.join(dist, '_astro')).some(file => file.endsWith('.webp')));
   } finally { for (const item of loaded.values()) await item.close(); }
+});
+
+test('footer corrects a cached year and rolls over at New Year without reloading', async () => {
+  let advanceClock;
+  let setClock;
+  const p = page('/about/', { beforeScripts: w => {
+    const NativeDate = w.Date;
+    let now = new NativeDate(2030, 11, 31, 23, 59, 59, 900).getTime();
+    w.Date = class extends NativeDate {
+      constructor(...args) { if (args.length) super(...args); else super(now); }
+      static now() { return now; }
+    };
+    const timers = new Map();
+    let nextTimer = 1;
+    w.setTimeout = (callback, delay = 0, ...args) => {
+      const id = nextTimer++;
+      timers.set(id, { at: now + Number(delay), callback, args });
+      return id;
+    };
+    w.clearTimeout = id => { timers.delete(id); };
+    advanceClock = milliseconds => {
+      now += milliseconds;
+      for (const [id, timer] of [...timers]) {
+        if (timer.at <= now) { timers.delete(id); timer.callback(...timer.args); }
+      }
+    };
+    setClock = timestamp => { now = timestamp; };
+    w.document.querySelector('[data-current-year]').textContent = '1999';
+  } });
+  try {
+    const year = p.document.querySelector('[data-current-year]');
+    assert.equal(year.textContent, '2030', 'Cached markup is corrected on load');
+    advanceClock(200);
+    assert.equal(year.textContent, '2031', 'An open page updates at the year boundary');
+    setClock(new Date(2032, 0, 2).getTime());
+    p.window.dispatchEvent(new p.window.Event('focus'));
+    assert.equal(year.textContent, '2032', 'Returning to a suspended page refreshes the year');
+    const brandLink = p.document.querySelector('.footer-brand a');
+    assert.equal(brandLink.href, 'https://www.skylarkgroup.co/');
+    assert.equal(brandLink.target, '_blank');
+    assert.ok(brandLink.relList.contains('noopener'));
+    assert.ok(brandLink.relList.contains('noreferrer'));
+    assert.deepEqual(p.errors, []);
+  } finally { await p.close(); }
 });
 
 test('mobile navigation and search work across the site', async () => {
@@ -124,7 +179,7 @@ test('mobile navigation and search work across the site', async () => {
 });
 
 test('catalogue filters products and accepts category links', async () => {
-  const p = page('/products/#tile-stone-adhesives');
+  const p = page('/products/?category=tile-stone-adhesives#product-range');
   try {
     const d = p.document;
     assert.equal(d.querySelectorAll('[data-product-card]:not([hidden])').length, 3);
@@ -134,7 +189,7 @@ test('catalogue filters products and accepts category links', async () => {
     assert.equal(d.querySelector('[data-product-filter="block-jointer"]').getAttribute('aria-pressed'), 'true');
     d.querySelector('[data-product-filter="all"]').click();
     assert.equal(d.querySelectorAll('[data-product-card]:not([hidden])').length, 5);
-    d.querySelector('[data-select-category="ready-mix-plaster"]').click();
+    d.querySelector('[data-product-filter="ready-mix-plaster"]').click();
     assert.equal(d.querySelectorAll('[data-product-card]:not([hidden])').length, 1);
     p.window.history.replaceState(null, '', '/products/#product-range');
     p.window.dispatchEvent(new p.window.HashChangeEvent('hashchange'));
@@ -147,6 +202,7 @@ test('catalogue filters products and accepts category links', async () => {
 });
 
 test('every product has a working gallery, section navigation and enquiry context', async () => {
+  const applicationImages = new Set();
   for (const slug of slugs) {
     const p = page(`/products/${slug}/`);
     try {
@@ -154,6 +210,7 @@ test('every product has a working gallery, section navigation and enquiry contex
       const thumbs = d.querySelectorAll('[data-gallery-item]');
       assert.equal(thumbs.length, 2);
       assert.notEqual(thumbs[0].dataset.gallerySrc, thumbs[1].dataset.gallerySrc);
+      applicationImages.add(thumbs[1].dataset.gallerySrc);
       thumbs[1].click();
       assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumbs[1].dataset.gallerySrc);
       assert.equal(thumbs[1].getAttribute('aria-pressed'), 'true');
@@ -171,15 +228,18 @@ test('every product has a working gallery, section navigation and enquiry contex
       w.history.replaceState(null, '', `/products/${slug}/#packaging`);
       w.dispatchEvent(new w.HashChangeEvent('hashchange'));
       assert.equal(d.querySelector('[data-product-section-link="packaging"]').getAttribute('aria-current'), 'location');
-      w.history.replaceState(null, '', `/products/${slug}/#overview`);
+      assert.equal(d.getElementById('overview'), null);
+      assert.equal(d.querySelector('[data-product-section-link="overview"]'), null);
+      w.history.replaceState(null, '', `/products/${slug}/`);
       w.dispatchEvent(new w.HashChangeEvent('hashchange'));
-      assert.equal(d.querySelector('[data-product-section-link="overview"]').getAttribute('aria-current'), 'location');
+      assert.equal(d.querySelector('[data-product-section-link]').getAttribute('aria-current'), 'location');
       const link = new URL(d.querySelector('.product-hero-actions a').href);
       assert.equal(link.searchParams.get('product'), slug);
       assert.equal(link.pathname, '/contact/');
       assert.deepEqual(p.errors, []);
     } finally { await p.close(); }
   }
+  assert.equal(applicationImages.size, slugs.length, 'Every product has a distinct application image');
 });
 
 test('supplied product values and application guidance remain present without review badges', async () => {
@@ -203,7 +263,7 @@ test('supplied product values and application guidance remain present without re
       assert.equal(guides.length, 4);
       assert.equal(guides[0].open, true);
       assert.ok(guides.every(guide => guide.querySelectorAll('li').length > 0));
-      assert.equal(d.querySelectorAll('.detail-facts dl > div').length, 4);
+      assert.equal(d.querySelector('.detail-facts'), null);
       assert.ok(!d.querySelector('main').textContent.includes('Skylark'));
       if (slug.includes('tile-adhesive')) {
         assert.match(d.querySelector('#application').textContent, /3–3.5 parts/);
@@ -224,7 +284,7 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.equal(d.querySelectorAll('.detail-data-status, .detail-validation, .detail-facts-note, .detail-spec-status, .detail-guidance-status, .detail-confirm-label, .catalogue-data-status').length, 0);
     assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed specification|Proposed product facts|approval pending|awaiting approval|require manufacturer approval|provisional guidance|draft proposes/);
     assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 17);
-    assert.equal(d.querySelectorAll('.detail-facts dl > div').length, 4);
+    assert.equal(d.querySelector('.detail-facts'), null);
     const technical = d.querySelector('#technical').textContent;
     for (const value of ['2–3 hours at 25°C', '45–55 sq ft per 20 kg at 3 mm', '24–27%', '4.8–5.4 litres per 20 kg', '3–12 mm', '25–30 minutes at 25°C', '≥1.5 N/mm² at 28 days', '≥1.0 N/mm²', '≤0.5 mm', 'Type 3 target']) {
       assert.ok(technical.includes(value), `T-03 source value: ${value}`);
@@ -249,7 +309,7 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.doesNotMatch(technical, /C2TE|S1 certified|certified to IS/);
     const schema = [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => JSON.parse(script.textContent)).find(item => item['@type'] === 'Product');
     assert.ok(schema, 'Product structured data is present');
-    assert.match(schema.description, /Polymer modified adhesive/);
+    assert.match(schema.description, /Heavy duty polymer modified cement based adhesive/);
     assert.doesNotMatch(schema.description, /Proposed|provisional|approval/);
   } finally { await p.close(); }
 });
@@ -260,7 +320,7 @@ test('catalogue and related product cards omit review labels for every product',
     const d = p.document;
     assert.equal(d.querySelectorAll('.catalogue-data-status').length, 0);
     assert.equal(d.querySelectorAll('[data-product-card]').length, 5);
-    assert.match(d.querySelector('#product-t-03-stone-tile-adhesive').textContent, /Polymer modified adhesive/);
+    assert.match(d.querySelector('#product-t-03-stone-tile-adhesive').textContent, /Heavy duty polymer modified cement based adhesive/);
     assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed polymer modified/);
     for (const slug of slugs) {
       const productPage = page(`/products/${slug}/`, { scripts: false });

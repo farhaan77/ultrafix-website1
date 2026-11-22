@@ -16,9 +16,9 @@ const contact = path.startsWith('/contact');
         <summary class:list={['nav-link', { 'is-current': products }]}>Products <Icon name="chevron" size={13} /></summary>
         <div class="nav-dropdown">
           <a href="/products/" aria-current={path === '/products/' ? 'page' : undefined}>All Products <Icon name="arrow" size={16} /></a>
-          <a href="/products/#block-jointer">Block Jointer</a>
-          <a href="/products/#ready-mix-plaster">Ready Mix Plaster</a>
-          <a href="/products/#tile-stone-adhesives">Tile &amp; Stone Adhesives</a>
+          <a href="/products/?category=block-jointer#product-range">Block Jointer</a>
+          <a href="/products/?category=ready-mix-plaster#product-range">Ready Mix Plaster</a>
+          <a href="/products/?category=tile-stone-adhesives#product-range">Tile &amp; Stone Adhesives</a>
         </div>
       </details>
       <a class:list={['nav-link', { 'is-current': about }]} href="/about/" aria-current={about ? 'page' : undefined}>About Us</a>

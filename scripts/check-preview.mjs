@@ -5,6 +5,7 @@ assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a lo
 assert.ok(['http:', 'https:'].includes(base.protocol));
 const slugs = ['block-jointer', 'ready-mix-plaster', 't-01-tile-adhesive', 't-02-tile-adhesive', 't-03-stone-tile-adhesive'];
 const routes = ['/', '/products/', ...slugs.map(slug => `/products/${slug}/`), '/about/', '/contact/'];
+const applicationImages = [];
 
 async function getPage(route) {
   const response = await fetch(new URL(route, base), { cache: 'no-store', signal: AbortSignal.timeout(15000) });
@@ -15,6 +16,11 @@ async function getPage(route) {
   assert.doesNotMatch(html, /Provisional technical data|Proposed specification|Proposed product facts|Confirm with team|This is provisional guidance|Proposed values · approval pending|PACK DETAILS AWAITING APPROVAL/, `${route}: removed review notices must stay absent`);
   if (slugs.some(slug => route === `/products/${slug}/`)) {
     assert.equal([...html.matchAll(/\bdata-gallery-item(?:=|\s|>)/g)].length, 2, `${route}: expected only packaging and application gallery images`);
+    const thumbnail = html.match(/<button\b[^>]*\bdata-gallery-kind="application"[^>]*>/)?.[0];
+    const source = thumbnail?.match(/\bdata-gallery-src="([^"]+)"/)?.[1];
+    assert.ok(source, `${route}: application image is present`);
+    applicationImages.push(source);
+    assert.ok(!html.includes('id="overview"'), `${route}: Overview section is removed`);
   }
   return html;
 }
@@ -29,8 +35,7 @@ assert.equal(bannerImages.length, 6, 'Expected the background and five product i
 const logoImages = imageTags.filter(tag => /(?:^|\s)brand-logo(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
 assert.equal(logoImages.length, 2, 'Expected the supplied logo in the header and footer.');
 
-const results = await Promise.all([...bannerImages, ...logoImages].map(async tag => {
-  const source = tag.match(/\bsrc="([^"]+)"/)?.[1];
+async function checkImage(source) {
   assert.ok(source, 'Image source must exist.');
   const url = new URL(source.replaceAll('&amp;', '&'), base);
   assert.equal(url.origin, base.origin, 'Check only this local preview.');
@@ -39,11 +44,14 @@ const results = await Promise.all([...bannerImages, ...logoImages].map(async tag
   assert.match(response.headers.get('content-type') || '', /^image\//, 'Expected an image response.');
   assert.ok((await response.arrayBuffer()).byteLength > 100, 'Expected nonempty image bytes.');
   return { status: response.status, image: `${url.pathname}${url.search}` };
-}));
+}
+const results = await Promise.all([...bannerImages, ...logoImages].map(tag => checkImage(tag.match(/\bsrc="([^"]+)"/)?.[1])));
 
 await Promise.all(routes.slice(1).map(getPage));
+assert.equal(new Set(applicationImages).size, slugs.length, 'Every product uses a distinct application image.');
+const applicationResults = await Promise.all(applicationImages.map(checkImage));
 console.log(JSON.stringify({
   preview: base.origin, contentPages: routes.length, pageStatus: 200,
   bannerImages: bannerImages.length, logoImages: logoImages.length, imageStatus: 200, productGalleries: slugs.length,
-  imagesPerGallery: 2, images: results,
+  imagesPerGallery: 2, applicationImages: applicationResults.length, images: [...results, ...applicationResults],
 }, null, 2));

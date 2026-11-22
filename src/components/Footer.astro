@@ -1,13 +1,37 @@
 ---
 import Logo from './Logo.astro';
+const currentYear = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-main">
       <Logo footer />
-      <p class="footer-tagline">Professional solutions<br />for stronger spaces.</p>
+      <p class="footer-tagline">Built for Modern Construction</p>
       <nav aria-label="Footer navigation"><a href="/">Home</a><a href="/products/">Products</a><a href="/about/">About Us</a><a href="/contact/">Contact Us</a></nav>
     </div>
-    <div class="footer-bottom"><span>Stronger Bonds. Better Builds.</span><a href="#page-top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-bottom">
+      <p class="footer-legal">© <span data-current-year>{currentYear}</span> UltraFix. All Rights Reserved. <strong class="footer-brand">A Brand of <a href="https://www.skylarkgroup.co/" target="_blank" rel="noopener noreferrer">Skylark Associates</a>.</strong></p>
+      <a href="#page-top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
+<script>
+  const yearElements = document.querySelectorAll<HTMLElement>('[data-current-year]');
+  let yearUpdateTimer: number | undefined;
+
+  function refreshCopyrightYear() {
+    const now = new Date();
+    yearElements.forEach(element => { element.textContent = String(now.getFullYear()); });
+    if (yearUpdateTimer !== undefined) window.clearTimeout(yearUpdateTimer);
+    const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+    // Check at least daily to stay below browser timeout limits, then at New Year.
+    yearUpdateTimer = window.setTimeout(refreshCopyrightYear, Math.min(nextYear.getTime() - now.getTime() + 50, 86_400_000));
+  }
+
+  if (yearElements.length) {
+    refreshCopyrightYear();
+    window.addEventListener('focus', refreshCopyrightYear);
+    window.addEventListener('pageshow', refreshCopyrightYear);
+    document.addEventListener('visibilitychange', refreshCopyrightYear);
+  }
+</script>

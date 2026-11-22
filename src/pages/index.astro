@@ -27,13 +27,13 @@ const benefits = [
       <div class="hero-geometric" aria-hidden="true"><span></span><span></span></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-eyebrow" data-hero-animate>CONSTRUCTION CHEMICAL SOLUTIONS</p>
-          <h1 id="hero-title" data-hero-animate>STRONGER BONDS.<br /> <span>BETTER BUILDS.</span></h1>
+          <p class="hero-eyebrow" data-hero-animate>Built for Modern Construction</p>
+          <h1 id="hero-title" data-hero-animate><span class="hero-title-lead">HIGH-PERFORMANCE </span><span class="hero-title-line">CONSTRUCTION </span><span class="hero-title-line hero-title-accent">SOLUTIONS</span></h1>
           <p class="hero-description" data-hero-animate>High-performance construction chemicals for<br class="desktop-break" /> strong, durable and long-lasting spaces.</p>
-          <div class="hero-pillars" data-hero-animate><div><Icon name="building" size={43} /><span>BUILD</span></div><div><Icon name="layers" size={43} /><span>BOND</span></div><div><Icon name="check" size={43} /><span>FINISH</span></div></div>
+          <div class="hero-pillars" data-hero-animate><div><Icon name="badge" size={43} /><span>Reliable</span></div><div><Icon name="shield" size={43} /><span>Durable</span></div><div><Icon name="clock" size={43} /><span>Efficient</span></div></div>
           <a class="button button-yellow hero-button" href="#products" data-hero-animate>Explore Our Products <Icon name="arrow" size={24} /></a>
         </div>
-        <div class="hero-products" data-hero-animate>{allProductPackaging.map((pack, index) => <Image src={pack.src} alt={pack.alt} widths={[160, 280, 420, 640]} sizes="(max-width: 760px) 30vw, 14vw" format="webp" quality={90} loading="eager" class={`hero-pack hero-pack-${index}`} />)}</div>
+        <div class="hero-products" data-hero-animate><span class="hero-product-plinth" aria-hidden="true"></span>{allProductPackaging.map((pack, index) => <Image src={pack.src} alt={pack.alt} widths={[160, 280, 420, 640]} sizes="(max-width: 760px) 30vw, 14vw" format="webp" quality={90} loading="eager" class={`hero-pack hero-pack-${index}`} />)}</div>
       </div>
       <span class="hero-edge-accent" aria-hidden="true"></span>
     </section>

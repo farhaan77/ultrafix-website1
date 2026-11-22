@@ -35,21 +35,24 @@ This also checks that all five product galleries contain only the packaging and 
 ## Pages and interactions
 
 - `/` - homepage with supplied packaging for all five products, hands-only imagery, all three adhesive packs, shared header/footer and animations.
-- `/products/` - category overview, catalogue and category filters.
+- `/products/` - Explore Our Products catalogue and category filters.
 - `/products/block-jointer/`
 - `/products/ready-mix-plaster/`
 - `/products/t-01-tile-adhesive/`
 - `/products/t-02-tile-adhesive/`
 - `/products/t-03-stone-tile-adhesive/`
-- `/about/` - equipment-only company introduction, values, purpose and application areas.
+- `/about/` - brand relationship and independent identity, equipment-only company introduction, values, purpose and application areas. The supplied wording identifies UltraFix as a brand of Skylark Associates and is also used in the page's search and social-sharing descriptions.
 - `/contact/` - contact placeholders, location placeholder, enquiry form and product context.
 - Custom 404 page, `robots.txt`, and `sitemap.xml`.
 
-The product template provides a two-image gallery (product packaging and application), quick facts, sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
+The product template provides a two-image gallery (product packaging and application), sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. The old numerical facts strip is removed, with section navigation following the product hero directly. Inside the hero, each description is followed by a compact three-icon highlights strip adapted from the supplied product reference image, replacing the tick-mark list. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
+
+Homepage range cards and header category links open `/products/?category=<category>#product-range`, selecting the matching products directly in Explore Our Products. The former Find the Right Solution section is removed. Legacy category hash links still select the category and are normalized to the current catalogue URL. Product details begin with Benefits when present, otherwise Specifications; the Overview section and its navigation item are removed from all five product pages.
 
 ## Content updates
 
 - Product records: `src/data/products.ts`.
+- Descriptions and three-icon product highlights: `summary` and `highlights` in `src/data/products.ts`; line icons: `src/components/Icon.astro`.
 - Product specifications, benefits, preparation, mixing, application and storage: `src/data/product-details.ts`.
 - Product detail layout: `src/pages/products/[slug].astro`, `src/components/ProductSpecifications.astro` and `src/styles/product-detail.css`.
 - Business details: environment variables defined in `.env.example`, consumed by `src/data/site.ts`.
@@ -67,13 +70,19 @@ Ambiguous source values retain internal review flags, including the T-01 class, 
 
 The five product packaging images now come from the supplied `../Product Images` folder. Web copies trim only the large transparent canvas and retain all visible RGBA pixels. The source mapping, original file hashes and crop bounds are recorded in `src/data/product-image-sources.json`. Original files in the supplied folder remain unchanged. Astro creates responsive WebP variants at build time.
 
-Homepage, category and contact range displays render the individual supplied files directly. The old combined adhesive image has been removed. The homepage construction background was edited with the built-in image tool to remove its old baked-in bags; the five supplied packs are placed separately in HTML. Other application photographs retain the earlier generated assets. Prompts and asset records are under `../designs/asset-generation/`, with this update recorded in `product-image-replacement-2026-11-18.json`.
+Homepage and contact range displays render the individual supplied files directly. The old combined adhesive image has been removed. The homepage construction background was edited with the built-in image tool to remove its old baked-in bags; the five supplied packs are placed separately in HTML. Packaging origins are recorded in `../designs/asset-generation/product-image-replacement-2026-11-18.json`.
+
+T-01, T-02 and T-03 each use a distinct hands-only application photo in both their gallery and How to use section: ceramic tile alignment, notched-trowel adhesive application and natural stone wall setting. Block Jointer and Ready Mix Plaster retain their separate application photos. The new source PNGs are `t01-application.png`, `t02-application.png` and `t03-application.png` under `src/assets`; Astro produces responsive WebP variants. Built-in image-generation prompts, source paths and hashes are recorded in `../designs/asset-generation/product-application-photos-2026-11-22.json`.
 
 The clean banner uses the distinct `hero-background.png` asset path to prevent reuse of the previous banner URL. The headline and product display occupy separate desktop grid columns with a 48–96 px gutter. Mobile places the display below the text with a 40 px flow gap. Keep the products inside `hero-inner` so their layout does not collide with the headline.
 
-The main brand line is **Stronger Bonds. Better Builds.** Homepage pillars use **Build / Bond / Finish**, and the copy throughout the site focuses on building, bonding and finishing. The headline size accommodates the longer brand line within its own column.
+The homepage product group follows the supplied catalogue composition using individual original packaging files: two larger 40 kg bags behind three smaller adhesive bags on a concrete-style display base. The display has a 1.04 aspect ratio; rear packs are 36% wide at 43% from the bottom, and front packs are 28% wide at 12% from the bottom. Proportional image scaling preserves the packaging artwork and keeps rear labels visible. The base is CSS geometry and texture; the supplied catalogue screenshot is not used as a website image.
+
+The homepage headline is **High-Performance Construction Solutions**, with a lighter first line and bold Construction / Solutions lines. Its eyebrow reads **Built for Modern Construction**, and the hero pillars are **Reliable / Durable / Efficient**. The existing hero description and all product descriptions are retained. **Stronger Bonds. Better Builds.** appears on the About page.
 
 The header and footer use the supplied black UltraFix logo in a white rectangular patch via `src/components/Logo.astro`. The original PNG is retained unchanged at `src/assets/ultrafix-logo.png`, including its trademark. CSS balances the image's unequal white margins to center the artwork inside the patch, with proportional sizing for desktop, tablet and mobile. The logo links home and has accessible text.
+
+The footer displays `© [current year] UltraFix. All Rights Reserved.` and **A Brand of Skylark Associates.** together in one centered line, wrapping when needed on smaller screens. The text beside the logo reads **Built for Modern Construction**. The company name links to `https://www.skylarkgroup.co/` in a new tab. A browser-side year function corrects cached build HTML on load, schedules the New Year rollover and refreshes when the page regains focus or visibility, so a new deployment is not required for the year to advance. The component's server-rendered fallback also uses the build's current year. All product pages use **Packaging & Storage** as the packaging section heading.
 
 The homepage benefits strip highlights long-lasting performance, high bond strength, heavy-duty applications and low maintenance. It uses four equal columns on desktop and a two-by-two grid with aligned icons, readable labels and dividers on mobile.
 

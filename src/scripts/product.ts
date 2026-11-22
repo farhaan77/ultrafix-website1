@@ -11,7 +11,7 @@ function markSection(id: string) {
 function markHashSection() {
   const id = window.location.hash.slice(1);
   if (sectionLinks.some(link => link.dataset.productSectionLink === id)) markSection(id);
-  else if (!id) markSection('overview');
+  else if (sectionLinks[0]?.dataset.productSectionLink) markSection(sectionLinks[0].dataset.productSectionLink);
 }
 
 sectionLinks.forEach(link => link.addEventListener('click', () => markSection(link.dataset.productSectionLink!)));
