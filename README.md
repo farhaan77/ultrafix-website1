@@ -41,7 +41,7 @@ This also checks that all five product galleries contain only the packaging and 
 - `/products/t-01-tile-adhesive/`
 - `/products/t-02-tile-adhesive/`
 - `/products/t-03-stone-tile-adhesive/`
-- `/about/` - brand relationship and independent identity, equipment-only company introduction, values, purpose and application areas. The supplied wording identifies UltraFix as a brand of Skylark Associates and is also used in the page's search and social-sharing descriptions.
+- `/about/` - independent brand identity, equipment-only company introduction, values, purpose and application areas. The independent-identity paragraph is also used in the page's search and social-sharing descriptions.
 - `/contact/` - contact placeholders, location placeholder, enquiry form and product context.
 - Custom 404 page, `robots.txt`, and `sitemap.xml`.
 
@@ -72,7 +72,7 @@ The five product packaging images now come from the supplied `../Product Images`
 
 Homepage and contact range displays render the individual supplied files directly. The old combined adhesive image has been removed. The homepage construction background was edited with the built-in image tool to remove its old baked-in bags; the five supplied packs are placed separately in HTML. Packaging origins are recorded in `../designs/asset-generation/product-image-replacement-2026-11-18.json`.
 
-T-01, T-02 and T-03 each use a distinct hands-only application photo in both their gallery and How to use section: ceramic tile alignment, notched-trowel adhesive application and natural stone wall setting. Block Jointer and Ready Mix Plaster retain their separate application photos. The new source PNGs are `t01-application.png`, `t02-application.png` and `t03-application.png` under `src/assets`; Astro produces responsive WebP variants. Built-in image-generation prompts, source paths and hashes are recorded in `../designs/asset-generation/product-application-photos-2026-11-22.json`.
+T-01, T-02 and T-03 each use a distinct hands-only application photo in both their gallery and How to use section: white glazed ceramic floor tile installation, notched-trowel adhesive application and natural stone wall setting. The T-01 gallery label reads **Tile Adhesive**; other products retain their category labels. Block Jointer and Ready Mix Plaster retain their separate application photos. The source PNGs are `t01-ceramic-application.png`, `t02-application.png` and `t03-application.png` under `src/assets`; Astro produces responsive WebP variants. The replacement T-01 photo uses a new filename so browsers fetch a new image URL instead of retaining the prior cached image. Initial built-in image-generation prompts, source paths and hashes are recorded in `../designs/asset-generation/product-application-photos-2026-11-22.json`, with the replacement T-01 photo documented in `../designs/asset-generation/t01-ceramic-photo-2026-11-22.json`.
 
 The clean banner uses the distinct `hero-background.png` asset path to prevent reuse of the previous banner URL. The headline and product display occupy separate desktop grid columns with a 48–96 px gutter. Mobile places the display below the text with a 40 px flow gap. Keep the products inside `hero-inner` so their layout does not collide with the headline.
 
@@ -107,5 +107,7 @@ An empty endpoint enables preview mode. The form explicitly states that messages
 The current preview remains `noindex, nofollow`, and robots.txt disallows indexing. Canonical URLs and absolute social images are emitted when a site URL is configured. The sitemap uses the local preview origin until that value is provided.
 
 ## Verification
+
+Motion uses the existing GSAP setup: a short staggered text entrance, a separate subtle product-display entrance, and one-time section reveals. Desktop product and About cards stagger by 60 ms; smaller screens use shorter travel and no row delay. Navigation underlines and 2 px button lifts add restrained feedback, with card lifts capped at 4 px. There are no looping effects or parallax. Reduced-motion preferences disable entrance motion and animated hover movement; content remains visible without JavaScript.
 
 See `VERIFICATION.md` for completed checks and remaining browser coverage. Client feedback can now be applied across the complete site without changing the shared design foundation.

@@ -28,7 +28,7 @@
 .about-page-solutions-heading h2 { font-size: clamp(37px, 3.9vw, 56px); line-height: 1.04; }
 .about-page-solutions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
 .about-page-solution { border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: var(--ink); color: #fff; transition: transform .25s, box-shadow .25s; }
-.about-page-solution:hover { transform: translateY(-6px); box-shadow: 0 12px 26px #11191d15; }
+.about-page-solution:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #11191d15; }
 .about-page-solution-image { height: 230px; overflow: hidden; }
 .about-page-solution-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .about-page-solution:hover img { transform: scale(1.025); }

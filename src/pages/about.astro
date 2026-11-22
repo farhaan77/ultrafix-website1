@@ -10,9 +10,7 @@ import blocks from '../assets/block-application.png';
 import tiles from '../assets/tile-application.png';
 import '../styles/content-pages.css';
 
-const brandRelationship = 'is a brand of Skylark Associates.';
 const brandIdentity = 'UltraFix operates under its own brand identity, delivering dedicated products, services, and customer support.';
-const aboutDescription = `UltraFix ${brandRelationship} ${brandIdentity}`;
 
 const values = [
   { icon: 'gear', line1: 'Quality', line2: 'Focused' },
@@ -28,7 +26,7 @@ const solutions = [
 ---
 <PageLayout
   title="About Us | UltraFix"
-  description={aboutDescription}
+  description={brandIdentity}
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
 >
   <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix silos and yellow safety railings at a construction chemicals facility" />
@@ -41,7 +39,6 @@ const solutions = [
       <div class="about-page-intro-copy" data-reveal>
         <p class="eyebrow">ABOUT ULTRAFIX</p>
         <h2 id="about-intro-title">A TRUSTED NAME IN<br /><span>CONSTRUCTION CHEMICALS</span></h2>
-        <p><strong>UltraFix</strong> {brandRelationship}</p>
         <p>{brandIdentity}</p>
         <p>UltraFix develops construction chemical solutions for building, bonding and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
         <p>We work to support stronger, safer and more durable spaces.</p>
@@ -50,7 +47,7 @@ const solutions = [
   </section>
 
   <section class="about-page-values" aria-label="Our values">
-    <div class="container about-page-values-grid">
+    <div class="container about-page-values-grid" data-reveal-group>
       {values.map(value => <div class="about-page-value" data-reveal><Icon name={value.icon} size={55} /><h3>{value.line1}<br />{value.line2}</h3></div>)}
     </div>
   </section>
@@ -66,7 +63,7 @@ const solutions = [
   <section class="about-page-solutions" aria-labelledby="about-solutions-title">
     <div class="container">
       <div class="about-page-solutions-heading" data-reveal><p class="eyebrow">STRONGER BONDS. BETTER BUILDS.</p><h2 id="about-solutions-title">SOLUTIONS THAT BUILD <span>CONFIDENCE</span></h2></div>
-      <div class="about-page-solutions-grid">
+      <div class="about-page-solutions-grid" data-reveal-group>
         {solutions.map(solution => <a class="about-page-solution" href="/products/" data-reveal><div class="about-page-solution-image"><Image src={solution.image} alt={solution.alt} widths={[400, 650, 900]} sizes="(max-width: 760px) 100vw, 33vw" format="webp" quality={85} loading="lazy" /></div><div class="about-page-solution-copy"><h3>{solution.title}</h3><p>{solution.description}</p><span class="about-page-solution-arrow"><Icon name="arrow" size={23} /></span></div></a>)}
       </div>
     </div>

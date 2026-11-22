@@ -33,13 +33,13 @@ const benefits = [
           <div class="hero-pillars" data-hero-animate><div><Icon name="badge" size={43} /><span>Reliable</span></div><div><Icon name="shield" size={43} /><span>Durable</span></div><div><Icon name="clock" size={43} /><span>Efficient</span></div></div>
           <a class="button button-yellow hero-button" href="#products" data-hero-animate>Explore Our Products <Icon name="arrow" size={24} /></a>
         </div>
-        <div class="hero-products" data-hero-animate><span class="hero-product-plinth" aria-hidden="true"></span>{allProductPackaging.map((pack, index) => <Image src={pack.src} alt={pack.alt} widths={[160, 280, 420, 640]} sizes="(max-width: 760px) 30vw, 14vw" format="webp" quality={90} loading="eager" class={`hero-pack hero-pack-${index}`} />)}</div>
+        <div class="hero-products" data-hero-media><span class="hero-product-plinth" aria-hidden="true"></span>{allProductPackaging.map((pack, index) => <Image src={pack.src} alt={pack.alt} widths={[160, 280, 420, 640]} sizes="(max-width: 760px) 30vw, 14vw" format="webp" quality={90} loading="eager" class={`hero-pack hero-pack-${index}`} />)}</div>
       </div>
       <span class="hero-edge-accent" aria-hidden="true"></span>
     </section>
 
     <section class="benefit-strip" aria-label="The UltraFix advantage">
-      <div class="container benefit-grid">{benefits.map(benefit => <div class="benefit"><Icon name={benefit.icon} size={44} /><p>{benefit.line1}<br />{benefit.line2}</p></div>)}</div>
+      <div class="container benefit-grid" data-reveal>{benefits.map(benefit => <div class="benefit"><Icon name={benefit.icon} size={44} /><p>{benefit.line1}<br />{benefit.line2}</p></div>)}</div>
     </section>
 
     <section class="about-section" id="about" aria-labelledby="about-title">
@@ -52,7 +52,7 @@ const benefits = [
     <section class="products-section" id="products" aria-labelledby="products-title">
       <div class="container">
         <div class="section-heading" data-reveal><p class="eyebrow">OUR PRODUCT RANGE</p><h2 id="products-title">SOLUTIONS FOR <span>EVERY SURFACE</span></h2><p>From blockwork and tile fixing to a smooth final finish.</p></div>
-        <div class="product-grid">{categories.map((category, index) => <ProductCard category={category} index={index} />)}</div>
+        <div class="product-grid" data-reveal-group>{categories.map((category, index) => <ProductCard category={category} index={index} />)}</div>
         <div class="approach-note" id="our-approach" data-reveal><span class="approach-icon"><Icon name="shield" size={28} /></span><p><strong>The right product. The right application.</strong><span>Our focus is dependable performance, practical guidance and stronger spaces.</span></p><a class="text-link" href="/contact/#enquiry">Find Your Solution <Icon name="arrow" size={22} /></a></div>
       </div>
     </section>

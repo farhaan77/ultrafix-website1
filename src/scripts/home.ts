@@ -62,11 +62,24 @@ searchDialog?.addEventListener('click', event => {
 gsap.registerPlugin(ScrollTrigger);
 const motion = gsap.matchMedia();
 motion.add('(prefers-reduced-motion: no-preference)', () => {
+  const compact = window.matchMedia('(max-width: 760px)').matches;
   const hero = document.querySelectorAll('[data-hero-animate]');
-  if (hero.length) gsap.from(hero, { y: 17, opacity: 0, duration: .65, stagger: .09, ease: 'power2.out', delay: .08, clearProps: 'all' });
-  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element => gsap.from(element, {
-    y: 24, opacity: 0, duration: .65, ease: 'power2.out', clearProps: 'all',
-    delay: Number(element.style.getPropertyValue('--reveal-order') || 0) * .08,
-    scrollTrigger: { trigger: element, start: 'top 94%', once: true },
-  }));
+  const heroMedia = document.querySelectorAll('[data-hero-media]');
+  // The product display enters as one unit, preserving the bag arrangement.
+  const entrance = gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'opacity,transform' } });
+  if (hero.length) entrance.from(hero, { y: compact ? 8 : 12, opacity: 0, duration: .5, stagger: .055 }, 0);
+  if (heroMedia.length) entrance.from(heroMedia, { y: compact ? 10 : 16, opacity: .45, duration: .7 }, .1);
+
+  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element => {
+    const group = element.parentElement;
+    const order = group?.hasAttribute('data-reveal-group')
+      ? [...group.children].filter(child => child.hasAttribute('data-reveal')).indexOf(element)
+      : Number(element.style.getPropertyValue('--reveal-order') || 0);
+    gsap.from(element, {
+      y: compact ? 10 : 16, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'opacity,transform',
+      // Small-screen cards enter independently instead of waiting for their row.
+      delay: compact ? 0 : Math.min(Math.max(order, 0), 3) * .06,
+      scrollTrigger: { trigger: element, start: 'top 92%', once: true },
+    });
+  });
 });

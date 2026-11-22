@@ -1,5 +1,29 @@
 # Website verification
 
+## T-01 cached image URL correction 22 November 2026
+
+- Investigated the running T-01 page rather than only the source files. The page had the new Tile Adhesive label and alt text, and its raw image bytes matched the selected photo. Downloaded and inspected the optimized response: it also showed the new white ceramic tile photo, but the unchanged URL was served with public, max-age=31536000 and could remain cached in the browser.
+- Renamed the image to t01-ceramic-application.png and updated its import, giving the gallery, thumbnail and How to use image fresh URLs. The generated photo's bytes and the supplied packaging artwork are preserved.
+- Verified the running page now references the new filename, the optimized image responds with HTTP 200, and its served source matches the selected photo's SHA-256. No references to the prior filename remain in current page/data/script sources. The production build and all 11 integration tests pass.
+
+## T-01 tile imagery and gallery label 22 November 2026
+
+- Changed only the T-01 image-area label to Tile Adhesive through a product-specific gallery label. Category filters and the other products' image labels retain their existing names.
+- Replaced the T-01 application photo with a close-up of white glazed ceramic floor tile installation, showing gloved hands only. The shared product photo updates both its application gallery view and How to use image; the supplied packaging artwork is retained.
+- Inspected the generated photo for tile appearance, framing and hands-only composition. Astro/TypeScript reports zero errors, warnings or hints across 32 files; the production build and all 11 integration tests pass. Local checks confirm nine content pages and 13 checked image responses return HTTP 200.
+
+## About Us sentence removal 22 November 2026
+
+- Removed the sentence identifying UltraFix as a brand of Skylark Associates from the About Us introduction and its search and social-sharing descriptions. The independent-brand paragraph and remaining introduction copy are preserved.
+- The production build and all 11 integration tests pass. Local checks confirm nine content pages and 13 checked image responses return HTTP 200.
+
+## Restrained website animation 22 November 2026
+
+- Refined the existing GSAP entrance sequence to 500 ms text reveals with 55 ms staggering and a separate 700 ms product display entrance. The homepage product arrangement moves as a group; gallery imagery uses the same restrained entrance on all product pages.
+- Added one-time reveals to the homepage advantages, catalogue and related-product grids, product specification introductions and packaging content. Desktop card groups use at most 180 ms of stagger; mobile uses shorter travel with no row delay. Technical tables and installation instructions remain immediately available.
+- Added animated navigation underlines and a 2 px button lift for precise hover pointers. Normalized homepage and About card lifts to 4 px. Existing reduced-motion support disables entrance effects, removes card movement and uses immediate transitions. No new dependencies, looping effects or parallax were added.
+- Astro/TypeScript reports zero errors, warnings or hints across 32 files. The production build and all 11 integration tests pass, covering navigation, search, filtering, galleries, forms and the footer year. Local checks confirm nine content pages and 13 checked image responses return HTTP 200. Visual browser review remains unavailable through the internal browser connection; these results verify compilation, behavior and served assets rather than visual animation quality.
+
 ## Centered footer and packaging heading 22 November 2026
 
 - Combined copyright and brand attribution into one centered paragraph. The desktop grid keeps the text centered independently of the Back to top link, with natural text wrapping and a centered Back to top link at narrower widths.

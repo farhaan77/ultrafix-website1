@@ -11,7 +11,7 @@ import banner from '../../assets/products-hero.png';
   <section class="catalogue-range" id="product-range" aria-labelledby="range-heading">
     <div class="container"><div class="section-heading" data-reveal><p class="eyebrow">PRODUCT INFORMATION</p><h2 id="range-heading">EXPLORE OUR <span>PRODUCTS</span></h2></div>
       <div class="catalogue-toolbar"><div class="catalogue-filters" role="group" aria-label="Filter products by range"><button class="filter-chip is-active" type="button" data-product-filter="all" aria-pressed="true">All Products</button>{categories.map(category => <button class="filter-chip" type="button" data-product-filter={category.id} aria-pressed="false">{category.title}</button>)}</div><p data-product-count aria-live="polite">{products.length} products shown</p></div>
-      <div class="catalogue-grid">{products.map(product => <CatalogueCard product={product} />)}</div>
+      <div class="catalogue-grid" data-reveal>{products.map(product => <CatalogueCard product={product} />)}</div>
     </div>
   </section>
   <section class="interior-cta"><div class="container"><h2>Not sure which product to choose?</h2><a class="button button-yellow" href="/contact/#enquiry">Talk to Our Team <Icon name="arrow" size={22} /></a></div></section>

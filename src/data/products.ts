@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import blockPhoto from '../assets/block-application.png';
 import plasterPhoto from '../assets/about-hands.png';
 import tilePhoto from '../assets/tile-application.png';
-import t01Application from '../assets/t01-application.png';
+import t01Application from '../assets/t01-ceramic-application.png';
 import t02Application from '../assets/t02-application.png';
 import t03Application from '../assets/t03-application.png';
 import blockBag from '../assets/block-bag.png';
@@ -32,7 +32,7 @@ export type ProductHighlightIcon = 'link' | 'crack' | 'trowel' | 'waves' | 'shie
 export interface Product {
   slug: string; name: string; displayPrefix: string; displayTitle: string; categoryId: string;
   summary: string; description: string; bag: ImageMetadata; bagAlt: string;
-  photo: ImageMetadata; photoAlt: string; highlights: Array<{ icon: ProductHighlightIcon; label: string }>; applications: string[]; related: string[];
+  photo: ImageMetadata; photoAlt: string; galleryLabel?: string; highlights: Array<{ icon: ProductHighlightIcon; label: string }>; applications: string[]; related: string[];
   details?: ProductDetails;
 }
 
@@ -61,7 +61,7 @@ export const products: Product[] = [
     slug: 't-01-tile-adhesive', name: 'T-01 Tile Adhesive', displayPrefix: 'UltraFix T-01', displayTitle: 'Tile Adhesive', categoryId: 'tile-stone-adhesives',
     summary: 'Cement-based tile adhesive for new construction.',
     description: 'UltraFix T-01 is a highly polymer modified adhesive for fixing vitrified tiles, cement tiles and small porous stones. Recommended uses include ceramic tiles and medium porosity vitrified tiles on internal walls and floors, and external floors, with technical guidance for wall cladding and external applications.',
-    bag: t01, bagAlt: 'UltraFix T-01 Tile Adhesive yellow and green bag', photo: t01Application, photoAlt: 'Gloved hands aligning a ceramic floor tile and yellow spacer over fresh adhesive',
+    bag: t01, bagAlt: 'UltraFix T-01 Tile Adhesive yellow and green bag', photo: t01Application, photoAlt: 'Gloved hands fitting a white glazed ceramic floor tile over fresh adhesive', galleryLabel: 'Tile Adhesive',
     highlights: [{ icon: 'layers', label: 'Strong\nAdhesion' }, { icon: 'tiles', label: 'For Wall\n& Floor' }, { icon: 'badge', label: 'Reliable\nPerformance' }],
     applications: ['Internal floors and walls', 'External floors with suitability confirmation', 'Vitrified tiles, ceramic tiles, cement tiles and small porous natural stones'],
     details: productDetails['t-01-tile-adhesive'],
