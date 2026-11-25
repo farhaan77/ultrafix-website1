@@ -42,7 +42,7 @@ export const products: Product[] = [
     summary: 'High-strength, ready-to-use mortar for AAC/CLC and concrete blocks.',
     description: 'UltraFix Block Jointer bonds AAC blocks and fly ash bricks in internal and external walls. The thin joint application uses a 2–3 mm layer, compared with conventional sand cement joints of 10–12 mm, for precise block laying with less material at site.',
     bag: blockBag, bagAlt: categories[0].bagAlt, photo: blockPhoto, photoAlt: categories[0].photoAlt,
-    highlights: [{ icon: 'link', label: 'High\nBond Strength' }, { icon: 'crack', label: 'Crack\nResistant' }, { icon: 'trowel', label: 'Easy\nApplication' }],
+    highlights: [],
     applications: ['Internal AAC block walls', 'External AAC block walls', 'Fly ash brick laying and jointing'],
     details: productDetails['block-jointer'],
     related: ['ready-mix-plaster', 't-01-tile-adhesive'],

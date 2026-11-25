@@ -27,6 +27,7 @@
 .detail-highlight-icon { display: grid; place-items: center; width: 54px; height: 54px; border: 1.5px solid var(--ink); border-radius: 50%; color: var(--ink); }
 .detail-highlight-label { font-size: 14px; font-weight: 600; line-height: 1.35; white-space: pre-line; }
 .detail-actions.product-hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: none; }
+.detail-summary + .detail-actions.product-hero-actions { margin-top: 26px; }
 .detail-actions.product-hero-actions .button { justify-content: center; gap: 22px; font-size: 20px; min-height: 51px; }
 .button-brochure { color: var(--ink); background: #fff; border-color: #293a40; }
 .button-brochure:not(:disabled):hover { color: #fff; background: #17262d; }
@@ -44,6 +45,16 @@
 .detail-section h2,.detail-technical-wrap h2 { font-size: clamp(36px,4vw,55px); line-height: 1.02; }
 .detail-section .eyebrow,.detail-technical-wrap .eyebrow,.detail-support .eyebrow { font-size: 10px; letter-spacing: 1.6px; margin-bottom: 16px; }
 .detail-benefits { padding-top: 55px; }
+.detail-benefit-cards { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.detail-benefit-cards li { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 14px; border: 1px solid var(--detail-border); border-radius: 5px; background: #fcfcfa; text-align: center; }
+.detail-benefit-circle { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid #bca447; border-radius: 50%; background: #fff9df; color: var(--ink); }
+.detail-benefit-cards h3 { max-width: 13ch; font-family: 'Barlow',sans-serif; font-size: 16px; font-weight: 600; font-style: normal; line-height: 1.4; }
+.detail-pack-facts.has-coverage { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 24px; }
+.detail-pack-facts.has-coverage dt { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.detail-pack-facts.has-coverage dd { font-size: clamp(26px,3vw,38px); }
+.detail-coverage-note { font-size: 14px; color: #5d6c72; line-height: 1.5; margin-top: 9px; }
+@media(max-width:1100px) { .detail-benefit-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:520px) { .detail-benefit-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .detail-benefit-cards li { padding: 22px 12px; } }
 .detail-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 60px; margin-bottom: 34px; }
 .detail-section-heading > p { max-width: 340px; font-size: 16px; line-height: 1.6; color: #607075; }
 .detail-benefits-scroll { overflow-x: auto; }

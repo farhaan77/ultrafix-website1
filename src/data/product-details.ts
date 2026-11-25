@@ -13,12 +13,13 @@ export interface ProductDetails {
   substrates: string[];
   suitabilityNote?: string;
   benefits?: Array<{ feature: string; advantage: string; benefit: string }>;
+  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield'; label: string }>;
   benefitNote?: string;
   specifications: Array<{ title: string; rows: ProductSpecification[] }>;
   guidance: Array<{ id: string; title: string; steps: string[]; ordered?: boolean; note?: string }>;
   technicalNotes: string[];
   reviewNotes?: string[];
-  packaging: { size: string; shelfLife: string; storage: string[] };
+  packaging: { size: string; shelfLife: string; storage: string[]; coverage?: { value: string; note: string } };
 }
 
 // Adapted for the UltraFix client preview from t1.jpeg, t2.jpeg, plater.jpeg
@@ -296,14 +297,14 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Shelf life', value: '6 months', note: 'From manufacture' },
     ],
     substrates: ['AAC blocks', 'Fly ash bricks'],
-    benefits: [
-      { feature: 'Uniform thin layer', advantage: 'Less material at site', benefit: 'Saves time, cost and handling' },
-      { feature: 'Self curing', advantage: 'Water curing not required*', benefit: 'Saves labour, time and water' },
-      { feature: 'Slow setting', advantage: 'Low initial heat of hydration', benefit: 'Minimizes cracks' },
-      { feature: 'Better adhesion', advantage: 'Less waste and better joints', benefit: 'Higher construction efficiency' },
-      { feature: 'Compressive strength', advantage: 'Better wall strength', benefit: 'Long term durability' },
+    benefitHighlights: [
+      { icon: 'link', label: 'High Bond Strength' },
+      { icon: 'trowel', label: 'Easy Application' },
+      { icon: 'blocks', label: 'Uniform Jointing' },
+      { icon: 'crack', label: 'Crack Resistance' },
+      { icon: 'waste', label: 'Reduced Wastage' },
+      { icon: 'shield', label: 'Durable Finish' },
     ],
-    benefitNote: '* Confirm the curing method: the features state self curing, while the precaution instructions also describe spraying water and covering the wall to retain moisture.',
     specifications: [
       { title: 'Product characteristics', rows: [
         appearance,
@@ -313,13 +314,6 @@ export const productDetails: Record<string, ProductDetails> = {
         { label: 'Pot life', value: '1–2 hours, depending on climate conditions' },
         { label: 'Workability', value: 'Excellent' },
         { label: 'Hard dry', value: 'Approximately 24 hours' },
-      ] },
-      { title: 'Technical specifications', rows: [
-        { label: 'Compressive strength at 28 days', value: '>5.0 N/mm', note: 'Unit as printed; confirm the strength unit.', confirm: true },
-        { label: 'Maximum particle size', value: '1 mm' },
-        { label: 'Workability', value: '170–180 mm with 28% water at 27°C' },
-        { label: '“Slit content in sand”', value: '<1.0%', note: 'Parameter name as printed; confirm the intended test.', confirm: true },
-        { label: 'Splitting tensile strength', value: '>0.32 N/mm square', note: 'ASTM method stated; confirm the exact test method and unit.', confirm: true },
       ] },
     ],
     guidance: [
@@ -333,25 +327,20 @@ export const productDetails: Record<string, ProductDetails> = {
         'Confirm the mixing sequence for the 40 kg bag with the technical team before preparing the material.',
       ] },
       { id: 'installation', title: 'Application', ordered: true, steps: [
-        'Apply a 2–3 mm layer on the brick or block with a masonry trowel.',
+        'Apply a 3–6 mm layer on the brick or block with a masonry trowel.',
         'Spread smoothly and avoid air bubbles in the mixture, which can lead to cracks.',
         'Wait approximately 30 minutes, or until the jointer begins to stiffen, before removing excess material from the sides or drips.',
       ] },
-      { id: 'precautions', title: 'Precautions and curing', steps: [
-        'The product contains eco friendly filler and additives.',
-        'Confirm curing with the technical team: the precaution text describes spraying water on the wall and covering it with a plastic sheet, while the features state that water curing is not required.',
-        'If the product enters the eyes, wash with clean water for 15 minutes and seek medical help if required.',
-      ] },
     ],
-    technicalNotes: [
-      'The stated 3 mm joint is compared with conventional sand cement joints of 10–12 mm.',
-    ],
+    technicalNotes: [],
     reviewNotes: [
       'Confirm the marked units, existing joint removal depth, mixing sequence and curing method with the technical team.',
+      'The features state self curing, while the source precaution instructions also describe spraying water and covering the wall to retain moisture.',
     ],
     packaging: {
       size: '40 kg', shelfLife: '6 months',
-      storage: ['Shelf life is measured from the date of manufacture.', 'Store in a cool, dry place, free from moisture and water.'],
+      coverage: { value: '~ 24–28 sq. ft.', note: 'For 3 mm joint thickness' },
+      storage: ['Store in a cool, dry place, free from moisture and water.'],
     },
   },
 };

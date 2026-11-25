@@ -1,5 +1,29 @@
 # Website verification
 
+## Block Jointer application thickness 26 November 2026
+
+- Updated the Application guide under How to use from a 2–3 mm layer to a 3–6 mm layer, as requested.
+- Verified the running Block Jointer page returns HTTP 200, includes the updated application sentence, and omits the previous application sentence.
+
+## Block Jointer benefits introduction 26 November 2026
+
+- Removed the paragraph beginning From material preparation to the finished surface from Block Jointer's Benefits heading. The six icon cards and section heading remain; the paragraph stays on other product pages where the Benefits section is present.
+- Production build passes. Live HTTP checks return 200 for Block Jointer and Ready Mix Plaster and confirm the paragraph is absent from Block Jointer but retained on Ready Mix Plaster.
+
+## Block Jointer benefit cards and coverage 26 November 2026
+
+- Replaced the Block Jointer benefits table with the six supplied benefit labels, using circular line icons and a responsive six/three/two-column card grid. Retained its Benefits navigation anchor and the previously removed hero strip stays absent.
+- Renamed its packaging section to Packaging & Coverage and replaced the shelf-life display with approximately 24–28 sq. ft. for 3 mm joint thickness. Retained bag size and storage instructions; other product layouts and values are unchanged.
+- Updated existing integration checks for the supplied benefit labels, coverage value and joint-thickness condition, absence of shelf life, and retained product content.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 32 files. Local preview checks confirm all nine content pages and 13 checked image responses return HTTP 200.
+
+## Block Jointer section removals 26 November 2026
+
+- Removed the three-icon hero highlights, the five-row Technical specifications table and its comparison note, and the Precautions and curing accordion shown in the client's screenshots. Product characteristics, the other three guides, gallery, packaging and related products remain.
+- Added spacing between the description and actions when highlights are absent. Kept the source curing discrepancy in internal review notes instead of a visible note referring to removed guidance. Other products retain their current sections and highlights.
+- Updated existing content checks to verify the requested omissions while checking retained characteristics, guides and the other products' icon strips.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 32 files. Restarted the stopped local preview; all nine content pages and 13 checked image responses return HTTP 200.
+
 ## T-01 cached image URL correction 22 November 2026
 
 - Investigated the running T-01 page rather than only the source files. The page had the new Tile Adhesive label and alt text, and its raw image bytes matched the selected photo. Downloaded and inspected the optimized response: it also showed the new white ceramic tile photo, but the unchanged URL was served with public, max-age=31536000 and could remain cached in the browser.

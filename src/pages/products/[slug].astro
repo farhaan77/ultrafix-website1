@@ -22,7 +22,7 @@ const images = await Promise.all([
 ].map(async image => ({ ...image, optimized: await getImage({ src: image.source, width: 900, format: 'webp', quality: 88 }) })));
 
 const sections = [
-  ...(details?.benefits ? [{ id: 'benefits', label: 'Benefits' }] : []),
+  ...(details?.benefits || details?.benefitHighlights ? [{ id: 'benefits', label: 'Benefits' }] : []),
   { id: 'technical', label: 'Specifications' },
   { id: 'application', label: 'How to use' },
   { id: 'packaging', label: 'Packaging' },
@@ -57,7 +57,7 @@ const schema = {
         <p class="detail-purpose" data-hero-animate><span></span>{details?.purpose ?? 'Stone and tile fixing'}</p>
         <h1 id="product-title" data-hero-animate><span>{product.displayPrefix}</span>{product.displayTitle}</h1>
         <p class="detail-summary" data-hero-animate>{product.summary}</p>
-        <ul class="detail-highlights" aria-label="Product highlights" data-hero-animate>{product.highlights.map(highlight => <li><span class="detail-highlight-icon"><Icon name={highlight.icon} size={30} strokeWidth={1.6} /></span><span class="detail-highlight-label">{highlight.label}</span></li>)}</ul>
+        {product.highlights.length > 0 && <ul class="detail-highlights" aria-label="Product highlights" data-hero-animate>{product.highlights.map(highlight => <li><span class="detail-highlight-icon"><Icon name={highlight.icon} size={30} strokeWidth={1.6} /></span><span class="detail-highlight-label">{highlight.label}</span></li>)}</ul>}
         <div class="detail-actions product-hero-actions" data-hero-animate>
           <a class="button button-yellow" href={enquiryLink(product.slug)}>Enquire About This Product <Icon name="arrow" size={21} /></a>
           {site.brochureUrl ? <a class="button button-brochure" href={site.brochureUrl} download>Download Brochure <Icon name="download" size={21} /></a> : <button class="button button-brochure" type="button" disabled title="Brochure coming soon" aria-label="Download Brochure — coming soon">Download Brochure <Icon name="download" size={21} /></button>}
@@ -70,11 +70,11 @@ const schema = {
       <div class="container detail-nav-inner">{sections.map((section, index) => <a href={`#${section.id}`} data-product-section-link={section.id} aria-current={index === 0 ? 'location' : undefined}><span aria-hidden="true">0{index + 1}</span>{section.label}</a>)}</div>
     </nav>
 
-    {details?.benefits && <section class="container detail-section detail-benefits" id="benefits" aria-labelledby="benefits-title" data-product-section>
-      <div class="detail-section-heading" data-reveal><div><p class="eyebrow">WHY THIS PRODUCT</p><h2 id="benefits-title">Practical advantages.<br /><span>Better results.</span></h2></div><p>From material preparation to the finished surface, see how the product supports your work.</p></div>
-      <div class="detail-benefits-scroll" role="region" aria-label="Features advantages and benefits" tabindex="0">
+    {(details?.benefits || details?.benefitHighlights) && <section class="container detail-section detail-benefits" id="benefits" aria-labelledby="benefits-title" data-product-section>
+      <div class="detail-section-heading" data-reveal><div><p class="eyebrow">WHY THIS PRODUCT</p><h2 id="benefits-title">Practical advantages.<br /><span>Better results.</span></h2></div>{product.slug !== 'block-jointer' && <p>From material preparation to the finished surface, see how the product supports your work.</p>}</div>
+      {details.benefitHighlights ? <ul class="detail-benefit-cards" aria-label="Product benefits" data-reveal-group>{details.benefitHighlights.map(benefit => <li data-reveal><span class="detail-benefit-circle"><Icon name={benefit.icon} size={31} strokeWidth={1.6} /></span><h3>{benefit.label}</h3></li>)}</ul> : details.benefits && <div class="detail-benefits-scroll" role="region" aria-label="Features advantages and benefits" tabindex="0">
         <table class="detail-benefits-table"><caption class="sr-only">{product.name} features advantages and benefits</caption><thead><tr><th scope="col">Feature</th><th scope="col">Advantage</th><th scope="col">Your benefit</th></tr></thead><tbody>{details.benefits.map(benefit => <tr><th scope="row">{benefit.feature}</th><td>{benefit.advantage}</td><td><Icon name="check" size={17} />{benefit.benefit}</td></tr>)}</tbody></table>
-      </div>
+      </div>}
       {details.benefitNote && <p class="detail-footnote">{details.benefitNote}</p>}
     </section>}
 
@@ -107,8 +107,8 @@ const schema = {
 
     <section class="container detail-section detail-packaging" id="packaging" aria-labelledby="packaging-title" data-product-section>
       <div class="detail-pack-image" data-reveal><Image src={product.bag} alt={product.bagAlt} width={420} format="webp" quality={88} loading="lazy" /></div>
-      <div class="detail-pack-copy" data-reveal><p class="eyebrow">READY FOR YOUR SITE</p><h2 id="packaging-title">Packaging &amp; <span>Storage</span></h2>
-        {details ? <><dl class="detail-pack-facts"><div><dt>Bag size</dt><dd>{details.packaging.size}</dd></div><div><dt>Shelf life</dt><dd>{details.packaging.shelfLife}</dd></div></dl><h3>Storage guidance</h3><ul>{details.packaging.storage.map(instruction => <li>{instruction}</li>)}</ul></> : <p>Ask our team about current T-03 pack sizes, availability, shelf life and storage guidance for your project.</p>}
+      <div class="detail-pack-copy" data-reveal><p class="eyebrow">READY FOR YOUR SITE</p><h2 id="packaging-title">Packaging &amp; <span>{details?.packaging.coverage ? 'Coverage' : 'Storage'}</span></h2>
+        {details ? <><dl class:list={['detail-pack-facts', { 'has-coverage': !!details.packaging.coverage }]}><div><dt>Bag size</dt><dd>{details.packaging.size}</dd></div>{details.packaging.coverage ? <div><dt><Icon name="layers" size={19} />Coverage</dt><dd>{details.packaging.coverage.value}</dd><p class="detail-coverage-note">{details.packaging.coverage.note}</p></div> : <div><dt>Shelf life</dt><dd>{details.packaging.shelfLife}</dd></div>}</dl><h3>Storage guidance</h3><ul>{details.packaging.storage.map(instruction => <li>{instruction}</li>)}</ul></> : <p>Ask our team about current T-03 pack sizes, availability, shelf life and storage guidance for your project.</p>}
         <a class="text-link" href={enquiryLink(product.slug)}>Enquire About Supply <Icon name="arrow" size={22} /></a>
       </div>
     </section>

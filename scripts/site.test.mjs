@@ -247,7 +247,7 @@ test('supplied product values and application guidance remain present without re
     't-01-tile-adhesive': { values: ['18–20%', '3 hours at 25°C', '15–20 minutes at 25°C', '10 kN', '45–55 sq ft', 'IS 15477-2019'], pack: '20 kg', shelf: '12 months' },
     't-02-tile-adhesive': { values: ['20–23%', '3–4 hours at 25°C', '>25 minutes at 25°C', '12.5 kN', 'TYPE 2', 'EN 12004', 'ISO 13007'], pack: '20 kg', shelf: '12 months' },
     'ready-mix-plaster': { values: ['17–20%', '16–18 sq ft', 'Minimum 10 MPs in 28 days', '1.7–1.8 kg/L'], pack: '40 kg', shelf: '6 months' },
-    'block-jointer': { values: ['25–30%', '>5.0 N/mm', '170–180 mm with 28% water at 27°C', '>0.32 N/mm square'], pack: '40 kg', shelf: '6 months' },
+    'block-jointer': { values: ['25–30%', 'Natural graded sand', 'Approximately 24 hours'], pack: '40 kg', shelf: '6 months' },
   };
   for (const [slug, expectedData] of Object.entries(expected)) {
     const p = page(`/products/${slug}/`, { scripts: false });
@@ -258,9 +258,15 @@ test('supplied product values and application guidance remain present without re
       assert.equal(d.querySelectorAll('.detail-confirm-label, .needs-confirmation, .detail-values-note, .catalogue-data-status').length, 0);
       assert.doesNotMatch(d.querySelector('main').textContent, /Confirm with team|Confirm marked values|Confirm the marked values|Confirm the marked units/);
       assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.pack));
-      assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.shelf));
+      if (slug === 'block-jointer') {
+        const packaging = d.querySelector('#packaging').textContent;
+        assert.match(packaging, /Packaging & Coverage/);
+        assert.match(packaging, /~ 24–28 sq\. ft\./);
+        assert.match(packaging, /For 3 mm joint thickness/);
+        assert.doesNotMatch(packaging, /Shelf life|6 months/);
+      } else assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.shelf));
       const guides = [...d.querySelectorAll('[data-application-guide]')];
-      assert.equal(guides.length, 4);
+      assert.equal(guides.length, slug === 'block-jointer' ? 3 : 4);
       assert.equal(guides[0].open, true);
       assert.ok(guides.every(guide => guide.querySelectorAll('li').length > 0));
       assert.equal(d.querySelector('.detail-facts'), null);
@@ -268,11 +274,18 @@ test('supplied product values and application guidance remain present without re
       if (slug.includes('tile-adhesive')) {
         assert.match(d.querySelector('#application').textContent, /3–3.5 parts/);
         assert.match(d.querySelector('#application').textContent, /24 hours/);
-      } else {
+      } else if (slug !== 'block-jointer') {
         assert.equal(d.querySelectorAll('.detail-benefits-table tbody tr').length, 5);
       }
       if (slug === 'ready-mix-plaster') assert.match(d.querySelector('#application').textContent, /7–8 litres/);
-      if (slug === 'block-jointer') assert.match(d.querySelector('.detail-footnote').textContent, /Confirm the curing method/);
+      if (slug === 'block-jointer') {
+        assert.equal(d.querySelector('.detail-benefits-table'), null);
+        assert.deepEqual([...d.querySelectorAll('.detail-benefit-cards h3')].map(item => item.textContent), ['High Bond Strength', 'Easy Application', 'Uniform Jointing', 'Crack Resistance', 'Reduced Wastage', 'Durable Finish']);
+        assert.equal(d.querySelector('.detail-highlights'), null);
+        assert.doesNotMatch(specs, /Technical specifications|Compressive strength at 28 days|Maximum particle size|Splitting tensile strength|170–180 mm|The stated 3 mm joint/);
+        assert.doesNotMatch(d.querySelector('#application').textContent, /Precautions and curing/);
+        assert.equal(d.querySelector('.detail-footnote'), null);
+      } else assert.equal(d.querySelectorAll('.detail-highlights li').length, 3);
     } finally { await p.close(); }
   }
 });

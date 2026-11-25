@@ -45,14 +45,14 @@ This also checks that all five product galleries contain only the packaging and 
 - `/contact/` - contact placeholders, location placeholder, enquiry form and product context.
 - Custom 404 page, `robots.txt`, and `sitemap.xml`.
 
-The product template provides a two-image gallery (product packaging and application), sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. The old numerical facts strip is removed, with section navigation following the product hero directly. Inside the hero, each description is followed by a compact three-icon highlights strip adapted from the supplied product reference image, replacing the tick-mark list. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
+The product template provides a two-image gallery (product packaging and application), sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. The old numerical facts strip is removed, with section navigation following the product hero directly. Hero descriptions may be followed by a compact three-icon highlights strip adapted from the supplied reference image; Block Jointer omits this strip. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
 
 Homepage range cards and header category links open `/products/?category=<category>#product-range`, selecting the matching products directly in Explore Our Products. The former Find the Right Solution section is removed. Legacy category hash links still select the category and are normalized to the current catalogue URL. Product details begin with Benefits when present, otherwise Specifications; the Overview section and its navigation item are removed from all five product pages.
 
 ## Content updates
 
 - Product records: `src/data/products.ts`.
-- Descriptions and three-icon product highlights: `summary` and `highlights` in `src/data/products.ts`; line icons: `src/components/Icon.astro`.
+- Descriptions and optional three-icon product highlights: `summary` and `highlights` in `src/data/products.ts`; line icons: `src/components/Icon.astro`. Block Jointer omits the icon strip, its separate Technical specifications table and comparison note, and the Precautions and curing accordion. Product characteristics and its first three application guides remain.
 - Product specifications, benefits, preparation, mixing, application and storage: `src/data/product-details.ts`.
 - Product detail layout: `src/pages/products/[slug].astro`, `src/components/ProductSpecifications.astro` and `src/styles/product-detail.css`.
 - Business details: environment variables defined in `.env.example`, consumed by `src/data/site.ts`.
@@ -82,7 +82,7 @@ The homepage headline is **High-Performance Construction Solutions**, with a lig
 
 The header and footer use the supplied black UltraFix logo in a white rectangular patch via `src/components/Logo.astro`. The original PNG is retained unchanged at `src/assets/ultrafix-logo.png`, including its trademark. CSS balances the image's unequal white margins to center the artwork inside the patch, with proportional sizing for desktop, tablet and mobile. The logo links home and has accessible text.
 
-The footer displays `© [current year] UltraFix. All Rights Reserved.` and **A Brand of Skylark Associates.** together in one centered line, wrapping when needed on smaller screens. The text beside the logo reads **Built for Modern Construction**. The company name links to `https://www.skylarkgroup.co/` in a new tab. A browser-side year function corrects cached build HTML on load, schedules the New Year rollover and refreshes when the page regains focus or visibility, so a new deployment is not required for the year to advance. The component's server-rendered fallback also uses the build's current year. All product pages use **Packaging & Storage** as the packaging section heading.
+The footer displays `© [current year] UltraFix. All Rights Reserved.` and **A Brand of Skylark Associates.** together in one centered line, wrapping when needed on smaller screens. The text beside the logo reads **Built for Modern Construction**. The company name links to `https://www.skylarkgroup.co/` in a new tab. A browser-side year function corrects cached build HTML on load, schedules the New Year rollover and refreshes when the page regains focus or visibility, so a new deployment is not required for the year to advance. The component's server-rendered fallback also uses the build's current year. Product pages use **Packaging & Storage**, except Block Jointer, which uses **Packaging & Coverage**.
 
 The homepage benefits strip highlights long-lasting performance, high bond strength, heavy-duty applications and low maintenance. It uses four equal columns on desktop and a two-by-two grid with aligned icons, readable labels and dividers on mobile.
 
@@ -107,6 +107,8 @@ An empty endpoint enables preview mode. The form explicitly states that messages
 The current preview remains `noindex, nofollow`, and robots.txt disallows indexing. Canonical URLs and absolute social images are emitted when a site URL is configured. The sitemap uses the local preview origin until that value is provided.
 
 ## Verification
+
+Block Jointer uses six icon benefit cards instead of the benefits table: High Bond Strength, Easy Application, Uniform Jointing, Crack Resistance, Reduced Wastage and Durable Finish. Its Packaging & Coverage section shows the 40 kg bag and approximately 24–28 sq. ft. coverage for 3 mm joint thickness, replacing the shelf-life display. Other products keep their existing benefits and packaging layout.
 
 Motion uses the existing GSAP setup: a short staggered text entrance, a separate subtle product-display entrance, and one-time section reveals. Desktop product and About cards stagger by 60 ms; smaller screens use shorter travel and no row delay. Navigation underlines and 2 px button lifts add restrained feedback, with card lifts capped at 4 px. There are no looping effects or parallax. Reduced-motion preferences disable entrance motion and animated hover movement; content remains visible without JavaScript.
 
