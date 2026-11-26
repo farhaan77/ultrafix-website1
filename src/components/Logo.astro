@@ -1,6 +1,6 @@
 ---
-import logo from '../assets/ultrafix-logo.png';
+import logo from '../assets/ultrafix-logo-tagline.jpeg';
 interface Props { footer?: boolean }
 const { footer = false } = Astro.props;
 ---
-<a href="/" class:list={['wordmark', { 'wordmark-footer': footer }]} aria-label="UltraFix™ home"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="UltraFix™" loading={footer ? 'lazy' : 'eager'} decoding="async" /></a>
+<a href="/" class:list={['wordmark', { 'wordmark-footer': footer }]} aria-label="UltraFix™ home"><span class="logo-artwork"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="UltraFix™ — Fix Right Build Strong" loading={footer ? 'lazy' : 'eager'} decoding="async" /></span></a>

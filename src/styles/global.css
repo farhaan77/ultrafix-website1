@@ -55,9 +55,10 @@ h2 > span { color: #b68200; }
 /* Shared header */
 .site-header { position: sticky; top: 0; z-index: 30; height: var(--header-height); background: #11191df7; color: #fff; border-bottom: 1px solid #ffffff0c; backdrop-filter: blur(14px); }
 .header-inner { display: flex; align-items: center; height: 100%; gap: 50px; }
-.wordmark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 220px; background: #fff; border-radius: 0; line-height: 0; overflow: hidden; }
-/* Balance the supplied PNG's white margins around the artwork and trademark. */
-.wordmark img { display: block; width: 100%; height: auto; transform: translate(-3.176%,-1.989%); }
+.wordmark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 220px; aspect-ratio: 614 / 176; background: #fff; border-radius: 0; line-height: 0; overflow: hidden; }
+/* Display the supplied artwork bounds without its large page canvas or outer border. */
+.logo-artwork { display: block; position: relative; flex: none; height: 88%; aspect-ratio: 2101 / 666; max-width: 88%; overflow: hidden; }
+.wordmark img { display: block; position: absolute; width: 117.94384%; max-width: none; height: auto; left: -8.99572%; top: -142.19219%; }
 .primary-nav { display: flex; align-items: center; margin-left: auto; gap: 42px; height: 100%; }
 .nav-link { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 600; white-space: nowrap; transition: color .2s; }
 .nav-link:hover, .nav-products[open] summary { color: var(--yellow); }

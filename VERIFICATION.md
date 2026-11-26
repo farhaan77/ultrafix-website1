@@ -1,5 +1,16 @@
 # Website verification
 
+## New supplied logo and black benefit borders 26 November 2026
+
+- Changed the six Block Jointer benefit-card borders to black, retaining yellow icon circles and dark symbols. The border override is scoped to Block Jointer.
+- Replaced the shared header/footer logo with the supplied new logo.jpeg, including the trademark and Fix Right Build Strong tagline. Kept the JPEG bytes unchanged and used a CSS artwork viewport to hide the large blank canvas and page border. Preserved the white patch's previous 614:176 ratio and responsive widths.
+- Visually checked the black card borders and centered header/footer artwork in Chrome. The production build and all 11 tests pass; Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine content pages and 13 checked image responses, including both new logo instances, return HTTP 200.
+
+## Block Jointer benefit icon colors 26 November 2026
+
+- Changed Block Jointer's six benefit icon circles to the same brand yellow background and dark ink symbols as the yellow buttons. Scoped the color override to Block Jointer's product identifier; the card layout, labels and other product styling are preserved.
+- Production build passes. Restarted the stopped local preview and checked Block Jointer and Ready Mix Plaster responses and product identifiers, with all six benefit circles present only on Block Jointer.
+
 ## Responsive source and font audit 26 November 2026
 
 - Reviewed the shared header/footer, homepage, catalogue, product details, About and Contact breakpoints. Existing rules provide stacked mobile layouts, a mobile menu, responsive images, wrapping filters and scrollable product navigation/tables.

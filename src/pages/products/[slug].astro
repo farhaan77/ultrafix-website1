@@ -36,7 +36,7 @@ const schema = {
 ---
 <PageLayout title={`${product.name} | UltraFix™`} description={product.summary} breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products/' }, { label: product.name }]} structuredData={schema}>
   <div class="product-top-band" slot="hero" aria-hidden="true"></div>
-  <article class="detail-page">
+  <article class="detail-page" data-product={product.slug}>
     <section class="container detail-hero" aria-labelledby="product-title">
       <div class="detail-gallery" data-hero-media>
         <div class="detail-gallery-stage" data-gallery-stage data-gallery-kind="packaging">
