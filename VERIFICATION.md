@@ -1,5 +1,10 @@
 # Website verification
 
+## Product card button backgrounds 26 November 2026
+
+- Changed homepage Explore Products and catalogue/related View Product actions to the existing yellow button styling, with dark text, rounded corners, hover feedback and keyboard focus outlines. Added compact card sizing and retained each action's destination and card alignment.
+- Production build and all 11 integration tests pass. Live HTTP checks confirm three yellow card buttons on the homepage and five on the catalogue, with both pages returning HTTP 200.
+
 ## Block Jointer application thickness 26 November 2026
 
 - Updated the Application guide under How to use from a 2–3 mm layer to a 3–6 mm layer, as requested.

@@ -39,6 +39,9 @@ h2 > span { color: #b68200; }
 .button:hover svg, .text-link:hover svg { transform: translateX(5px); }
 .button-yellow { background: var(--yellow); color: var(--ink); }
 .button-yellow:hover { background: #ffda3c; box-shadow: 0 5px 22px #ffc40020; }
+.card-action { align-self: flex-start; width: fit-content; max-width: 100%; min-height: 46px; padding: 10px 16px; gap: 12px; font-size: 19px; font-style: normal; text-align: center; }
+.catalogue-product-copy .card-action { margin-top: auto; }
+.product-content .card-action { margin-top: 23px; }
 .button-outline { color: var(--ink); border-color: #efb600; background: #ffffff40; }
 .button-outline:hover { background: var(--yellow); }
 .button-dark-outline { background: transparent; color: var(--yellow); border-color: var(--yellow); }
