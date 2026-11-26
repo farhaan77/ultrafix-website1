@@ -41,11 +41,13 @@ test('all pages have complete metadata, valid links and optimized local assets',
   try {
     for (const [route, { document }] of loaded) {
       assert.doesNotMatch(document.documentElement.outerHTML, /repair/i, `${route}: construction-focused wording throughout the page and metadata`);
-      assert.match(document.querySelector('.footer-bottom').textContent, /© \d{4} UltraFix\. All Rights Reserved\./);
+      assert.match(document.querySelector('.footer-bottom').textContent, /© \d{4} UltraFix™\. All Rights Reserved\./);
+      assert.doesNotMatch(document.body.textContent, /\b(?:UltraFix|ULTRAFIX)(?!™)/, `${route}: brand mentions include the trademark`);
+      assert.doesNotMatch(document.body.textContent, /™™/, `${route}: trademark is not duplicated`);
       assert.match(document.querySelector('.footer-brand').textContent, /A Brand of Skylark Associates\./);
       assert.equal(document.querySelectorAll('h1').length, 1, `${route}: one main heading`);
       assert.equal(document.documentElement.lang, 'en');
-      assert.ok(document.title.includes('UltraFix'));
+      assert.ok(document.title.includes('UltraFix™'));
       assert.ok(!titles.has(document.title), `${route}: unique title`);
       titles.add(document.title);
       assert.ok(document.querySelector('meta[name="description"]').content.length > 35);

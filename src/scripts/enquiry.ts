@@ -37,7 +37,7 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
     const title = widget!.querySelector<HTMLElement>('[data-result-title]');
     const message = widget!.querySelector('[data-result-message]');
     if (title) title.textContent = sent ? 'Thank you for your enquiry.' : 'Your enquiry preview';
-    if (message) message.textContent = sent ? 'Your message has been sent. The UltraFix team will be in touch.' : 'This is a preview. No message has been sent.';
+    if (message) message.textContent = sent ? 'Your message has been sent. The UltraFix™ team will be in touch.' : 'This is a preview. No message has been sent.';
     const edit = widget!.querySelector('[data-edit-enquiry]');
     if (edit) edit.textContent = sent ? 'Write Another Enquiry' : 'Edit Enquiry';
     if (sent) form.reset();

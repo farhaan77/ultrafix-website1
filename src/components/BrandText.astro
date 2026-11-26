@@ -1,0 +1,5 @@
+---
+interface Props { text: string }
+const parts = Astro.props.text.split('™');
+---
+<span class="brand-text">{parts.map((part, index) => <Fragment>{part}{index < parts.length - 1 && <span class="brand-trademark">™</span>}</Fragment>)}</span>

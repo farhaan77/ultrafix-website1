@@ -1,5 +1,7 @@
 /* Product details: readable reference content within the UltraFix visual system. */
 .detail-page { --detail-border: #dce1df; }
+.detail-page #related-title { scroll-margin-top: 64px; }
+.detail-hero > *, .detail-technical-layout > *, .detail-guidance-layout > *, .detail-packaging > * { min-width: 0; }
 .detail-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(35px,6vw,84px); padding-block: 20px 40px; }
 .detail-gallery { min-width: 0; }
 .detail-gallery-stage { position: relative; display: grid; place-items: center; height: 465px; padding: 46px 42px 40px; background: radial-gradient(ellipse at 50% 40%,#fff 15%,#f0f1ed 100%); border: 1px solid #e6e8e2; border-radius: 5px; overflow: hidden; }
@@ -20,6 +22,7 @@
 .detail-purpose > span { width: 24px; height: 3px; background: var(--yellow); flex-shrink: 0; }
 .detail-intro h1 { font-size: clamp(51px,5.35vw,77px); letter-spacing: -.7px; line-height: .99; margin-block: 19px 22px; }
 .detail-intro h1 > span { display: block; font-size: .52em; letter-spacing: -.1px; line-height: 1.15; margin-bottom: 5px; }
+.detail-intro h1 .brand-trademark { position: relative; top: -.85em; font-size: .4em; line-height: 0; letter-spacing: 0; margin-left: .15em; }
 .detail-summary { font-size: 20px; line-height: 1.45; max-width: 510px; color: #465258; }
 .detail-highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; padding: 18px 0; margin: 24px 0; border-block: 1px solid var(--detail-border); }
 .detail-highlights li { display: flex; flex-direction: column; align-items: center; gap: 11px; padding-inline: 8px; text-align: center; }

@@ -1,5 +1,30 @@
 # Website verification
 
+## Responsive source and font audit 26 November 2026
+
+- Reviewed the shared header/footer, homepage, catalogue, product details, About and Contact breakpoints. Existing rules provide stacked mobile layouts, a mobile menu, responsive images, wrapping filters and scrollable product navigation/tables.
+- Rechecked the hero with the actual Barlow fonts at 18 viewport widths from 320 to 2560 px. Calculated heading clearance is at least 45.7 px and approximately 77% of the rear product bags remains visible above the front row. These are font/CSS calculations, not browser-rendered measurements.
+- Improved narrow related-product cards: below 600 px they now use a single column with readable typography and room for the yellow View Product button. Added shrinkable form-grid tracks, labels/controls, card copy and product-layout grid children to reduce intrinsic-width overflow risks.
+- Initial internal-browser access was unavailable. After the user's request to continue in Google Chrome, completed native Chrome visual checks using its responsive device toolbar at 320, 390, 768 and 1440 px widths. Reviewed homepage hero/cards, catalogue/filtering, Block Jointer benefits/coverage/related cards/footer, T-03 gallery/actions/technical tables, About content and Contact form across representative sizes. Checked menu opening, product filtering and gallery switching with visible results.
+- Related cards and form fields fit the reviewed narrow layouts after the adjustments. Added a scroll offset to the related-products heading so direct anchor navigation clears the sticky product navigation. Chrome viewport emulation is not a test on physical iOS/Android hardware.
+- Visually rechecked the corrected heading at 320 px and restored Chrome's normal desktop view after testing. Final production build and all 11 integration tests pass; Astro/TypeScript checks report zero errors, warnings or hints across 33 files.
+
+## Product heading trademark size 26 November 2026
+
+- Reduced the product-title trademark to 40% of the brand prefix font size and raised it to sit near the top of the name, with a small gap. It retains regular weight and upright styling. The proportional rule applies to all five product headings across viewport sizes without changing the brand name or logo artwork.
+- Production build and all 11 integration tests pass, including product galleries and branding checks.
+
+## Regular-weight trademark styling 26 November 2026
+
+- Isolated the ™ glyph in product title prefixes and bold brand labels with a shared text component. The mark uses regular-weight, upright Barlow text while the brand retains its original heading weight and style. Plain-text metadata and supplied artwork are preserved.
+- Production build and all 11 tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. The live Block Jointer page returns HTTP 200 and includes the separately styled trademark markup.
+
+## UltraFix trademark text 26 November 2026
+
+- Added the typographic ™ symbol to UltraFix and ULTRAFIX mentions throughout page text, product prefixes and descriptions, footer, search heading, enquiry success response, image descriptions, accessible labels, metadata and structured brand names.
+- Preserved supplied logo/packaging artwork and technical identifiers, including routes, asset paths and external URLs. Extended the existing all-page checks for trademarked text, footer copyright, page titles and duplicate marks.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 32 files. Restarted the stopped local preview; all nine content pages and 13 checked image responses return HTTP 200.
+
 ## Product card button backgrounds 26 November 2026
 
 - Changed homepage Explore Products and catalogue/related View Product actions to the existing yellow button styling, with dark text, rounded corners, hover feedback and keyboard focus outlines. Added compact card sizing and retained each action's destination and card alignment.

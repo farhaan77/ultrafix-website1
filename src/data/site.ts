@@ -6,7 +6,7 @@ function optionalHttpUrl(value: string | undefined): string {
 }
 
 export const site = {
-  name: 'UltraFix',
+  name: 'UltraFix™',
   // Add the approved PDF under public/brochures, then set its public path here.
   brochureUrl: '',
   phone: import.meta.env.PUBLIC_BUSINESS_PHONE?.trim() ?? '',

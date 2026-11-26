@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
+import BrandText from '../components/BrandText.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Dialogs from '../components/Dialogs.astro';
 import { categories, allProductPackaging } from '../data/products';
@@ -38,14 +39,14 @@ const benefits = [
       <span class="hero-edge-accent" aria-hidden="true"></span>
     </section>
 
-    <section class="benefit-strip" aria-label="The UltraFix advantage">
+    <section class="benefit-strip" aria-label="The UltraFix™ advantage">
       <div class="container benefit-grid" data-reveal>{benefits.map(benefit => <div class="benefit"><Icon name={benefit.icon} size={44} /><p>{benefit.line1}<br />{benefit.line2}</p></div>)}</div>
     </section>
 
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="about-photo-wrap"><Image src={about} alt="Only gloved hands using a steel trowel to smooth plaster on a wall" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 47vw" format="webp" quality={86} loading="lazy" class="about-photo" /></div>
       <div class="about-wireframe" aria-hidden="true"><svg viewBox="0 0 320 440" fill="none" stroke="currentColor" stroke-width=".7"><path d="M45 440V216l51-31v255m0-255 50 31v224M45 216l51 30 50-30m-50-31v61M173 440V82l61-38 61 38v358M173 82l61 38 61-38m-61-38v396M173 132l61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38m-122 50 61 38 61-38M15 440V320l34-20m94 140V316l31-18"/><path d="M192 70v370m21-382v382m42-382v382m20-370v370M63 205v235m65-235v235"/></svg></div>
-      <div class="container about-container"><div class="about-copy" data-reveal><p class="eyebrow">ABOUT ULTRAFIX</p><h2 id="about-title">BUILT FOR<br /><span>STRONGER SPACES</span></h2><p>UltraFix delivers reliable construction chemical solutions for building, bonding and finishing modern spaces.</p><p class="about-secondary">From the first bond to the final finish, build with confidence.</p><a class="button button-outline" href="/about/">Know More About Us <Icon name="arrow" size={22} /></a></div></div>
+      <div class="container about-container"><div class="about-copy" data-reveal><p class="eyebrow"><BrandText text="ABOUT ULTRAFIX™" /></p><h2 id="about-title">BUILT FOR<br /><span>STRONGER SPACES</span></h2><p>UltraFix™ delivers reliable construction chemical solutions for building, bonding and finishing modern spaces.</p><p class="about-secondary">From the first bond to the final finish, build with confidence.</p><a class="button button-outline" href="/about/">Know More About Us <Icon name="arrow" size={22} /></a></div></div>
       <span class="about-yellow-corner" aria-hidden="true"></span>
     </section>
 

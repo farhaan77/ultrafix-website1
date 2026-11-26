@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import BrandText from '../components/BrandText.astro';
 import hero from '../assets/about-hero.png';
 import facility from '../assets/facility.png';
 import plaster from '../assets/about-hands.png';
@@ -10,7 +11,7 @@ import blocks from '../assets/block-application.png';
 import tiles from '../assets/tile-application.png';
 import '../styles/content-pages.css';
 
-const brandIdentity = 'UltraFix operates under its own brand identity, delivering dedicated products, services, and customer support.';
+const brandIdentity = 'UltraFix™ operates under its own brand identity, delivering dedicated products, services, and customer support.';
 
 const values = [
   { icon: 'gear', line1: 'Quality', line2: 'Focused' },
@@ -25,11 +26,11 @@ const solutions = [
 ];
 ---
 <PageLayout
-  title="About Us | UltraFix"
+  title="About Us | UltraFix™"
   description={brandIdentity}
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
 >
-  <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix silos and yellow safety railings at a construction chemicals facility" />
+  <PageHero slot="hero" title="About Us" description="Built on quality. Focused on stronger spaces." image={hero} imageAlt="UltraFix™ silos and yellow safety railings at a construction chemicals facility" />
 
   <section class="about-page-intro" aria-labelledby="about-intro-title">
     <div class="container about-page-intro-grid">
@@ -37,10 +38,10 @@ const solutions = [
         <Image src={facility} alt="Stainless steel construction chemical mixing vessels, pipework and yellow safety railings, without people" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 44vw" format="webp" quality={87} loading="lazy" />
       </div>
       <div class="about-page-intro-copy" data-reveal>
-        <p class="eyebrow">ABOUT ULTRAFIX</p>
+        <p class="eyebrow"><BrandText text="ABOUT ULTRAFIX™" /></p>
         <h2 id="about-intro-title">A TRUSTED NAME IN<br /><span>CONSTRUCTION CHEMICALS</span></h2>
         <p>{brandIdentity}</p>
-        <p>UltraFix develops construction chemical solutions for building, bonding and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
+        <p>UltraFix™ develops construction chemical solutions for building, bonding and finishing. Our focus is reliable product performance, practical application and lasting results.</p>
         <p>We work to support stronger, safer and more durable spaces.</p>
       </div>
     </div>

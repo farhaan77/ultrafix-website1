@@ -29,6 +29,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 12px 20px; background: var(--yellow); font-weight: 700; transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
 h1, h2, h3, p { margin: 0; }
+.brand-trademark { font-family: 'Barlow',sans-serif; font-weight: 400; font-style: normal; }
 h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; }
 h2 { font-size: clamp(40px, 4.7vw, 66px); line-height: .98; letter-spacing: -.6px; }
 h2 > span { color: #b68200; }
@@ -213,7 +214,7 @@ h2 > span { color: #b68200; }
 #enquiry-form label b { color: #b13a27; font-weight: 600; }
 #enquiry-form input, #enquiry-form select, #enquiry-form textarea { width: 100%; border: 1px solid #cdd1d3; background: #fcfcfb; border-radius: 4px; padding: 11px 12px; font-size: 16px; font-weight: 400; min-height: 45px; }
 #enquiry-form textarea { resize: vertical; min-height: 105px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .form-note { font-size: 12px; color: #657075; margin-block: 2px 18px; line-height: 1.4; }
 #enquiry-form > .button { width: 100%; }
 .preview-check { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--yellow); margin-bottom: 20px; }

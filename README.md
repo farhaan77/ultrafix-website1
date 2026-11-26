@@ -108,6 +108,8 @@ The current preview remains `noindex, nofollow`, and robots.txt disallows indexi
 
 ## Verification
 
+Brand text uses **UltraFix™**, including uppercase labels, product title prefixes, descriptions, footer copyright, search, enquiry responses, accessible labels and metadata. The supplied logo and packaging already contain their trademark artwork and are preserved. URLs, filenames and route slugs are unchanged.
+
 Block Jointer uses six icon benefit cards instead of the benefits table: High Bond Strength, Easy Application, Uniform Jointing, Crack Resistance, Reduced Wastage and Durable Finish. Its Packaging & Coverage section shows the 40 kg bag and approximately 24–28 sq. ft. coverage for 3 mm joint thickness, replacing the shelf-life display. Other products keep their existing benefits and packaging layout.
 
 Motion uses the existing GSAP setup: a short staggered text entrance, a separate subtle product-display entrance, and one-time section reveals. Desktop product and About cards stagger by 60 ms; smaller screens use shorter travel and no row delay. Navigation underlines and 2 px button lifts add restrained feedback, with card lifts capped at 4 px. There are no looping effects or parallax. Reduced-motion preferences disable entrance motion and animated hover movement; content remains visible without JavaScript.
