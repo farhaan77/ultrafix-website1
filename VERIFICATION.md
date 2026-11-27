@@ -1,5 +1,26 @@
 # Website verification
 
+## Ready Mix Plaster coverage by thickness 27 November 2026
+
+- Replaced Ready Mix Plaster's coverage with three lines: 20–25 sq. ft. at 6–10 mm, 17–20 sq. ft. at 10–12 mm, and 14–16 sq. ft. at 12–15 mm. Standardized the supplied sq. fit typo to sq. ft. and retained the existing table position. Updated matching internal coverage data; coverage remains absent from the Packaging section. Other product values remain unchanged.
+- Production build and all 11 integration tests pass. Existing Ready Mix Plaster specification checks verify all three supplied coverage/thickness ranges. The shared multiline specification style displays them on separate lines.
+
+## Adhesive coverage by thickness 27 November 2026
+
+- Replaced T-01, T-02 and T-03 coverage with the supplied two ranges: 45–55 sq ft at 3–4 mm thickness and 25–30 sq ft at 6–7 mm thickness. Each specification/working-properties table has exactly one Coverage row, placed second-last. Preserved each table's existing heading and remaining row order. Added line-break styling so the two conditions display separately.
+- Corresponding internal adhesive coverage values use the same text to avoid stale ranges. The Packaging sections remain free of coverage; Ready Mix Plaster and Block Jointer data are unchanged.
+- Production build and all 11 integration tests pass. Existing all-product checks verify both coverage lines, a single Coverage entry and its second-last position in each adhesive table. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local pages and 14 checked images return HTTP 200.
+
+## T-01 and T-02 reference standard rows removed 27 November 2026
+
+- Removed the Reference standard row from T-01 and Reference standards row from T-02. Other specification rows, product content and T-03 classification data remain unchanged.
+- Production build and all 11 integration tests pass. Updated the existing product specification checks to verify these rows and their standard values are absent from the T-01/T-02 tables while the remaining technical values are retained.
+
+## Packaging section without coverage 27 November 2026
+
+- Renamed the shared product section to Packaging and removed its coverage value, icon and thickness note on all five product pages. Retained bag size, storage guidance, product imagery and the yellow Enquire About Supply button. Existing coverage rows in specification tables and internal data remain unchanged; the removed shelf-life fact display was not restored.
+- Production build and all 11 integration tests pass. Existing all-product checks verify the Packaging heading, absence of coverage within this section and retained bag sizes. All nine local pages and 14 checked image responses return HTTP 200.
+
 ## Grounded homepage product arrangement 27 November 2026
 
 - Reduced the rear Block Jointer and Ready Mix Plaster images from 36% to 30% of the display width (about 17% smaller), lowered their bases and placed them together behind the three adhesive bags. The two rows now share a photographic concrete platform with a rear support; their base positions align with the pictured horizontal surfaces. Tightened bag shadows from a 12 px offset to 2 px to remove the floating appearance. Preserved all five original packaging PNGs, hero copy, separate layout columns and group entrance animation.

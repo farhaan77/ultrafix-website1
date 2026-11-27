@@ -108,8 +108,8 @@ const schema = {
 
     <section class="container detail-section detail-packaging" id="packaging" aria-labelledby="packaging-title" data-product-section>
       <div class="detail-pack-image" data-reveal><Image src={product.bag} alt={product.bagAlt} width={420} format="webp" quality={88} loading="lazy" /></div>
-      <div class="detail-pack-copy" data-reveal><p class="eyebrow">READY FOR YOUR SITE</p><h2 id="packaging-title">Packaging &amp; <span>Coverage</span></h2>
-        {details ? <><dl class:list={['detail-pack-facts', { 'has-coverage': !!details.packaging.coverage }]}><div><dt>Bag size</dt><dd>{details.packaging.size}</dd></div>{details.packaging.coverage ? <div><dt><Icon name="layers" size={19} />Coverage</dt><dd>{details.packaging.coverage.value}</dd><p class="detail-coverage-note">{details.packaging.coverage.note}</p></div> : <div><dt>Shelf life</dt><dd>{details.packaging.shelfLife}</dd></div>}</dl><h3>Storage guidance</h3><ul>{details.packaging.storage.map(instruction => <li>{instruction}</li>)}</ul></> : <p>Ask our team about current T-03 pack sizes, availability, shelf life and storage guidance for your project.</p>}
+      <div class="detail-pack-copy" data-reveal><p class="eyebrow">READY FOR YOUR SITE</p><h2 id="packaging-title">Packaging</h2>
+        {details ? <><dl class="detail-pack-facts"><div><dt>Bag size</dt><dd>{details.packaging.size}</dd></div></dl><h3>Storage guidance</h3><ul>{details.packaging.storage.map(instruction => <li>{instruction}</li>)}</ul></> : <p>Ask our team about current T-03 pack sizes, availability, shelf life and storage guidance for your project.</p>}
         <a class="button button-yellow" href={enquiryLink(product.slug)}>Enquire About Supply <Icon name="arrow" size={22} /></a>
       </div>
     </section>

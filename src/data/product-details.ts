@@ -58,10 +58,11 @@ const tilePackaging = {
 };
 
 const appearance = { label: 'Appearance and form', value: 'Grey, free flowing powder' };
-const t01Coverage = '45 to 55 sq. ft.';
-const t02Coverage = '40 to 60 sq. ft.';
-const t03Coverage = '40 to 60 sq. ft.';
-const plasterCoverage = '15 to 20 sq. ft.';
+const tileCoverage = { label: 'Coverage', value: '45–55 sq ft at 3–4 mm thickness\n25–30 sq ft at 6–7 mm thickness' };
+const t01Coverage = tileCoverage.value;
+const t02Coverage = tileCoverage.value;
+const t03Coverage = tileCoverage.value;
+const plasterCoverage = '20–25 sq. ft. at 6–10 mm\n17–20 sq. ft. at 10–12 mm\n14–16 sq. ft. at 12–15 mm';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
 
 export const productDetails: Record<string, ProductDetails> = {
@@ -78,7 +79,7 @@ export const productDetails: Record<string, ProductDetails> = {
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: '3 hours', note: 'At 25°C' },
-      { label: 'Coverage', value: t01Coverage, note: 'At 3–4 mm thickness' },
+      { label: 'Coverage', value: t01Coverage, note: 'Per 20 kg bag' },
       { label: 'Shelf life', value: '12 months', note: 'From manufacture' },
     ],
     substrates: ['Screeds', 'Plasters', 'Existing floors', 'Cement terrazzo'],
@@ -89,12 +90,11 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours at 30°C' },
       { label: 'Tensile adhesion', value: '>1 MPa at 28 days in dry conditions' },
       { label: 'Shear adhesion', value: '10 kN at 28 days in dry conditions' },
-      { label: 'Coverage', value: t01Coverage },
       { label: 'Water ratio', value: '18–20%' },
       tileTrowel,
       { label: 'Open time', value: '15–20 minutes at 25°C' },
       { label: 'Slip resistance', value: '0.3–0.4 mm' },
-      { label: 'Reference standard', value: 'IS 15477-2019' },
+      tileCoverage,
       { label: 'Class', value: 'TYPE', note: 'Designation as printed; confirm the complete class.', confirm: true },
     ] }],
     guidance: [
@@ -134,13 +134,12 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours for heavy foot traffic at 30°C' },
       { label: 'Tensile adhesion', value: '>1 MPa or 2.5 kN at 28 days in dry conditions', note: 'Values as printed; confirm the test basis and units.', confirm: true },
       { label: 'Shear adhesion', value: '12.5 kN at 28 days in dry conditions' },
-      { label: 'Coverage', value: t02Coverage },
       { label: 'Shelf time', value: '12 months in packed condition' },
       { label: 'Water ratio', value: '20–23%' },
       tileTrowel,
       { label: 'Open time', value: '>25 minutes at 25°C' },
       { label: 'Slip resistance', value: '0.3–0.4 mm' },
-      { label: 'Reference standards', value: 'EN 12004 · IS 15477-2019 · ISO 13007' },
+      tileCoverage,
       { label: 'Class', value: 'TYPE 2' },
     ] }],
     guidance: [
@@ -170,7 +169,7 @@ export const productDetails: Record<string, ProductDetails> = {
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: '2–3 hours', note: 'Approximate, at 25°C' },
-      { label: 'Coverage', value: t03Coverage, note: 'Per 20 kg at 3 mm bed' },
+      { label: 'Coverage', value: t03Coverage, note: 'Per 20 kg bag' },
       { label: 'Bed thickness', value: '3–12 mm', note: 'Application layer' },
     ],
     substrates: ['Plaster', 'Screed', 'RCC', 'Brick masonry', 'Cement mortar beds', 'Prepared cement-based tile surfaces'],
@@ -180,12 +179,12 @@ export const productDetails: Record<string, ProductDetails> = {
         appearance,
         { label: 'Pot life', value: 'Approximately 2–3 hours at 25°C' },
         { label: 'Setting / light traffic', value: 'Approximately 24 hours', note: 'Allow sufficient setting time before light traffic or grouting under actual site conditions.' },
-        { label: 'Coverage', value: t03Coverage, note: 'Varies with tile size, trowel, substrate flatness and technique.' },
         { label: 'Water ratio', value: 'Approximately 24–27% by weight', note: '4.8–5.4 litres per 20 kg.' },
         { label: 'Notched trowel', value: '6 mm / 10 mm / 12 mm', note: 'Select according to tile size and installation method.' },
         { label: 'Recommended bed', value: '3–12 mm' },
         { label: 'Open time', value: 'Approximately 25–30 minutes at 25°C' },
         { label: 'Maturing period', value: 'Approximately 2–3 minutes before remixing', note: 'Confirm the standing time against the approved mixing procedure.', confirm: true },
+        { ...tileCoverage, note: 'Varies with tile size, trowel, substrate flatness and technique.' },
         { label: 'Shelf life', value: '12 months', note: 'From manufacture, in unopened and correctly stored packs.' },
       ] },
       { title: 'Performance targets', rows: [
@@ -244,7 +243,7 @@ export const productDetails: Record<string, ProductDetails> = {
     purpose: 'Fibre reinforced premixed plaster',
     quickFacts: [
       { label: 'Pack size', value: '40 kg', note: 'Per bag' },
-      { label: 'Coverage', value: plasterCoverage, note: 'At 10–12 mm thickness' },
+      { label: 'Coverage', value: plasterCoverage, note: 'Per 40 kg bag' },
       { label: 'Coat thickness', value: 'Up to 12 mm', note: 'Per coat' },
       { label: 'Shelf life', value: '6 months', note: 'From manufacture' },
     ],

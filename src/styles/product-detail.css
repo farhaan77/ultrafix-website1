@@ -118,6 +118,7 @@
 .detail-guide-content li + li { margin-top: 11px; }
 .detail-guide-content li::marker { color: #947100; font-weight: 600; }
 .detail-guide-content > p { margin-top: 16px; }
+.detail-spec-value { white-space: pre-line; }
 .detail-packaging { display: grid; grid-template-columns: .85fr 1.3fr; gap: 60px; align-items: center; border-top: 1px solid var(--detail-border); padding-top: 55px; }
 .detail-pack-image { display: grid; place-items: center; background: #f4f5f1; padding: 28px; min-height: 390px; }
 .detail-pack-image img { width: 250px; height: 340px; object-fit: contain; filter: drop-shadow(0 10px 10px #11191d10); }
