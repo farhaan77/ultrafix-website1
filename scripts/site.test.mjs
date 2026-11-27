@@ -90,6 +90,9 @@ test('all pages have complete metadata, valid links and optimized local assets',
     assert.equal(loaded.get('/products/').document.querySelector('.catalogue-categories'), null);
     assert.equal(loaded.get('/').document.querySelectorAll('.benefit').length, 4);
     assert.equal(loaded.get('/').document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(), 'HIGH-PERFORMANCE CONSTRUCTION SOLUTIONS');
+    assert.equal(loaded.get('/').document.querySelectorAll('.hero-products .hero-pack').length, 5);
+    assert.equal(loaded.get('/').document.querySelectorAll('.hero-stage-base').length, 1);
+    assert.equal(loaded.get('/').document.querySelector('.hero-product-plinth'), null);
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Phone number\]/);
     assert.match(loaded.get('/contact/').document.body.textContent, /\[Company address\]/);
     const robot = readFileSync(path.join(dist, 'robots.txt'), 'utf8');

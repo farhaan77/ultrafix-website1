@@ -1,5 +1,18 @@
 # Website verification
 
+## Grounded homepage product arrangement 27 November 2026
+
+- Reduced the rear Block Jointer and Ready Mix Plaster images from 36% to 30% of the display width (about 17% smaller), lowered their bases and placed them together behind the three adhesive bags. The two rows now share a photographic concrete platform with a rear support; their base positions align with the pictured horizontal surfaces. Tightened bag shadows from a 12 px offset to 2 px to remove the floating appearance. Preserved all five original packaging PNGs, hero copy, separate layout columns and group entrance animation.
+- Replaced the gradient/noise CSS plinth with src/assets/hero-concrete-platform.png, a transparent photographic concrete asset generated with the built-in image tool. Prompt/provenance is saved in ../designs/asset-generation/hero-concrete-platform-2026-11-27.json. Added the platform to the existing live-image check and the homepage structure assertions.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local content pages and 14 checked image responses return HTTP 200, including the platform and the five supplied hero bags.
+- Rechecked font/grid geometry at 18 viewport widths from 320 to 2560 px: heading clearance inside its column remains at least 45.7 px; about 58% of each rear bag remains visible above the front row. Calculated rear/front bag contact points fall on the photographed support surfaces at image y=529/863 px. These are source/image geometry checks, not browser-rendered layout measurements. Chrome visual review was blocked when Computer Use could not confidently determine the browser URL; no further browser inputs were attempted.
+
+## T-03 large-format application photo 27 November 2026
+
+- Replaced T-03's small stone-tile application photo with a generated large-format beige tile being fitted to combed adhesive on a vertical wall. Only gray-gloved hands and cropped wrists are visible. Preserved the existing image layout, gallery controls, captions, category overlay and supplied product bags. The shared T-03 photo is used in its gallery, application section and other existing photo placements.
+- Saved the new asset as src/assets/t03-large-format-application.png and updated its import and alt text. The distinct filename avoids reuse of the old browser-cached image URL. Retained the previous photo as an unused source asset. The built-in image-generation prompt and provenance are recorded in ../designs/asset-generation/t03-large-format-tile-2026-11-27.json.
+- Production build and all 11 integration tests pass; Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local content pages and 13 checked images return HTTP 200, including the new T-03 application URL. Inspected the generated photograph for large tile scale and hands-only framing; no new browser visual review was performed.
+
 ## Yellow supply enquiry buttons 27 November 2026
 
 - Changed Enquire About Supply in the shared product packaging section to the existing yellow button style, including dark text, standard padding, hover feedback and keyboard focus styling. Retained each product's enquiry destination and context.

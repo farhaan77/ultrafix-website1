@@ -34,6 +34,8 @@ const bannerImages = imageTags.filter(tag => {
 assert.equal(bannerImages.length, 6, 'Expected the background and five product images.');
 const logoImages = imageTags.filter(tag => /(?:^|\s)brand-logo(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
 assert.equal(logoImages.length, 2, 'Expected the supplied logo in the header and footer.');
+const platformImages = imageTags.filter(tag => /(?:^|\s)hero-stage-base(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
+assert.equal(platformImages.length, 1, 'Expected the photographic concrete platform.');
 
 async function checkImage(source) {
   assert.ok(source, 'Image source must exist.');
@@ -45,13 +47,13 @@ async function checkImage(source) {
   assert.ok((await response.arrayBuffer()).byteLength > 100, 'Expected nonempty image bytes.');
   return { status: response.status, image: `${url.pathname}${url.search}` };
 }
-const results = await Promise.all([...bannerImages, ...logoImages].map(tag => checkImage(tag.match(/\bsrc="([^"]+)"/)?.[1])));
+const results = await Promise.all([...bannerImages, ...platformImages, ...logoImages].map(tag => checkImage(tag.match(/\bsrc="([^"]+)"/)?.[1])));
 
 await Promise.all(routes.slice(1).map(getPage));
 assert.equal(new Set(applicationImages).size, slugs.length, 'Every product uses a distinct application image.');
 const applicationResults = await Promise.all(applicationImages.map(checkImage));
 console.log(JSON.stringify({
   preview: base.origin, contentPages: routes.length, pageStatus: 200,
-  bannerImages: bannerImages.length, logoImages: logoImages.length, imageStatus: 200, productGalleries: slugs.length,
+  bannerImages: bannerImages.length, platformImages: platformImages.length, logoImages: logoImages.length, imageStatus: 200, productGalleries: slugs.length,
   imagesPerGallery: 2, applicationImages: applicationResults.length, images: [...results, ...applicationResults],
 }, null, 2));
