@@ -13,7 +13,7 @@ export interface ProductDetails {
   substrates: string[];
   suitabilityNote?: string;
   benefits?: Array<{ feature: string; advantage: string; benefit: string }>;
-  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield'; label: string }>;
+  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield' | 'layers' | 'floor' | 'non-skid' | 'drop' | 'strength' | 'sparkles' | 'shrinkage' | 'badge'; label: string }>;
   benefitNote?: string;
   specifications: Array<{ title: string; rows: ProductSpecification[] }>;
   guidance: Array<{ id: string; title: string; steps: string[]; ordered?: boolean; note?: string }>;
@@ -44,13 +44,6 @@ const tileApplication = [
   'Remove adhesive that has skinned over or is no longer sticky and replace it with fresh adhesive.',
 ];
 
-const tilePrecautions = [
-  'Provide movement joints for internal wall and floor installations. Confirm perimeter and expansion joint detailing with the technical team before installation.',
-  'Not recommended for cladding heavy stone and tiles.',
-  'In hot weather, dampen the substrate. Confirm the permitted substrate temperature with the technical team; the reference sheet’s 35°C condition needs clarification.',
-  'Keep the installation area level, well cured and free from dust, grease and oil.',
-];
-
 const tileMixing = (code: string) => [
   `Add 3–3.5 parts ${code} Tile Adhesive powder to 1 part water and mix to a smooth, workable paste.`,
   'Use a low speed mixer to obtain a trowelable consistency.',
@@ -65,16 +58,27 @@ const tilePackaging = {
 };
 
 const appearance = { label: 'Appearance and form', value: 'Grey, free flowing powder' };
-const tileCoverage = { label: 'Coverage', value: '45–55 sq ft at 3–4 mm thickness; 25–30 sq ft at 6–7 mm thickness' };
+const t01Coverage = '45 to 55 sq. ft.';
+const t02Coverage = '40 to 60 sq. ft.';
+const t03Coverage = '40 to 60 sq. ft.';
+const plasterCoverage = '15 to 20 sq. ft.';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
 
 export const productDetails: Record<string, ProductDetails> = {
   't-01-tile-adhesive': {
     purpose: 'New construction tile adhesive',
+    benefitHighlights: [
+      { icon: 'link', label: 'Strong Adhesion' },
+      { icon: 'trowel', label: 'Easy Application' },
+      { icon: 'floor', label: 'Wall & Floor Use' },
+      { icon: 'non-skid', label: 'Slip Resistance' },
+      { icon: 'layers', label: 'Good Coverage' },
+      { icon: 'shield', label: 'Long Lasting' },
+    ],
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: '3 hours', note: 'At 25°C' },
-      { label: 'Coverage', value: '45–55 sq ft', note: 'At 3–4 mm thickness' },
+      { label: 'Coverage', value: t01Coverage, note: 'At 3–4 mm thickness' },
       { label: 'Shelf life', value: '12 months', note: 'From manufacture' },
     ],
     substrates: ['Screeds', 'Plasters', 'Existing floors', 'Cement terrazzo'],
@@ -85,7 +89,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours at 30°C' },
       { label: 'Tensile adhesion', value: '>1 MPa at 28 days in dry conditions' },
       { label: 'Shear adhesion', value: '10 kN at 28 days in dry conditions' },
-      tileCoverage,
+      { label: 'Coverage', value: t01Coverage },
       { label: 'Water ratio', value: '18–20%' },
       tileTrowel,
       { label: 'Open time', value: '15–20 minutes at 25°C' },
@@ -97,7 +101,6 @@ export const productDetails: Record<string, ProductDetails> = {
       { id: 'preparation', title: 'Surface preparation', steps: tilePreparation },
       { id: 'mixing', title: 'Mixing', steps: tileMixing('T-01'), ordered: true },
       { id: 'installation', title: 'Laying and grouting', steps: [...tileApplication, 'Select tile grout according to the application.'], ordered: true },
-      { id: 'precautions', title: 'Precautions', steps: tilePrecautions },
     ],
     technicalNotes: [
       'Coverage and suitability depend on surface level, flatness and application thickness.',
@@ -105,10 +108,18 @@ export const productDetails: Record<string, ProductDetails> = {
     reviewNotes: [
       'Specifications may vary with continuous product development. Confirm current values and joint detailing before application.',
     ],
-    packaging: tilePackaging,
+    packaging: { ...tilePackaging, coverage: { value: t01Coverage, note: 'Per 20 kg bag' } },
   },
   't-02-tile-adhesive': {
     purpose: 'Non-skid tile adhesive',
+    benefitHighlights: [
+      { icon: 'non-skid', label: 'Non-Skid Formula' },
+      { icon: 'strength', label: 'High Bond Strength' },
+      { icon: 'drop', label: 'Water Resistant' },
+      { icon: 'layers', label: 'Wall & Floor Use' },
+      { icon: 'trowel', label: 'Easy Trowelling' },
+      { icon: 'shield', label: 'Durable Performance' },
+    ],
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: '3–4 hours', note: 'At 25°C' },
@@ -123,7 +134,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours for heavy foot traffic at 30°C' },
       { label: 'Tensile adhesion', value: '>1 MPa or 2.5 kN at 28 days in dry conditions', note: 'Values as printed; confirm the test basis and units.', confirm: true },
       { label: 'Shear adhesion', value: '12.5 kN at 28 days in dry conditions' },
-      tileCoverage,
+      { label: 'Coverage', value: t02Coverage },
       { label: 'Shelf time', value: '12 months in packed condition' },
       { label: 'Water ratio', value: '20–23%' },
       tileTrowel,
@@ -136,7 +147,6 @@ export const productDetails: Record<string, ProductDetails> = {
       { id: 'preparation', title: 'Surface preparation', steps: tilePreparation },
       { id: 'mixing', title: 'Mixing', steps: tileMixing('T-02'), ordered: true },
       { id: 'installation', title: 'Laying and grouting', steps: tileApplication, ordered: true },
-      { id: 'precautions', title: 'Precautions', steps: tilePrecautions },
     ],
     technicalNotes: [
       'Coverage and suitability depend on surface level, flatness and application thickness.',
@@ -144,15 +154,23 @@ export const productDetails: Record<string, ProductDetails> = {
     reviewNotes: [
       'Specifications may vary with continuous product development. Confirm current values and joint detailing before application.',
     ],
-    packaging: tilePackaging,
+    packaging: { ...tilePackaging, coverage: { value: t02Coverage, note: 'Per 20 kg bag' } },
   },
   't-03-stone-tile-adhesive': {
     purpose: 'Polymer modified stone and tile adhesive',
+    benefitHighlights: [
+      { icon: 'strength', label: 'Heavy Duty Bonding' },
+      { icon: 'layers', label: 'For Stone & Vitrified Tiles' },
+      { icon: 'drop', label: 'Water Resistant' },
+      { icon: 'floor', label: 'Wall & Floor Use' },
+      { icon: 'shrinkage', label: 'Low Shrinkage' },
+      { icon: 'shield', label: 'Long Lasting' },
+    ],
     provisional: true,
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: '2–3 hours', note: 'Approximate, at 25°C' },
-      { label: 'Coverage', value: '45–55 sq ft', note: 'Per 20 kg at 3 mm bed' },
+      { label: 'Coverage', value: t03Coverage, note: 'Per 20 kg at 3 mm bed' },
       { label: 'Bed thickness', value: '3–12 mm', note: 'Application layer' },
     ],
     substrates: ['Plaster', 'Screed', 'RCC', 'Brick masonry', 'Cement mortar beds', 'Prepared cement-based tile surfaces'],
@@ -162,7 +180,7 @@ export const productDetails: Record<string, ProductDetails> = {
         appearance,
         { label: 'Pot life', value: 'Approximately 2–3 hours at 25°C' },
         { label: 'Setting / light traffic', value: 'Approximately 24 hours', note: 'Allow sufficient setting time before light traffic or grouting under actual site conditions.' },
-        { label: 'Coverage', value: 'Approximately 45–55 sq ft per 20 kg at 3 mm bed thickness', note: 'Varies with tile size, trowel, substrate flatness and technique.' },
+        { label: 'Coverage', value: t03Coverage, note: 'Varies with tile size, trowel, substrate flatness and technique.' },
         { label: 'Water ratio', value: 'Approximately 24–27% by weight', note: '4.8–5.4 litres per 20 kg.' },
         { label: 'Notched trowel', value: '6 mm / 10 mm / 12 mm', note: 'Select according to tile size and installation method.' },
         { label: 'Recommended bed', value: '3–12 mm' },
@@ -203,14 +221,6 @@ export const productDetails: Record<string, ProductDetails> = {
         'Do not disturb tiles once setting begins. Allow at least 24 hours before light traffic or grouting under normal conditions.',
         'If adhesive has skinned over and is no longer tacky, remove it and apply fresh adhesive.',
       ] },
-      { id: 'precautions', title: 'Precautions and site conditions', steps: [
-        'Provide movement and expansion joints to the installation design. Do not bridge structural movement joints with adhesive or tiles.',
-        'Avoid unstable or contaminated substrates. Large or heavy tiles and elevated exterior cladding may require additional installation measures or mechanical support.',
-        'Protect fresh work from strong sunlight, wind, rain and extreme temperatures.',
-        'Confirm exterior use, wet-area and tile-on-tile suitability for the full installation system. Tile adhesive is not a waterproofing system.',
-        'Pot life, open time, setting and curing vary with ambient temperature and humidity.',
-        'Wear gloves, eye protection and appropriate respiratory protection when handling or mixing.',
-      ] },
     ],
     technicalNotes: [
       'Coverage, working time and application requirements depend on the substrate, tile and site conditions.',
@@ -222,6 +232,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     packaging: {
       size: '20 kg', shelfLife: '12 months',
+      coverage: { value: t03Coverage, note: 'Per 20 kg bag' },
       storage: [
         'Shelf life runs from the date of manufacture for unopened, correctly stored packs.',
         'Store in a cool, dry, covered location away from direct sunlight and moisture.',
@@ -233,17 +244,18 @@ export const productDetails: Record<string, ProductDetails> = {
     purpose: 'Fibre reinforced premixed plaster',
     quickFacts: [
       { label: 'Pack size', value: '40 kg', note: 'Per bag' },
-      { label: 'Coverage', value: '16–18 sq ft', note: 'At 10–12 mm thickness' },
+      { label: 'Coverage', value: plasterCoverage, note: 'At 10–12 mm thickness' },
       { label: 'Coat thickness', value: 'Up to 12 mm', note: 'Per coat' },
       { label: 'Shelf life', value: '6 months', note: 'From manufacture' },
     ],
     substrates: ['Prepared plastering surfaces', 'RCC ceilings with a polymeric bonding solution'],
-    benefits: [
-      { feature: 'Consistent quality', advantage: 'Minimized cracks', benefit: 'Uniform smooth finish' },
-      { feature: 'Dry graded sand', advantage: 'Higher coverage', benefit: 'Cost effective application' },
-      { feature: 'Compressive strength', advantage: 'Better wall strength', benefit: 'Long term durability' },
-      { feature: 'Better adhesion', advantage: 'Less rebound loss', benefit: 'Saves cost, time and effort' },
-      { feature: 'Premixed', advantage: 'Easy to mix at site', benefit: 'No site sand cement proportioning' },
+    benefitHighlights: [
+      { icon: 'sparkles', label: 'Smooth Finish' },
+      { icon: 'layers', label: 'Strong Adhesion' },
+      { icon: 'trowel', label: 'Easy Application' },
+      { icon: 'crack', label: 'Crack Resistance' },
+      { icon: 'badge', label: 'Consistent Quality' },
+      { icon: 'shield', label: 'Durable Finish' },
     ],
     specifications: [
       { title: 'Product characteristics', rows: [
@@ -253,13 +265,7 @@ export const productDetails: Record<string, ProductDetails> = {
         { label: 'Additive', value: 'Water soluble polymer to enhance efficiency' },
         { label: 'Water demand', value: '17–20% by weight' },
         { label: 'Pot life', value: '1 hour, depending on climate conditions', note: 'Mixing guidance separately states use within 60–90 minutes; confirm the working time.', confirm: true },
-        { label: 'Coverage', value: '16–18 sq ft per 40 kg bag at 10–12 mm thickness' },
-      ] },
-      { title: 'Technical specifications', rows: [
-        { label: 'Maximum aggregate size', value: '3 mm' },
-        { label: 'Compressive strength', value: 'Minimum 10 MPs in 28 days', note: 'Unit “MPs” as printed; confirm the strength unit.', confirm: true },
-        { label: 'Bulk density', value: '1.7–1.8 kg/L' },
-        { label: '“Sit content in sand”', value: '<1.0%', note: 'Parameter name as printed; confirm the intended test.', confirm: true },
+        { label: 'Coverage', value: plasterCoverage },
       ] },
     ],
     guidance: [
@@ -279,12 +285,12 @@ export const productDetails: Record<string, ProductDetails> = {
         'Keep each coat to a maximum thickness of 12 mm.',
         'For RCC ceilings, apply a polymeric bonding solution before plastering to improve adhesion and durability.',
       ] },
-      { id: 'curing', title: 'Curing', steps: ['Water cure 2–3 times a day for a minimum of 7 days.'] },
     ],
     technicalNotes: [],
     reviewNotes: ['Confirm the marked values and working time with the technical team before application.'],
     packaging: {
       size: '40 kg', shelfLife: '6 months',
+      coverage: { value: plasterCoverage, note: 'Per 40 kg bag' },
       storage: ['Shelf life is measured from the date of manufacture.', 'Store in a cool, dry place, free from moisture and water.', 'Keep bags slightly above ground level and well covered.'],
     },
   },
@@ -339,7 +345,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     packaging: {
       size: '40 kg', shelfLife: '6 months',
-      coverage: { value: '~ 24–28 sq. ft.', note: 'For 3 mm joint thickness' },
+      coverage: { value: '85 to 110 sq.ft.', note: 'For 3 mm joint thickness' },
       storage: ['Store in a cool, dry place, free from moisture and water.'],
     },
   },

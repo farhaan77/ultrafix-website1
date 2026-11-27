@@ -1,5 +1,48 @@
 # Website verification
 
+## Yellow supply enquiry buttons 27 November 2026
+
+- Changed Enquire About Supply in the shared product packaging section to the existing yellow button style, including dark text, standard padding, hover feedback and keyboard focus styling. Retained each product's enquiry destination and context.
+- Production build passes. Verified that all five generated product pages render the supply enquiry link with the shared button and button-yellow classes.
+
+## Block Jointer application introduction removal 27 November 2026
+
+- Removed the remaining How to use introduction paragraph beginning Review the preparation from Block Jointer. The section heading and all three application guides remain unchanged; other product pages already omitted this paragraph.
+- Production build passes. Checked the generated Block Jointer HTML for absence of the exact removed sentence and presence of the application heading.
+
+## Block Jointer square-feet coverage 27 November 2026
+
+- Changed Block Jointer's coverage value to 85 to 110 sq.ft., removing the square-metre range and parentheses. Retained its existing joint-thickness note and all other products' coverage values.
+- Production build and all 11 integration tests pass. The local Block Jointer page returns HTTP 200 with the updated coverage and without the removed metric range.
+
+## Remaining product coverage values 27 November 2026
+
+- Updated Ready Mix Plaster to 15 to 20 sq. ft., T-01 to 45 to 55 sq. ft., and T-02/T-03 to 40 to 60 sq. ft. Each Packaging & Coverage section now displays bag size and the supplied coverage, following the Block Jointer layout. Updated corresponding specification rows and internal quick facts to avoid conflicting ranges. Preserved bag sizes, storage instructions, other technical values and Block Jointer coverage.
+- Production build and all 11 integration tests pass; Astro/TypeScript reports zero errors, warnings or hints across 33 files. Existing checks verify the supplied coverage in packaging and specifications. Restarted the stopped preview and verified HTTP 200 responses with the exact coverage text on all four updated pages.
+
+## Block Jointer coverage update 27 November 2026
+
+- Changed Block Jointer's displayed coverage to 8 to 10 m² (85 to 110 sq.ft.), retaining the existing 3 mm joint-thickness note. Other products and packaging fields are unchanged.
+- Production build and all 11 integration tests pass. The local Block Jointer page returns HTTP 200 and includes the exact updated coverage text.
+
+## Adhesive content cleanup and packaging headings 27 November 2026
+
+- Removed the Benefits introduction, How to use introduction and Precautions accordion from T-01, T-02 and T-03. Each adhesive retains its preparation, mixing and installation guides, all six benefits, gallery, technical tables and packaging facts. The Block Jointer application introduction remains unchanged.
+- Renamed the packaging heading to Packaging & Coverage on all five product pages. This is a heading change; existing pack sizes, shelf-life displays, coverage values and storage instructions remain as previously configured.
+- Production build and all 11 integration tests pass. Existing all-product checks verify the new heading and removed adhesive content; retained technical and packaging values still pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local content pages and 13 checked images return HTTP 200.
+
+## Ready Mix Plaster content removals 27 November 2026
+
+- Removed only Ready Mix Plaster's secondary Technical specifications table, the Benefits introduction paragraph, the How to use introduction paragraph, and the Curing accordion shown in the supplied screenshots. Retained the Product characteristics table, all six benefit cards, preparation/mixing/application guides, gallery and packaging content. Other products retain their existing content.
+- Production build and all 11 integration tests pass. Updated existing assertions for the removed sections and three remaining Ready Mix Plaster guides, with retained product characteristics and mixing values checked. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local content pages and 13 checked image responses return HTTP 200.
+
+## All product benefit cards 27 November 2026
+
+- Applied the Block Jointer benefit-card treatment to Ready Mix Plaster, T-01, T-02 and T-03: six native line icons on yellow circles, with black card borders and a responsive six/three/two-column grid. Benefit labels and icon subjects follow each supplied PNG reference. Replaced Ready Mix Plaster's benefits table and removed the other products' old three-icon hero strips to avoid duplicate benefits.
+- Imported only benefit labels/icon subjects from the new references. Existing product descriptions, technical values, application instructions, packaging and coverage remain unchanged, including Block Jointer's existing coverage section.
+- Production build and all 11 integration tests pass. Existing all-product checks now verify each set of six benefits, rendered SVG icons, Benefits navigation, absence of the old table/hero strip, and retained technical data. Astro/TypeScript reports zero errors, warnings or hints across 33 files.
+- Restarted the stopped local preview. All nine content pages and 13 checked image responses return HTTP 200. Chrome visual review could not run: Computer Use stopped when it could not confidently determine the current browser URL on Windows. No further browser inputs were attempted; this update has no new browser-rendered visual verification.
+
 ## New supplied logo and black benefit borders 26 November 2026
 
 - Changed the six Block Jointer benefit-card borders to black, retaining yellow icon circles and dark symbols. The border override is scoped to Block Jointer.
