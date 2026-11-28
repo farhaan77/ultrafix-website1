@@ -63,6 +63,8 @@ const t01Coverage = tileCoverage.value;
 const t02Coverage = tileCoverage.value;
 const t03Coverage = tileCoverage.value;
 const plasterCoverage = '17–20 sq. ft./40kg at 10–12 mm';
+const masonryPotLife = 'Approx. 1 hour, depending on climate conditions';
+const adhesivePotLife = 'Approx. 1–2 hours, depending on climate conditions';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
 
 export const productDetails: Record<string, ProductDetails> = {
@@ -78,7 +80,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
-      { label: 'Pot life', value: '3 hours', note: 'At 25°C' },
+      { label: 'Pot life', value: 'Approx. 1 hour', note: 'Depending on climate conditions' },
       { label: 'Coverage', value: t01Coverage, note: 'Per 20 kg bag' },
       { label: 'Shelf life', value: '12 months', note: 'From manufacture' },
     ],
@@ -86,7 +88,7 @@ export const productDetails: Record<string, ProductDetails> = {
     suitabilityNote: 'For wall cladding and external applications, confirm suitability with the technical team.',
     specifications: [{ title: 'Technical specifications', rows: [
       appearance,
-      { label: 'Pot life', value: '3 hours at 25°C' },
+      { label: 'Pot life', value: masonryPotLife },
       { label: 'Setting time', value: '24 hours at 30°C' },
       { label: 'Water ratio', value: '18–20%' },
       tileTrowel,
@@ -119,7 +121,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
-      { label: 'Pot life', value: '3–4 hours', note: 'At 25°C' },
+      { label: 'Pot life', value: 'Approx. 1–2 hours', note: 'Depending on climate conditions' },
       { label: 'Open time', value: '>25 min', note: 'At 25°C' },
       { label: 'Shelf life', value: '12 months', note: 'From manufacture' },
     ],
@@ -127,7 +129,7 @@ export const productDetails: Record<string, ProductDetails> = {
     suitabilityNote: 'Consult the technical advisor for interior, exterior, horizontal or vertical cladding. The interior wall note specifies smaller tiles or stone “up to 10 ft”; confirm the intended limit before use.',
     specifications: [{ title: 'Technical specifications', rows: [
       appearance,
-      { label: 'Pot life', value: '3–4 hours at 25°C' },
+      { label: 'Pot life', value: adhesivePotLife },
       { label: 'Setting time', value: '24 hours for heavy foot traffic at 30°C' },
       { label: 'Water ratio', value: '20–23%' },
       tileTrowel,
@@ -161,7 +163,7 @@ export const productDetails: Record<string, ProductDetails> = {
     provisional: true,
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
-      { label: 'Pot life', value: '2–3 hours', note: 'Approximate, at 25°C' },
+      { label: 'Pot life', value: 'Approx. 1–2 hours', note: 'Depending on climate conditions' },
       { label: 'Coverage', value: t03Coverage, note: 'Per 20 kg bag' },
       { label: 'Bed thickness', value: '3–12 mm', note: 'Application layer' },
     ],
@@ -170,7 +172,7 @@ export const productDetails: Record<string, ProductDetails> = {
     specifications: [
       { title: 'Working properties', rows: [
         appearance,
-        { label: 'Pot life', value: 'Approximately 2–3 hours at 25°C' },
+        { label: 'Pot life', value: adhesivePotLife },
         { label: 'Setting', value: 'Approximately 24 hours' },
         { label: 'Water ratio', value: 'Approximately 24–27% by weight' },
         { label: 'Notched trowel', value: '6 mm / 10 mm / 12 mm', note: 'Select according to tile size and installation method.' },
@@ -243,7 +245,7 @@ export const productDetails: Record<string, ProductDetails> = {
         { label: 'Binder', value: 'Ordinary Portland cement' },
         { label: 'Additive', value: 'Water soluble polymer to enhance efficiency' },
         { label: 'Water demand', value: '17–20% by weight' },
-        { label: 'Pot life', value: '1 hour, depending on climate conditions', note: 'Mixing guidance separately states use within 60–90 minutes; confirm the working time.', confirm: true },
+        { label: 'Pot life', value: masonryPotLife },
         { label: 'Coverage', value: plasterCoverage },
       ] },
     ],
@@ -257,7 +259,7 @@ export const productDetails: Record<string, ProductDetails> = {
         'Pour one bag of plaster into 7–8 litres of water in a clean bucket. Add powder to water, rather than water to powder.',
         'Mix by hand or with an electric stirrer for 4–5 minutes until the paste is homogeneous and free from lumps.',
         'Let the mix stand for 2–3 minutes, then remix before use.',
-        'The mixing guidance states use within 60–90 minutes of preparation. Confirm working time against the 1 hour pot life in the characteristics table.',
+        'Use within the approximate 1 hour pot life, depending on climate conditions.',
       ] },
       { id: 'installation', title: 'Application', ordered: true, steps: [
         'Apply with a steel trowel or wooden float to obtain optimum bonding.',
@@ -278,7 +280,7 @@ export const productDetails: Record<string, ProductDetails> = {
     quickFacts: [
       { label: 'Pack size', value: '40 kg', note: 'Per bag' },
       { label: 'Joint thickness', value: '2–3 mm', note: 'Application layer' },
-      { label: 'Pot life', value: '1–2 hours', note: 'Varies with climate' },
+      { label: 'Pot life', value: 'Approx. 1 hour', note: 'Depending on climate conditions' },
       { label: 'Shelf life', value: '6 months', note: 'From manufacture' },
     ],
     substrates: ['AAC blocks', 'Fly ash bricks'],
@@ -296,7 +298,7 @@ export const productDetails: Record<string, ProductDetails> = {
         { label: 'Aggregate', value: 'Natural graded sand' },
         { label: 'Additives', value: 'Water soluble performance additives' },
         { label: 'Water demand', value: '25–30% by weight' },
-        { label: 'Pot life', value: '1–2 hours, depending on climate conditions' },
+        { label: 'Pot life', value: masonryPotLife },
         { label: 'Workability', value: 'Excellent' },
         { label: 'Hard dry', value: 'Approximately 24 hours' },
       ] },

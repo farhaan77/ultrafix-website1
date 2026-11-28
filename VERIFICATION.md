@@ -1,5 +1,16 @@
 # Website verification
 
+## T-01 one-hour pot life 29 November 2026
+
+- Changed only T-01's pot life to Approx. 1 hour, depending on climate conditions, including its matching internal quick fact. T-02/T-03 remain at approximately 1–2 hours; Block Jointer/Ready Mix Plaster remain at approximately one hour.
+- Production build and all 11 integration tests pass. Existing all-product assertions check T-01's new value and the other four products' unchanged ranges. Updated local Render source/package copies without committing or pushing.
+
+## Pot life values across all products 29 November 2026
+
+- Updated Block Jointer and Ready Mix Plaster to Approx. 1 hour, depending on climate conditions. Updated T-01, T-02 and T-03 to Approx. 1–2 hours, depending on climate conditions. Matching internal quick facts use the same ranges and climate condition wording.
+- Aligned Ready Mix Plaster's mixing guide with the new approximately one-hour pot life, removing the conflicting 60–90 minute guidance and its obsolete table review note. Other working properties, coverage, packaging and imagery remain unchanged.
+- Production build and all 11 integration tests pass. Existing all-product checks verify the exact pot-life value on each of the five pages and the consistent plaster mixing guidance. All nine local pages and 14 checked image responses return HTTP 200.
+
 ## T-01 slip-resistance table row removed 29 November 2026
 
 - Removed the Slip resistance row from T-01's specification table. Retained its benefit icon/label, other table values, coverage ordering and TYPE 1 class. Other product pages are unchanged.
