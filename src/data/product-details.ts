@@ -171,7 +171,7 @@ export const productDetails: Record<string, ProductDetails> = {
     substrates: ['Plaster', 'Screed', 'RCC', 'Brick masonry', 'Cement mortar beds', 'Prepared cement-based tile surfaces'],
     suitabilityNote: 'Wet areas require appropriate waterproofing. Tile-on-tile work and exterior vertical cladding require suitable substrates, tile sizes and installation systems.',
     specifications: [
-      { title: 'Working properties', rows: [
+      { title: 'Technical specifications', rows: [
         appearance,
         { label: 'Pot life', value: adhesivePotLife },
         { label: 'Setting time', value: 'Approximately 24 hours' },

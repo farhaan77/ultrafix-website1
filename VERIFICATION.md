@@ -1,5 +1,10 @@
 # Website verification
 
+## T-03 technical specifications heading 29 November 2026
+
+- Renamed T-03's Working properties table heading and associated caption to Technical specifications. All rows and values remain unchanged.
+- Production build and all 11 integration tests pass. Updated the existing T-03 check to verify the new table heading. Synced local Render source/package copies without committing or pushing.
+
 ## Adhesive open time 29 November 2026
 
 - Set Open time to Approx. 15–20 minutes at 25°C for T-01, T-02 and T-03 using a shared value. Updated T-02's matching internal quick fact. Reconciled the different old T-03 values in the source and Render copies with the explicitly requested replacement; other product values are unchanged.

@@ -348,6 +348,7 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.equal(d.querySelectorAll('.detail-data-status, .detail-validation, .detail-facts-note, .detail-spec-status, .detail-guidance-status, .detail-confirm-label, .catalogue-data-status').length, 0);
     assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed specification|Proposed product facts|approval pending|awaiting approval|require manufacturer approval|provisional guidance|draft proposes/);
     assert.equal(d.querySelectorAll('.detail-spec-table').length, 1);
+    assert.equal(d.querySelector('.detail-spec-group h3').textContent, 'Technical specifications');
     assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 8);
     assert.equal(d.querySelector('.detail-facts'), null);
     const technical = d.querySelector('#technical').textContent;
