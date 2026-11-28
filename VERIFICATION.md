@@ -1,5 +1,26 @@
 # Website verification
 
+## T-01 slip-resistance table row removed 29 November 2026
+
+- Removed the Slip resistance row from T-01's specification table. Retained its benefit icon/label, other table values, coverage ordering and TYPE 1 class. Other product pages are unchanged.
+- Production build and all 11 integration tests pass. Updated the existing adhesive table checks for absence of the removed row and value, retaining the class assertion. Synced local Render source/package copies only; no Git commit or push was performed, following the user's hold instruction.
+
+## Plaster coverage and T-03 bed row cleanup 29 November 2026
+
+- Ready Mix Plaster now shows only 17–20 sq. ft./40kg at 10–12 mm. Removed its 20–25 sq. ft. at 6–10 mm and 14–16 sq. ft. at 12–15 mm ranges, and updated the corresponding internal coverage value. Coverage remains absent from the Packaging section.
+- Removed Recommended bed from T-03's Working properties table. Retained its application instructions and other rows; the table now has eight entries with Coverage second-last and Class last.
+- Production build and all 11 integration tests pass. Existing checks verify the remaining plaster coverage, absence of the removed ranges and T-03 row, and preserved table ordering. All nine local pages and 14 checked image responses return HTTP 200.
+
+## Adhesive class and setting labels 29 November 2026
+
+- Changed T-01's Class value from TYPE to TYPE 1 and removed the obsolete incomplete-class note. Removed T-02's Shelf time row. Renamed T-03's Setting / light traffic row to Setting, removed its highlighted setting-time note, and removed Shelf life from that table. Retained the approximately 24-hour setting value and final Class / Type 3 row. Coverage is again second-last on all three adhesive tables. The user's empty third removal item was not interpreted as another change.
+- Production build and all 11 integration tests pass. Updated existing checks for TYPE 1, removed shelf rows, the note-free Setting row, nine T-03 table entries and Coverage/Class ordering. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local pages and 14 checked image responses return HTTP 200.
+
+## Icons without human figures 29 November 2026
+
+- Replaced the slipping-person icon used by T-01 Slip Resistance and T-02 Non-Skid Formula with a textured tile/grip symbol. Replaced the flexed-arm strength icon on T-02/T-03 with joined tile layers, and the people icon on About Us with a conversation symbol. Kept existing labels, yellow circles, dark strokes, sizing and card layout. Original product images are unchanged.
+- Production build passes. Verified the replacement SVG paths on T-01, T-02, T-03 and About Us, and checked all generated HTML pages for absence of the three removed human-shaped glyphs. All nine local pages and 14 checked image responses return HTTP 200. No new browser visual review was performed.
+
 ## Adhesive table cleanup 28 November 2026
 
 - Removed the highlighted Tensile adhesion and Shear adhesion rows from T-01 and T-02, plus the highlighted Slip resistance row from T-02. Retained T-01's unmarked slip-resistance row and the remaining product values.

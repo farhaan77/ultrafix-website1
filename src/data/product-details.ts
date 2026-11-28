@@ -62,7 +62,7 @@ const tileCoverage = { label: 'Coverage', value: '45–55 sq ft at 3–4 mm thic
 const t01Coverage = tileCoverage.value;
 const t02Coverage = tileCoverage.value;
 const t03Coverage = tileCoverage.value;
-const plasterCoverage = '20–25 sq. ft. at 6–10 mm\n17–20 sq. ft. at 10–12 mm\n14–16 sq. ft. at 12–15 mm';
+const plasterCoverage = '17–20 sq. ft./40kg at 10–12 mm';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
 
 export const productDetails: Record<string, ProductDetails> = {
@@ -91,9 +91,8 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Water ratio', value: '18–20%' },
       tileTrowel,
       { label: 'Open time', value: '15–20 minutes at 25°C' },
-      { label: 'Slip resistance', value: '0.3–0.4 mm' },
       tileCoverage,
-      { label: 'Class', value: 'TYPE', note: 'Designation as printed; confirm the complete class.', confirm: true },
+      { label: 'Class', value: 'TYPE 1' },
     ] }],
     guidance: [
       { id: 'preparation', title: 'Surface preparation', steps: tilePreparation },
@@ -130,7 +129,6 @@ export const productDetails: Record<string, ProductDetails> = {
       appearance,
       { label: 'Pot life', value: '3–4 hours at 25°C' },
       { label: 'Setting time', value: '24 hours for heavy foot traffic at 30°C' },
-      { label: 'Shelf time', value: '12 months in packed condition' },
       { label: 'Water ratio', value: '20–23%' },
       tileTrowel,
       { label: 'Open time', value: '>25 minutes at 25°C' },
@@ -173,13 +171,11 @@ export const productDetails: Record<string, ProductDetails> = {
       { title: 'Working properties', rows: [
         appearance,
         { label: 'Pot life', value: 'Approximately 2–3 hours at 25°C' },
-        { label: 'Setting / light traffic', value: 'Approximately 24 hours', note: 'Allow sufficient setting time before light traffic or grouting under actual site conditions.' },
+        { label: 'Setting', value: 'Approximately 24 hours' },
         { label: 'Water ratio', value: 'Approximately 24–27% by weight' },
         { label: 'Notched trowel', value: '6 mm / 10 mm / 12 mm', note: 'Select according to tile size and installation method.' },
-        { label: 'Recommended bed', value: '3–12 mm' },
         { label: 'Open time', value: 'Approximately 25–30 minutes at 25°C' },
         { ...tileCoverage, note: 'Varies with tile size, trowel, substrate flatness and technique.' },
-        { label: 'Shelf life', value: '12 months', note: 'From manufacture, in unopened and correctly stored packs.' },
         { label: 'Class', value: 'Type 3' },
       ] },
     ],
