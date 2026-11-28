@@ -1,5 +1,15 @@
 # Website verification
 
+## Adhesive open time 29 November 2026
+
+- Set Open time to Approx. 15–20 minutes at 25°C for T-01, T-02 and T-03 using a shared value. Updated T-02's matching internal quick fact. Reconciled the different old T-03 values in the source and Render copies with the explicitly requested replacement; other product values are unchanged.
+- Production build and all 11 integration tests pass. Existing all-product assertions verify the exact Open time value on all three adhesive tables. Synced local Render source/package copies without committing or pushing.
+
+## T-03 setting-time label 29 November 2026
+
+- Renamed T-03's Setting row to Setting time, retaining the Approximately 24 hours value and all other product content.
+- Production build and all 11 integration tests pass. Updated the existing T-03 row assertion for the new label. Synced local Render source/package copies without committing or pushing.
+
 ## Approximate coverage wording 29 November 2026
 
 - Added Approx. to each adhesive coverage line (45–55 sq ft at 3–4 mm and 25–30 sq ft at 6–7 mm) and Ready Mix Plaster's 17–20 sq. ft./40kg at 10–12 mm coverage. Matching internal quick facts/packaging data inherit the same wording, and Block Jointer's stored 85 to 110 sq.ft. coverage is also prefixed. Coverage numbers, units, thickness conditions and table ordering are unchanged. Coverage remains removed from the Packaging sections.

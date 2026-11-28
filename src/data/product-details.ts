@@ -65,6 +65,7 @@ const t03Coverage = tileCoverage.value;
 const plasterCoverage = 'Approx. 17–20 sq. ft./40kg at 10–12 mm';
 const masonryPotLife = 'Approx. 1 hour, depending on climate conditions';
 const adhesivePotLife = 'Approx. 1–2 hours, depending on climate conditions';
+const adhesiveOpenTime = 'Approx. 15–20 minutes at 25°C';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
 
 export const productDetails: Record<string, ProductDetails> = {
@@ -92,7 +93,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours at 30°C' },
       { label: 'Water ratio', value: '18–20%' },
       tileTrowel,
-      { label: 'Open time', value: '15–20 minutes at 25°C' },
+      { label: 'Open time', value: adhesiveOpenTime },
       tileCoverage,
       { label: 'Class', value: 'TYPE 1' },
     ] }],
@@ -122,7 +123,7 @@ export const productDetails: Record<string, ProductDetails> = {
     quickFacts: [
       { label: 'Pack size', value: '20 kg', note: 'Per bag' },
       { label: 'Pot life', value: 'Approx. 1–2 hours', note: 'Depending on climate conditions' },
-      { label: 'Open time', value: '>25 min', note: 'At 25°C' },
+      { label: 'Open time', value: 'Approx. 15–20 minutes', note: 'At 25°C' },
       { label: 'Shelf life', value: '12 months', note: 'From manufacture' },
     ],
     substrates: ['Plaster', 'Screed', 'RCC', 'Brick masonry', 'Cement mortar beds'],
@@ -133,7 +134,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { label: 'Setting time', value: '24 hours for heavy foot traffic at 30°C' },
       { label: 'Water ratio', value: '20–23%' },
       tileTrowel,
-      { label: 'Open time', value: '>25 minutes at 25°C' },
+      { label: 'Open time', value: adhesiveOpenTime },
       tileCoverage,
       { label: 'Class', value: 'TYPE 2' },
     ] }],
@@ -173,10 +174,10 @@ export const productDetails: Record<string, ProductDetails> = {
       { title: 'Working properties', rows: [
         appearance,
         { label: 'Pot life', value: adhesivePotLife },
-        { label: 'Setting', value: 'Approximately 24 hours' },
+        { label: 'Setting time', value: 'Approximately 24 hours' },
         { label: 'Water ratio', value: 'Approximately 24–27% by weight' },
         { label: 'Notched trowel', value: '6 mm / 10 mm / 12 mm', note: 'Select according to tile size and installation method.' },
-        { label: 'Open time', value: 'Approximately 25–30 minutes at 25°C' },
+        { label: 'Open time', value: adhesiveOpenTime },
         { ...tileCoverage, note: 'Varies with tile size, trowel, substrate flatness and technique.' },
         { label: 'Class', value: 'Type 3' },
       ] },

@@ -233,6 +233,8 @@ test('every product has a working gallery, section navigation and enquiry contex
       assert.doesNotMatch(d.querySelector('#packaging').textContent, /Coverage|sq\.\s*ft|joint thickness/);
       if (slug.includes('tile-adhesive')) {
         const propertyRows = [...d.querySelector('.detail-spec-table').querySelectorAll('tbody tr')];
+        const openTimeRow = propertyRows.find(row => row.querySelector('th').textContent === 'Open time');
+        assert.equal(openTimeRow.querySelector('.detail-spec-value').textContent, 'Approx. 15–20 minutes at 25°C');
         const coverageRow = propertyRows.at(-2);
         assert.equal(coverageRow.querySelector('th').textContent, 'Coverage');
         assert.deepEqual(coverageRow.querySelector('.detail-spec-value').textContent.split('\n'), ['Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness']);
@@ -278,8 +280,8 @@ test('every product has a working gallery, section navigation and enquiry contex
 
 test('supplied product values and application guidance remain present without review badges', async () => {
   const expected = {
-    't-01-tile-adhesive': { values: ['18–20%', 'Approx. 1 hour, depending on climate conditions', '15–20 minutes at 25°C', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
-    't-02-tile-adhesive': { values: ['20–23%', 'Approx. 1–2 hours, depending on climate conditions', '>25 minutes at 25°C', 'TYPE 2', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
+    't-01-tile-adhesive': { values: ['18–20%', 'Approx. 1 hour, depending on climate conditions', 'Approx. 15–20 minutes at 25°C', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
+    't-02-tile-adhesive': { values: ['20–23%', 'Approx. 1–2 hours, depending on climate conditions', 'Approx. 15–20 minutes at 25°C', 'TYPE 2', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
     'ready-mix-plaster': { values: ['17–20%', 'Approx. 17–20 sq. ft./40kg at 10–12 mm', 'Natural graded sand', 'Ordinary Portland cement'], pack: '40 kg' },
     'block-jointer': { values: ['25–30%', 'Natural graded sand', 'Approximately 24 hours'], pack: '40 kg', coverage: 'Approx. 85 to 110 sq.ft.' },
   };
@@ -349,7 +351,7 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 8);
     assert.equal(d.querySelector('.detail-facts'), null);
     const technical = d.querySelector('#technical').textContent;
-    for (const value of ['Approx. 1–2 hours, depending on climate conditions', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness', '24–27%', '25–30 minutes at 25°C', 'Type 3']) {
+    for (const value of ['Approx. 1–2 hours, depending on climate conditions', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness', '24–27%', 'Approx. 15–20 minutes at 25°C', 'Type 3']) {
       assert.ok(technical.includes(value), `T-03 source value: ${value}`);
     }
     assert.ok([...d.querySelectorAll('.detail-spec-table thead tr')].every(row => row.textContent.includes('Specification')));
@@ -360,7 +362,7 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.equal(classRow.querySelector('th').textContent, 'Class');
     assert.equal(classRow.querySelector('.detail-spec-value').textContent, 'Type 3');
     assert.equal(propertyRows.at(-2).querySelector('th').textContent, 'Coverage');
-    const settingRow = propertyRows.find(row => row.querySelector('th').textContent === 'Setting');
+    const settingRow = propertyRows.find(row => row.querySelector('th').textContent === 'Setting time');
     assert.equal(settingRow.querySelector('.detail-spec-value').textContent, 'Approximately 24 hours');
     assert.equal(settingRow.querySelector('small'), null);
     const waterRow = propertyRows.find(row => row.querySelector('th').textContent === 'Water ratio');
