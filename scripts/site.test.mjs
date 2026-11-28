@@ -228,7 +228,7 @@ test('every product has a working gallery, section navigation and enquiry contex
       assert.doesNotMatch(d.querySelector('#packaging').textContent, /Coverage|sq\.\s*ft|joint thickness/);
       if (slug.includes('tile-adhesive')) {
         const propertyRows = [...d.querySelector('.detail-spec-table').querySelectorAll('tbody tr')];
-        const coverageRow = propertyRows.at(-2);
+        const coverageRow = propertyRows.at(slug === 't-03-stone-tile-adhesive' ? -3 : -2);
         assert.equal(coverageRow.querySelector('th').textContent, 'Coverage');
         assert.deepEqual(coverageRow.querySelector('.detail-spec-value').textContent.split('\n'), ['45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness']);
         assert.equal(propertyRows.filter(row => row.querySelector('th').textContent === 'Coverage').length, 1);
@@ -273,8 +273,8 @@ test('every product has a working gallery, section navigation and enquiry contex
 
 test('supplied product values and application guidance remain present without review badges', async () => {
   const expected = {
-    't-01-tile-adhesive': { values: ['18–20%', '3 hours at 25°C', '15–20 minutes at 25°C', '10 kN', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
-    't-02-tile-adhesive': { values: ['20–23%', '3–4 hours at 25°C', '>25 minutes at 25°C', '12.5 kN', 'TYPE 2', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
+    't-01-tile-adhesive': { values: ['18–20%', '3 hours at 25°C', '15–20 minutes at 25°C', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
+    't-02-tile-adhesive': { values: ['20–23%', '3–4 hours at 25°C', '>25 minutes at 25°C', 'TYPE 2', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
     'ready-mix-plaster': { values: ['17–20%', '20–25 sq. ft. at 6–10 mm', '17–20 sq. ft. at 10–12 mm', '14–16 sq. ft. at 12–15 mm', 'Natural graded sand', 'Ordinary Portland cement'], pack: '40 kg' },
     'block-jointer': { values: ['25–30%', 'Natural graded sand', 'Approximately 24 hours'], pack: '40 kg', coverage: '85 to 110 sq.ft.' },
   };
@@ -301,7 +301,9 @@ test('supplied product values and application guidance remain present without re
       assert.equal(d.querySelector('.detail-facts'), null);
       assert.ok(!d.querySelector('main').textContent.includes('Skylark'));
       if (slug.includes('tile-adhesive')) {
-        assert.doesNotMatch(specs, /Reference standards?|IS 15477-2019|EN 12004|ISO 13007/);
+        assert.doesNotMatch(specs, /Reference standards?|IS 15477-2019|EN 12004|ISO 13007|Tensile adhesion|Shear adhesion/);
+        if (slug === 't-02-tile-adhesive') assert.doesNotMatch(specs, /Slip resistance|0.3–0.4 mm/);
+        else assert.match(specs, /Slip resistance0.3–0.4 mm/);
         assert.match(d.querySelector('#application').textContent, /3–3.5 parts/);
         assert.match(d.querySelector('#application').textContent, /24 hours/);
       }
@@ -331,19 +333,23 @@ test('T-03 retains its specifications and instructions with clean headings and n
     const d = p.document;
     assert.equal(d.querySelectorAll('.detail-data-status, .detail-validation, .detail-facts-note, .detail-spec-status, .detail-guidance-status, .detail-confirm-label, .catalogue-data-status').length, 0);
     assert.doesNotMatch(d.querySelector('main').textContent, /Provisional technical data|Proposed specification|Proposed product facts|approval pending|awaiting approval|require manufacturer approval|provisional guidance|draft proposes/);
-    assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 17);
+    assert.equal(d.querySelectorAll('.detail-spec-table').length, 1);
+    assert.equal(d.querySelectorAll('.detail-spec-table tbody tr').length, 10);
     assert.equal(d.querySelector('.detail-facts'), null);
     const technical = d.querySelector('#technical').textContent;
-    for (const value of ['2–3 hours at 25°C', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness', '24–27%', '4.8–5.4 litres per 20 kg', '3–12 mm', '25–30 minutes at 25°C', '≥1.5 N/mm² at 28 days', '≥1.0 N/mm²', '≤0.5 mm', 'Type 3 target']) {
+    for (const value of ['2–3 hours at 25°C', '45–55 sq ft at 3–4 mm thickness', '25–30 sq ft at 6–7 mm thickness', '24–27%', '3–12 mm', '25–30 minutes at 25°C', 'Type 3']) {
       assert.ok(technical.includes(value), `T-03 source value: ${value}`);
     }
     assert.ok([...d.querySelectorAll('.detail-spec-table thead tr')].every(row => row.textContent.includes('Specification')));
-    const slipRow = [...d.querySelectorAll('.detail-spec-table tbody tr')].find(row => row.querySelector('th').textContent === 'Slip resistance');
-    assert.match(slipRow.textContent, /≤0.5 mm — conditional target/);
-    assert.equal(slipRow.querySelector('small'), null);
-    const classRow = [...d.querySelectorAll('.detail-spec-table tbody tr')].find(row => row.querySelector('th').textContent === 'Target classification');
-    assert.match(classRow.textContent, /IS 15477:2019 — Type 3 target/);
-    assert.equal(classRow.querySelector('small'), null);
+    assert.doesNotMatch(technical, /Performance targets|Tensile adhesion|Shear adhesion|Slip resistance|Target classification|Maturing period|4.8–5.4 litres|Coverage, working time and application requirements depend on the substrate/);
+    assert.equal(d.querySelector('.detail-technical-notes'), null);
+    const propertyRows = [...d.querySelectorAll('.detail-spec-table tbody tr')];
+    const classRow = propertyRows.at(-1);
+    assert.equal(classRow.querySelector('th').textContent, 'Class');
+    assert.equal(classRow.querySelector('.detail-spec-value').textContent, 'Type 3');
+    assert.equal(propertyRows.at(-2).querySelector('th').textContent, 'Shelf life');
+    const waterRow = propertyRows.find(row => row.querySelector('th').textContent === 'Water ratio');
+    assert.equal(waterRow.querySelector('small'), null);
     assert.equal(d.querySelectorAll('[data-application-guide]').length, 3);
     const instructions = d.querySelector('#application').textContent;
     assert.match(instructions, /4.8–5.4 litres/);

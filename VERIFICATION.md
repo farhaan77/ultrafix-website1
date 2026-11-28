@@ -1,5 +1,11 @@
 # Website verification
 
+## Adhesive table cleanup 28 November 2026
+
+- Removed the highlighted Tensile adhesion and Shear adhesion rows from T-01 and T-02, plus the highlighted Slip resistance row from T-02. Retained T-01's unmarked slip-resistance row and the remaining product values.
+- Removed T-03's entire Performance targets table and its technical footnote. Within Working properties, removed the water-ratio subnote (4.8–5.4 litres per 20 kg) and Maturing period row, and added Class / Type 3 directly after Shelf life. The mixing guide outside the table remains unchanged. Coverage remains immediately before Shelf life, now third-last because of the new final Class row.
+- Production build and all 11 integration tests pass. Existing checks verify removed content, retained T-01 slip data, T-03's single ten-row table, the Class row directly after Shelf life, absence of the water-ratio subnote, and retained mixing instructions. Astro/TypeScript reports zero errors, warnings or hints across 33 files. Restarted the stopped local preview; all nine pages and 14 checked image responses return HTTP 200.
+
 ## Ready Mix Plaster coverage by thickness 27 November 2026
 
 - Replaced Ready Mix Plaster's coverage with three lines: 20–25 sq. ft. at 6–10 mm, 17–20 sq. ft. at 10–12 mm, and 14–16 sq. ft. at 12–15 mm. Standardized the supplied sq. fit typo to sq. ft. and retained the existing table position. Updated matching internal coverage data; coverage remains absent from the Packaging section. Other product values remain unchanged.
