@@ -58,11 +58,11 @@ const tilePackaging = {
 };
 
 const appearance = { label: 'Appearance and form', value: 'Grey, free flowing powder' };
-const tileCoverage = { label: 'Coverage', value: '45–55 sq ft at 3–4 mm thickness\n25–30 sq ft at 6–7 mm thickness' };
+const tileCoverage = { label: 'Coverage', value: 'Approx. 45–55 sq ft at 3–4 mm thickness\nApprox. 25–30 sq ft at 6–7 mm thickness' };
 const t01Coverage = tileCoverage.value;
 const t02Coverage = tileCoverage.value;
 const t03Coverage = tileCoverage.value;
-const plasterCoverage = '17–20 sq. ft./40kg at 10–12 mm';
+const plasterCoverage = 'Approx. 17–20 sq. ft./40kg at 10–12 mm';
 const masonryPotLife = 'Approx. 1 hour, depending on climate conditions';
 const adhesivePotLife = 'Approx. 1–2 hours, depending on climate conditions';
 const tileTrowel = { label: 'Notched trowel', value: '6 mm / 12 mm thin bed trowel', note: 'Select for the surface level and flatness.' };
@@ -326,7 +326,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     packaging: {
       size: '40 kg', shelfLife: '6 months',
-      coverage: { value: '85 to 110 sq.ft.', note: 'For 3 mm joint thickness' },
+      coverage: { value: 'Approx. 85 to 110 sq.ft.', note: 'For 3 mm joint thickness' },
       storage: ['Store in a cool, dry place, free from moisture and water.'],
     },
   },

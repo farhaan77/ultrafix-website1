@@ -1,5 +1,10 @@
 # Website verification
 
+## Approximate coverage wording 29 November 2026
+
+- Added Approx. to each adhesive coverage line (45–55 sq ft at 3–4 mm and 25–30 sq ft at 6–7 mm) and Ready Mix Plaster's 17–20 sq. ft./40kg at 10–12 mm coverage. Matching internal quick facts/packaging data inherit the same wording, and Block Jointer's stored 85 to 110 sq.ft. coverage is also prefixed. Coverage numbers, units, thickness conditions and table ordering are unchanged. Coverage remains removed from the Packaging sections.
+- Production build and all 11 integration tests pass. Existing all-product checks verify that every rendered numeric coverage line starts with Approx., with exact adhesive line values and retained plaster coverage checked. Updated local Render source/package copies; no Git commit or push performed.
+
 ## T-01 one-hour pot life 29 November 2026
 
 - Changed only T-01's pot life to Approx. 1 hour, depending on climate conditions, including its matching internal quick fact. T-02/T-03 remain at approximately 1–2 hours; Block Jointer/Ready Mix Plaster remain at approximately one hour.
