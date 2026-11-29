@@ -2,9 +2,9 @@ import type { ImageMetadata } from 'astro';
 import blockPhoto from '../assets/block-application.png';
 import plasterPhoto from '../assets/about-hands.png';
 import tilePhoto from '../assets/tile-application.png';
-import t01Application from '../assets/t01-ceramic-application.png';
+import t01Application from '../assets/t01-adhesive-application.png';
 import t02Application from '../assets/t02-application.png';
-import t03Application from '../assets/t03-large-format-application.png';
+import t03Application from '../assets/t03-adhesive-combing.png';
 import blockBag from '../assets/block-bag.png';
 import plasterBag from '../assets/plaster-bag.png';
 import t01 from '../assets/t01-bag.png';
@@ -61,7 +61,7 @@ export const products: Product[] = [
     slug: 't-01-tile-adhesive', name: 'T-01 Tile Adhesive', displayPrefix: 'UltraFix™ T-01', displayTitle: 'Tile Adhesive', categoryId: 'tile-stone-adhesives',
     summary: 'Cement-based tile adhesive for new construction.',
     description: 'UltraFix™ T-01 is a highly polymer modified adhesive for fixing vitrified tiles, cement tiles and small porous stones. Recommended uses include ceramic tiles and medium porosity vitrified tiles on internal walls and floors, and external floors, with technical guidance for wall cladding and external applications.',
-    bag: t01, bagAlt: 'UltraFix™ T-01 Tile Adhesive yellow and green bag', photo: t01Application, photoAlt: 'Gloved hands fitting a white glazed ceramic floor tile over fresh adhesive', galleryLabel: 'Tile Adhesive',
+    bag: t01, bagAlt: 'UltraFix™ T-01 Tile Adhesive yellow and green bag', photo: t01Application, photoAlt: 'A gloved hand combing tile adhesive with a wooden-handled notched trowel beside light ceramic tiles', galleryLabel: 'Tile Adhesive',
     highlights: [],
     applications: ['Internal floors and walls', 'External floors with suitability confirmation', 'Vitrified tiles, ceramic tiles, cement tiles and small porous natural stones'],
     details: productDetails['t-01-tile-adhesive'],
@@ -81,7 +81,7 @@ export const products: Product[] = [
     slug: 't-03-stone-tile-adhesive', name: 'T-03 Stone Tile Adhesive', displayPrefix: 'UltraFix™ T-03', displayTitle: 'Stone Tile Adhesive', categoryId: 'tile-stone-adhesives',
     summary: 'Heavy duty polymer modified cement based adhesive for vitrified tiles & natural stone.',
     description: 'UltraFix™ T-03 is a polymer modified, cement-based thin set adhesive for vitrified, porcelain and ceramic tiles and compatible natural stones.',
-    bag: t03, bagAlt: 'UltraFix™ T-03 Stone Tile Adhesive yellow and red bag', photo: t03Application, photoAlt: 'Gloved hands fitting a large-format beige stone-look tile onto combed adhesive on a vertical wall',
+    bag: t03, bagAlt: 'UltraFix™ T-03 Stone Tile Adhesive yellow and red bag', photo: t03Application, photoAlt: 'A gloved hand combing adhesive onto a wall with a black-handled notched trowel beside a large gray stone tile',
     highlights: [],
     applications: ['Interior and exterior wall and floor tiling', 'Vitrified, porcelain, ceramic and compatible natural stone tiles', 'Kitchens, bathrooms and balconies with suitable waterproofing', 'Prepared tile-on-tile installations'],
     details: productDetails['t-03-stone-tile-adhesive'],

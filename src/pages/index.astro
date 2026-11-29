@@ -7,9 +7,8 @@ import Icon from '../components/Icon.astro';
 import BrandText from '../components/BrandText.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Dialogs from '../components/Dialogs.astro';
-import { categories, allProductPackaging } from '../data/products';
-import hero from '../assets/hero-background.png';
-import platform from '../assets/hero-concrete-platform.png';
+import { categories } from '../data/products';
+import hero from '../assets/hero-all-products.png';
 import about from '../assets/about-hands.png';
 import '../styles/home-products.css';
 const benefits = [
@@ -24,9 +23,6 @@ const benefits = [
   <Header />
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <Image src={hero} alt="A gloved hand applying tile adhesive above a concrete product display plinth" widths={[640, 960, 1440, 1920]} sizes="100vw" format="webp" quality={88} loading="eager" fetchpriority="high" class="hero-image" />
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-geometric" aria-hidden="true"><span></span><span></span></div>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="hero-eyebrow" data-hero-animate>Built for Modern Construction</p>
@@ -35,7 +31,7 @@ const benefits = [
           <div class="hero-pillars" data-hero-animate><div><Icon name="badge" size={43} /><span>Reliable</span></div><div><Icon name="shield" size={43} /><span>Durable</span></div><div><Icon name="clock" size={43} /><span>Efficient</span></div></div>
           <a class="button button-yellow hero-button" href="#products" data-hero-animate>Explore Our Products <Icon name="arrow" size={24} /></a>
         </div>
-        <div class="hero-products" data-hero-media><Image src={platform} alt="" aria-hidden="true" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 45vw" format="webp" quality={90} loading="eager" class="hero-stage-base" />{allProductPackaging.map((pack, index) => <Image src={pack.src} alt={pack.alt} widths={[160, 280, 420, 640]} sizes="(max-width: 760px) 30vw, 14vw" format="webp" quality={90} loading="eager" class={`hero-pack hero-pack-${index}`} />)}</div>
+        <div class="hero-visual" data-hero-media><Image src={hero} alt="UltraFix™ Block Jointer and Ready Mix Plaster behind T-01, T-02 and T-03 adhesive bags on a concrete platform" widths={[640, 960, 1280, 1672]} sizes="(max-width: 760px) 178vw, (min-width: 1600px) 1458px, 100vw" format="webp" quality={90} loading="eager" fetchpriority="high" class="hero-image" /></div>
       </div>
       <span class="hero-edge-accent" aria-hidden="true"></span>
     </section>

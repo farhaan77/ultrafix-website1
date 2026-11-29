@@ -1,5 +1,24 @@
 # Website verification
 
+## T-03 distinct adhesive-combing photo 30 November 2026
+
+- Replaced T-03's tile-placement photo with a new close-up of one gray-gloved hand combing adhesive onto a vertical wall using a black-handled notched trowel beside a large gray stone tile. This differs from T-01's wooden-handled floor scene and T-02's yellow-handled scene. No full person is shown. The shared photo updates T-03's gallery and application section; other product images, labels, layout and technical data remain unchanged.
+- Saved src/assets/t03-adhesive-combing.png with a fresh image URL and retained the previous photo as an unused source. Prompt/provenance for the built-in image-generation result is in ../designs/asset-generation/t03-trowel-application-2026-11-30.json. Inspected the generated photo for distinct composition and hands-only framing.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local pages and eight checked image responses return HTTP 200, including the new T-03 image URL. Updated local Render source/package copies without committing or pushing.
+
+## T-01 adhesive-combing application photo 30 November 2026
+
+- Replaced T-01's tile-placement photo with a distinct adhesive-combing photograph in the same style as T-02: one gray-gloved hand, a wooden-handled notched trowel, pale ceramic tiles and a different camera angle. No full person is visible. Kept T-02's original image unchanged and preserved T-01's Tile Adhesive gallery label, layout, product bag and content. The shared photo updates T-01's gallery and application section.
+- Saved the generated asset as src/assets/t01-adhesive-application.png with a unique URL to avoid the old image cache; retained the old source image unused. The built-in image-generation prompt/provenance is in ../designs/asset-generation/t01-trowel-application-2026-11-30.json. Inspected the generated photograph for the requested action, distinct composition and hands-only framing.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local pages and eight checked images return HTTP 200, including the new T-01 application URL. Updated local Render source/package copies without committing or pushing.
+
+## Approved all-products homepage hero 30 November 2026
+
+- Applied the exact approved hero preview from designs/previews/hero-all-products-review-2026-11-30.png as src/assets/hero-all-products.png; SHA-256 checks confirm identical bytes. The five bags and requested broad concrete platform now appear as one image. Removed the separate hero bag images, foreground platform and duplicate diagonal overlay. Existing headline, description, pillars, buttons and entrance animation remain. Product page data and original bag assets are unchanged. Shared social-preview imagery uses the approved composite too.
+- Desktop contains the full approved image against the right/bottom of the hero. Mobile places its image viewport after the text in normal flow, crops the empty left area and keeps the five bags together. Updated existing homepage/live-preview assertions for one composite instead of separate background, bags and platform. Astro generates four responsive WebP variants, approximately 48–267 KB.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. Restarted the stopped local preview; all nine content pages and eight checked image responses, including the new hero, return HTTP 200.
+- Checked image/font/CSS geometry at 18 widths from 320 to 2560 px: calculated minimum desktop headline-to-bag clearance is 49.4 px, and all five bag bounds remain inside the mobile image viewport. These are geometry checks, not browser measurements. Chrome visual review was blocked because Computer Use could not confidently determine the current browser URL; no further browser inputs were attempted. The approved image itself was visually inspected in the prior preview turn.
+
 ## T-03 technical specifications heading 29 November 2026
 
 - Renamed T-03's Working properties table heading and associated caption to Technical specifications. All rows and values remain unchanged.

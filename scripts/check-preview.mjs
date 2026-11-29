@@ -31,11 +31,12 @@ const bannerImages = imageTags.filter(tag => {
   const classes = tag.match(/\bclass="([^"]*)"/)?.[1] || '';
   return /(?:^|\s)(hero-image|hero-pack)(?:\s|$)/.test(classes);
 });
-assert.equal(bannerImages.length, 6, 'Expected the background and five product images.');
+assert.equal(bannerImages.length, 1, 'Expected the single approved hero composite.');
+assert.ok(bannerImages[0].includes('hero-all-products'), 'Expected the approved all-products hero asset.');
 const logoImages = imageTags.filter(tag => /(?:^|\s)brand-logo(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
 assert.equal(logoImages.length, 2, 'Expected the supplied logo in the header and footer.');
 const platformImages = imageTags.filter(tag => /(?:^|\s)hero-stage-base(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
-assert.equal(platformImages.length, 1, 'Expected the photographic concrete platform.');
+assert.equal(platformImages.length, 0, 'The platform is included in the approved composite.');
 
 async function checkImage(source) {
   assert.ok(source, 'Image source must exist.');
