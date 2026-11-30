@@ -1,5 +1,10 @@
 # Website verification
 
+## T-03 Efficient benefit 30 November 2026
+
+- Replaced T-03's Low Shrinkage benefit with Efficient in the same position. Reused the shared clock/stopwatch icon used by the homepage Efficient pillar, preserving the product card's yellow circle and black icon styling. Other products and benefits are unchanged.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. Verified the generated Efficient card contains the shared stopwatch SVG path. Refreshed both local Render copies and the upload ZIP; no commit or push performed.
+
 ## T-03 plural benefit label 30 November 2026
 
 - Changed only T-03's benefit label from For Stone & Tile to For Stones & Tiles. Its icon, position and other product content are unchanged.

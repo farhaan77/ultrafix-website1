@@ -13,7 +13,7 @@ export interface ProductDetails {
   substrates: string[];
   suitabilityNote?: string;
   benefits?: Array<{ feature: string; advantage: string; benefit: string }>;
-  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield' | 'layers' | 'floor' | 'non-skid' | 'drop' | 'strength' | 'sparkles' | 'shrinkage' | 'badge' | 'coverage'; label: string }>;
+  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield' | 'layers' | 'floor' | 'non-skid' | 'drop' | 'strength' | 'sparkles' | 'shrinkage' | 'badge' | 'coverage' | 'clock'; label: string }>;
   benefitNote?: string;
   specifications: Array<{ title: string; rows: ProductSpecification[] }>;
   guidance: Array<{ id: string; title: string; steps: string[]; ordered?: boolean; note?: string }>;
@@ -158,7 +158,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { icon: 'layers', label: 'For Stones & Tiles' },
       { icon: 'coverage', label: 'Good Coverage' },
       { icon: 'floor', label: 'Wall & Floor Use' },
-      { icon: 'shrinkage', label: 'Low Shrinkage' },
+      { icon: 'clock', label: 'Efficient' },
       { icon: 'shield', label: 'Long Lasting' },
     ],
     provisional: true,
