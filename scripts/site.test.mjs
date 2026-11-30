@@ -215,8 +215,8 @@ test('every product has a working gallery, section navigation and enquiry contex
     'block-jointer': ['High Bond Strength', 'Easy Application', 'Uniform Jointing', 'Crack Resistance', 'Reduced Wastage', 'Durable Finish'],
     'ready-mix-plaster': ['Smooth Finish', 'Strong Adhesion', 'Easy Application', 'Crack Resistance', 'Consistent Quality', 'Durable Finish'],
     't-01-tile-adhesive': ['Strong Adhesion', 'Easy Application', 'Wall & Floor Use', 'Slip Resistance', 'Good Coverage', 'Long Lasting'],
-    't-02-tile-adhesive': ['High Bond Strength', 'Non-Skid Formula', 'Water Resistant', 'Wall & Floor Use', 'Easy Trowelling', 'Durable Performance'],
-    't-03-stone-tile-adhesive': ['Heavy Duty Bonding', 'For Stone & Vitrified Tiles', 'Water Resistant', 'Wall & Floor Use', 'Low Shrinkage', 'Long Lasting'],
+    't-02-tile-adhesive': ['High Bond Strength', 'Non-Skid Formula', 'Good Coverage', 'Wall & Floor Use', 'Easy Trowelling', 'Durable Performance'],
+    't-03-stone-tile-adhesive': ['Heavy Duty Bonding', 'For Stone & Tile', 'Good Coverage', 'Wall & Floor Use', 'Low Shrinkage', 'Long Lasting'],
   };
   for (const slug of slugs) {
     const p = page(`/products/${slug}/`);

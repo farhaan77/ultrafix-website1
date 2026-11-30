@@ -13,7 +13,7 @@ export interface ProductDetails {
   substrates: string[];
   suitabilityNote?: string;
   benefits?: Array<{ feature: string; advantage: string; benefit: string }>;
-  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield' | 'layers' | 'floor' | 'non-skid' | 'drop' | 'strength' | 'sparkles' | 'shrinkage' | 'badge'; label: string }>;
+  benefitHighlights?: Array<{ icon: 'link' | 'trowel' | 'blocks' | 'crack' | 'waste' | 'shield' | 'layers' | 'floor' | 'non-skid' | 'drop' | 'strength' | 'sparkles' | 'shrinkage' | 'badge' | 'coverage'; label: string }>;
   benefitNote?: string;
   specifications: Array<{ title: string; rows: ProductSpecification[] }>;
   guidance: Array<{ id: string; title: string; steps: string[]; ordered?: boolean; note?: string }>;
@@ -76,7 +76,7 @@ export const productDetails: Record<string, ProductDetails> = {
       { icon: 'trowel', label: 'Easy Application' },
       { icon: 'floor', label: 'Wall & Floor Use' },
       { icon: 'non-skid', label: 'Slip Resistance' },
-      { icon: 'layers', label: 'Good Coverage' },
+      { icon: 'coverage', label: 'Good Coverage' },
       { icon: 'shield', label: 'Long Lasting' },
     ],
     quickFacts: [
@@ -115,7 +115,7 @@ export const productDetails: Record<string, ProductDetails> = {
     benefitHighlights: [
       { icon: 'strength', label: 'High Bond Strength' },
       { icon: 'non-skid', label: 'Non-Skid Formula' },
-      { icon: 'drop', label: 'Water Resistant' },
+      { icon: 'coverage', label: 'Good Coverage' },
       { icon: 'layers', label: 'Wall & Floor Use' },
       { icon: 'trowel', label: 'Easy Trowelling' },
       { icon: 'shield', label: 'Durable Performance' },
@@ -155,8 +155,8 @@ export const productDetails: Record<string, ProductDetails> = {
     purpose: 'Polymer modified stone and tile adhesive',
     benefitHighlights: [
       { icon: 'strength', label: 'Heavy Duty Bonding' },
-      { icon: 'layers', label: 'For Stone & Vitrified Tiles' },
-      { icon: 'drop', label: 'Water Resistant' },
+      { icon: 'layers', label: 'For Stone & Tile' },
+      { icon: 'coverage', label: 'Good Coverage' },
       { icon: 'floor', label: 'Wall & Floor Use' },
       { icon: 'shrinkage', label: 'Low Shrinkage' },
       { icon: 'shield', label: 'Long Lasting' },

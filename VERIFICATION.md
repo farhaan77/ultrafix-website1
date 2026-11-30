@@ -1,5 +1,19 @@
 # Website verification
 
+## Matching adhesive coverage icons 30 November 2026
+
+- Added a native SVG area-coverage symbol: four outer corners surrounding a tiled square. Good Coverage uses this same icon on T-01, T-02 and T-03, keeping the yellow circle, black strokes and card layout. It differs from the layered icons used for other benefits. All three pages retain their six benefit cards, and T-03 retains the requested For Stone & Tile label.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. Verified the generated Good Coverage cards on all three routes use the matching new SVG paths. Refreshed both local Render copies and the upload ZIP; no commit or push performed.
+
+## T-02 coverage benefit 30 November 2026
+
+- Replaced T-02's Water Resistant benefit with Good Coverage. Preserved its position and the other five benefit labels. Production build and all 11 integration tests pass with the updated existing label assertion. Synced both local Render copies; no commit or push performed.
+
+## T-01 and T-03 coverage benefits 30 November 2026
+
+- Confirmed T-01 already shows Good Coverage with the layered icon from the supplied reference. Replaced T-03's Water Resistant benefit and droplet with Good Coverage and the matching layered icon. Renamed T-03's For Stone & Vitrified Tiles benefit to For Stone & Tile. Card styling, order, other benefits and T-02 are unchanged.
+- Production build and all 11 integration tests pass. Updated the existing T-03 benefit-label expectation. Both local Render copies and the upload ZIP are refreshed; no commit or push performed for this change.
+
 ## Hero background replacement 30 November 2026
 
 - Replaced the pale rough wall in the homepage composite with the user's supplied tile-and-trowel background. Visually inspected the edited image: the five bags retain their arrangement and the broad concrete platform remains. Saved the result as src/assets/hero-all-products-dark.png; the previous approved asset is preserved. Both images are 1672 by 941 pixels. Built-in image-generation prompt/provenance is recorded in ../designs/asset-generation/hero-dark-background-2026-11-30.json.
