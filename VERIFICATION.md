@@ -1,5 +1,10 @@
 # Website verification
 
+## T-02 benefit icon swap 30 November 2026
+
+- Swapped only the glyph assignments for T-02's Non-Skid Formula and High Bond Strength cards. Non-Skid Formula now uses the joined-layer symbol; High Bond Strength uses the textured tile symbol. Preserved labels, card order, yellow/black styling and all other product icons/content.
+- Production build passes. Verified the first two T-02 benefit cards in generated HTML contain the swapped SVG paths with their original labels and that all six benefit cards remain. Updated local Render source/package copies without committing or pushing.
+
 ## T-03 distinct adhesive-combing photo 30 November 2026
 
 - Replaced T-03's tile-placement photo with a new close-up of one gray-gloved hand combing adhesive onto a vertical wall using a black-handled notched trowel beside a large gray stone tile. This differs from T-01's wooden-handled floor scene and T-02's yellow-handled scene. No full person is shown. The shared photo updates T-03's gallery and application section; other product images, labels, layout and technical data remain unchanged.

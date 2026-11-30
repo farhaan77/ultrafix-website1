@@ -113,8 +113,8 @@ export const productDetails: Record<string, ProductDetails> = {
   't-02-tile-adhesive': {
     purpose: 'Non-skid tile adhesive',
     benefitHighlights: [
-      { icon: 'non-skid', label: 'Non-Skid Formula' },
-      { icon: 'strength', label: 'High Bond Strength' },
+      { icon: 'strength', label: 'Non-Skid Formula' },
+      { icon: 'non-skid', label: 'High Bond Strength' },
       { icon: 'drop', label: 'Water Resistant' },
       { icon: 'layers', label: 'Wall & Floor Use' },
       { icon: 'trowel', label: 'Easy Trowelling' },
