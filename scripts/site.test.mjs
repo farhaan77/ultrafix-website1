@@ -91,7 +91,7 @@ test('all pages have complete metadata, valid links and optimized local assets',
     assert.equal(loaded.get('/').document.querySelectorAll('.benefit').length, 4);
     assert.equal(loaded.get('/').document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(), 'HIGH-PERFORMANCE CONSTRUCTION SOLUTIONS');
     assert.equal(loaded.get('/').document.querySelectorAll('.hero-visual .hero-image').length, 1);
-    assert.match(loaded.get('/').document.querySelector('.hero-image').getAttribute('src'), /hero-all-products/);
+    assert.match(loaded.get('/').document.querySelector('.hero-image').getAttribute('src'), /hero-all-products-dark/);
     assert.equal(loaded.get('/').document.querySelector('.hero-products'), null);
     assert.equal(loaded.get('/').document.querySelector('.hero-stage-base'), null);
     assert.equal(loaded.get('/').document.querySelector('.hero-geometric'), null);

@@ -1,5 +1,12 @@
 # Website verification
 
+## Hero background replacement 30 November 2026
+
+- Replaced the pale rough wall in the homepage composite with the user's supplied tile-and-trowel background. Visually inspected the edited image: the five bags retain their arrangement and the broad concrete platform remains. Saved the result as src/assets/hero-all-products-dark.png; the previous approved asset is preserved. Both images are 1672 by 941 pixels. Built-in image-generation prompt/provenance is recorded in ../designs/asset-generation/hero-dark-background-2026-11-30.json.
+- Homepage and shared social-image imports use the new asset. Hero CSS, content, responsive layout and animation are unchanged; baseline checks also confirm product data and the hero description are unchanged. Existing build/live-preview assertions require the new image URL.
+- Production build and all 11 integration tests pass. Astro/TypeScript reports zero errors, warnings or hints across 33 files. All nine local pages and eight checked image responses return HTTP 200, including the new hero. The generated image was visually inspected; no new browser screenshot inspection was performed for this background-only change.
+- Updated both local Render source copies and refreshed the upload ZIP. No commit or push performed.
+
 ## T-02 benefit card order 30 November 2026
 
 - Moved the complete High Bond Strength card to first position and Non-Skid Formula to second, keeping each original icon with its label. The other four T-02 benefits and all other products are unchanged.

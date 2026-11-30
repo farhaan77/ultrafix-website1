@@ -32,7 +32,7 @@ const bannerImages = imageTags.filter(tag => {
   return /(?:^|\s)(hero-image|hero-pack)(?:\s|$)/.test(classes);
 });
 assert.equal(bannerImages.length, 1, 'Expected the single approved hero composite.');
-assert.ok(bannerImages[0].includes('hero-all-products'), 'Expected the approved all-products hero asset.');
+assert.ok(bannerImages[0].includes('hero-all-products-dark'), 'Expected the all-products hero with the requested tile-and-trowel background.');
 const logoImages = imageTags.filter(tag => /(?:^|\s)brand-logo(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
 assert.equal(logoImages.length, 2, 'Expected the supplied logo in the header and footer.');
 const platformImages = imageTags.filter(tag => /(?:^|\s)hero-stage-base(?:\s|$)/.test(tag.match(/\bclass="([^"]*)"/)?.[1] || ''));
