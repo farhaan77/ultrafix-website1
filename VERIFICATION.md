@@ -1,5 +1,15 @@
 # Website verification
 
+## T-02 benefit card order 30 November 2026
+
+- Moved the complete High Bond Strength card to first position and Non-Skid Formula to second, keeping each original icon with its label. The other four T-02 benefits and all other products are unchanged.
+- Production build and all 11 integration tests pass. Existing benefit-order assertions reflect the new order; checked the generated first two cards for their matching SVG icons. Updated local Render source/package copies without committing or pushing.
+
+## T-02 icon swap undone 30 November 2026
+
+- Restored the original T-02 assignments: textured tile for Non-Skid Formula and joined layers for High Bond Strength. Card order, labels, styling and other product data are unchanged.
+- Production build passes. Verified both restored SVG paths in the first two generated T-02 benefit cards, with all six cards retained. Updated local Render source/package copies; no commit or push performed for this undo.
+
 ## T-02 benefit icon swap 30 November 2026
 
 - Swapped only the glyph assignments for T-02's Non-Skid Formula and High Bond Strength cards. Non-Skid Formula now uses the joined-layer symbol; High Bond Strength uses the textured tile symbol. Preserved labels, card order, yellow/black styling and all other product icons/content.
