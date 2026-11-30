@@ -155,7 +155,7 @@ export const productDetails: Record<string, ProductDetails> = {
     purpose: 'Polymer modified stone and tile adhesive',
     benefitHighlights: [
       { icon: 'strength', label: 'Heavy Duty Bonding' },
-      { icon: 'layers', label: 'For Stone & Tile' },
+      { icon: 'layers', label: 'For Stones & Tiles' },
       { icon: 'coverage', label: 'Good Coverage' },
       { icon: 'floor', label: 'Wall & Floor Use' },
       { icon: 'shrinkage', label: 'Low Shrinkage' },

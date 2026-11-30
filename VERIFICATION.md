@@ -1,5 +1,10 @@
 # Website verification
 
+## T-03 plural benefit label 30 November 2026
+
+- Changed only T-03's benefit label from For Stone & Tile to For Stones & Tiles. Its icon, position and other product content are unchanged.
+- Production build and all 11 integration tests pass with the updated existing label assertion. Refreshed both local Render copies and the upload ZIP; no commit or push performed.
+
 ## Matching adhesive coverage icons 30 November 2026
 
 - Added a native SVG area-coverage symbol: four outer corners surrounding a tiled square. Good Coverage uses this same icon on T-01, T-02 and T-03, keeping the yellow circle, black strokes and card layout. It differs from the layered icons used for other benefits. All three pages retain their six benefit cards, and T-03 retains the requested For Stone & Tile label.
