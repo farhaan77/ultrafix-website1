@@ -1,5 +1,19 @@
 # Website verification
 
+## Screenshot coverage and packaging data 13 December 2026
+
+- Matched the supplied product screenshots: Block Jointer coverage is Approx. 100–160 sq. ft. at 3 mm thickness, now included in its Product characteristics table; Ready Mix Plaster retains Approx. 17–20 sq. ft./40kg at 10–12 mm; T-01, T-02 and T-03 retain Approx. 45–55 sq ft at 3–4 mm thickness and Approx. 25–30 sq ft at 6–7 mm thickness. Updated Block Jointer's internal coverage metadata too.
+- Packaging now displays Pack size and Shelf life for each product: Block Jointer and Ready Mix Plaster 40 kg / 6 months; all three adhesives 20 kg / 12 months. Added the screenshot's manufacture/unopened-pack/dry-storage context under shelf life and kept existing storage guidance. Coverage remains in the tables. Packaging facts wrap on narrow screens.
+- Production build and all 11 integration tests pass. Tests check all five pack-size/shelf-life pairs, the updated Block Jointer coverage, existing plaster/tile coverage, and the shelf-life context. Astro/TypeScript reports zero errors, warnings or hints across 34 files. All nine local pages and eighteen checked images return HTTP 200. Native browser visual inspection could not proceed because the foreground window did not report a process id; no browser layout claim is made for this change.
+- Synced both local Render source copies and refreshed the upload ZIP. Product images and galleries are unchanged. No commit or push performed.
+
+## Approved product galleries 13 December 2026
+
+- Added all fifteen approved individual images unchanged to src/assets/product-applications/ and assigned three to each matching product using src/data/product-application-images.ts. Each gallery retains its product bag and now has four working thumbnails. The first approved image also replaces the How to use photo. Kept product content, specifications, benefit icons, homepage/category imagery and the existing responsive two-column thumbnail layout.
+- Production build and all 11 integration tests pass. Gallery checks verify each product's three filenames, all fifteen distinct URLs, thumbnail selection, alt text/captions, and restoration of the bag view. Astro/TypeScript reports zero errors, warnings or hints across 34 files. All nine local pages and eighteen checked images (fifteen product photos, hero and two logos) return HTTP 200.
+- The preview initially had no running server and was restarted. Rechecked the homepage and T-03 after the reported local issue; both responded successfully. Opened T-03 in Chrome, switched to Stone tile laying and visually confirmed the photo, four thumbnails, product copy and buttons load correctly. No new mobile-browser inspection was performed. Requested a fresh in-app preview URL; the Codex open action returned queued.
+- Synced both local Render source copies and refreshed the upload ZIP. No commit or push performed.
+
 ## T-03 Efficient benefit 30 November 2026
 
 - Replaced T-03's Low Shrinkage benefit with Efficient in the same position. Reused the shared clock/stopwatch icon used by the homepage Efficient pillar, preserving the product card's yellow circle and black icon styling. Other products and benefits are unchanged.

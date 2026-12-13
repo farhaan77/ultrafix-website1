@@ -15,11 +15,14 @@ async function getPage(route) {
   assert.doesNotMatch(html, /repair/i, `${route}: construction-focused wording throughout the page and metadata`);
   assert.doesNotMatch(html, /Provisional technical data|Proposed specification|Proposed product facts|Confirm with team|This is provisional guidance|Proposed values · approval pending|PACK DETAILS AWAITING APPROVAL/, `${route}: removed review notices must stay absent`);
   if (slugs.some(slug => route === `/products/${slug}/`)) {
-    assert.equal([...html.matchAll(/\bdata-gallery-item(?:=|\s|>)/g)].length, 2, `${route}: expected only packaging and application gallery images`);
-    const thumbnail = html.match(/<button\b[^>]*\bdata-gallery-kind="application"[^>]*>/)?.[0];
-    const source = thumbnail?.match(/\bdata-gallery-src="([^"]+)"/)?.[1];
-    assert.ok(source, `${route}: application image is present`);
-    applicationImages.push(source);
+    assert.equal([...html.matchAll(/\bdata-gallery-item(?:=|\s|>)/g)].length, 4, `${route}: expected packaging and three approved application images`);
+    const thumbnails = [...html.matchAll(/<button\b[^>]*\bdata-gallery-kind="application"[^>]*>/g)];
+    assert.equal(thumbnails.length, 3, `${route}: three application images are present`);
+    for (const [thumbnail] of thumbnails) {
+      const source = thumbnail.match(/\bdata-gallery-src="([^"]+)"/)?.[1];
+      assert.ok(source, `${route}: application image source is present`);
+      applicationImages.push(source);
+    }
     assert.ok(!html.includes('id="overview"'), `${route}: Overview section is removed`);
   }
   return html;
@@ -51,10 +54,10 @@ async function checkImage(source) {
 const results = await Promise.all([...bannerImages, ...platformImages, ...logoImages].map(tag => checkImage(tag.match(/\bsrc="([^"]+)"/)?.[1])));
 
 await Promise.all(routes.slice(1).map(getPage));
-assert.equal(new Set(applicationImages).size, slugs.length, 'Every product uses a distinct application image.');
+assert.equal(new Set(applicationImages).size, slugs.length * 3, 'All fifteen approved images have distinct URLs.');
 const applicationResults = await Promise.all(applicationImages.map(checkImage));
 console.log(JSON.stringify({
   preview: base.origin, contentPages: routes.length, pageStatus: 200,
   bannerImages: bannerImages.length, platformImages: platformImages.length, logoImages: logoImages.length, imageStatus: 200, productGalleries: slugs.length,
-  imagesPerGallery: 2, applicationImages: applicationResults.length, images: [...results, ...applicationResults],
+  imagesPerGallery: 4, applicationImages: applicationResults.length, images: [...results, ...applicationResults],
 }, null, 2));

@@ -63,6 +63,7 @@ const t01Coverage = tileCoverage.value;
 const t02Coverage = tileCoverage.value;
 const t03Coverage = tileCoverage.value;
 const plasterCoverage = 'Approx. 17–20 sq. ft./40kg at 10–12 mm';
+const blockCoverage = 'Approx. 100–160 sq. ft. at 3 mm thickness';
 const masonryPotLife = 'Approx. 1 hour, depending on climate conditions';
 const adhesivePotLife = 'Approx. 1–2 hours, depending on climate conditions';
 const adhesiveOpenTime = 'Approx. 15–20 minutes at 25°C';
@@ -302,6 +303,7 @@ export const productDetails: Record<string, ProductDetails> = {
         { label: 'Pot life', value: masonryPotLife },
         { label: 'Workability', value: 'Excellent' },
         { label: 'Hard dry', value: 'Approximately 24 hours' },
+        { label: 'Coverage', value: blockCoverage },
       ] },
     ],
     guidance: [
@@ -327,7 +329,7 @@ export const productDetails: Record<string, ProductDetails> = {
     ],
     packaging: {
       size: '40 kg', shelfLife: '6 months',
-      coverage: { value: 'Approx. 85 to 110 sq.ft.', note: 'For 3 mm joint thickness' },
+      coverage: { value: blockCoverage, note: 'Per 40 kg bag' },
       storage: ['Store in a cool, dry place, free from moisture and water.'],
     },
   },

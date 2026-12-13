@@ -211,6 +211,13 @@ test('catalogue filters products and accepts category links', async () => {
 
 test('every product has a working gallery, section navigation and enquiry context', async () => {
   const applicationImages = new Set();
+  const approvedImages = {
+    'block-jointer': ['13-block-jointer-application', '14-aac-block-masonry-progress', '15-finished-aac-block-wall'],
+    'ready-mix-plaster': ['10-plaster-wall-application', '11-plaster-smooth-wall-finish', '12-plaster-finished-exterior'],
+    't-01-tile-adhesive': ['07-t01-adhesive-combing', '08-t01-ceramic-tile-placement', '09-t01-finished-ceramic-floor'],
+    't-02-tile-adhesive': ['04-t02-adhesive-combing', '05-t02-floor-tile-placement', '06-t02-wall-tile-installation'],
+    't-03-stone-tile-adhesive': ['01-stone-adhesive-application', '02-stone-tile-placement', '03-finished-stone-floor'],
+  };
   const benefits = {
     'block-jointer': ['High Bond Strength', 'Easy Application', 'Uniform Jointing', 'Crack Resistance', 'Reduced Wastage', 'Durable Finish'],
     'ready-mix-plaster': ['Smooth Finish', 'Strong Adhesion', 'Easy Application', 'Crack Resistance', 'Consistent Quality', 'Durable Finish'],
@@ -228,6 +235,10 @@ test('every product has a working gallery, section navigation and enquiry contex
       assert.equal(d.querySelector('.detail-highlights'), null);
       assert.ok(d.querySelector('[data-product-section-link="benefits"]'));
       assert.equal(d.querySelector('#packaging-title').textContent, 'Packaging');
+      assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Pack size', 'Shelf life']);
+      const masonryProduct = ['block-jointer', 'ready-mix-plaster'].includes(slug);
+      assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dd')].map(item => item.textContent), masonryProduct ? ['40 kg', '6 months'] : ['20 kg', '12 months']);
+      assert.match(d.querySelector('.detail-pack-facts small').textContent, /From the date of manufacture, in original unopened packs and dry conditions/);
       const potLifeRow = [...d.querySelectorAll('.detail-spec-table tbody tr')].find(row => row.querySelector('th').textContent === 'Pot life');
       assert.equal(potLifeRow.querySelector('.detail-spec-value').textContent, ['t-02-tile-adhesive', 't-03-stone-tile-adhesive'].includes(slug) ? 'Approx. 1–2 hours, depending on climate conditions' : 'Approx. 1 hour, depending on climate conditions');
       for (const coverageRow of [...d.querySelectorAll('.detail-spec-table tbody tr')].filter(row => row.querySelector('th').textContent === 'Coverage')) {
@@ -247,17 +258,24 @@ test('every product has a working gallery, section navigation and enquiry contex
         assert.equal(d.querySelectorAll('[data-application-guide]').length, 3);
       }
       const thumbs = d.querySelectorAll('[data-gallery-item]');
-      assert.equal(thumbs.length, 2);
-      assert.notEqual(thumbs[0].dataset.gallerySrc, thumbs[1].dataset.gallerySrc);
-      applicationImages.add(thumbs[1].dataset.gallerySrc);
-      thumbs[1].click();
-      assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumbs[1].dataset.gallerySrc);
-      assert.equal(thumbs[1].getAttribute('aria-pressed'), 'true');
-      assert.equal(thumbs[0].getAttribute('aria-pressed'), 'false');
-      assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'application');
-      assert.equal(d.querySelector('[data-gallery-caption]').textContent, thumbs[1].dataset.galleryLabel);
+      assert.equal(thumbs.length, 4);
+      assert.equal(thumbs[0].dataset.galleryKind, 'packaging');
+      assert.equal(new Set([...thumbs].map(thumb => thumb.dataset.gallerySrc)).size, 4);
+      for (const [index, thumb] of [...thumbs].slice(1).entries()) {
+        assert.ok(thumb.dataset.gallerySrc.includes(approvedImages[slug][index]), `${slug}: correct approved image in position ${index + 1}`);
+        applicationImages.add(thumb.dataset.gallerySrc);
+        thumb.click();
+        assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumb.dataset.gallerySrc);
+        assert.equal(d.querySelector('[data-gallery-main]').getAttribute('alt'), thumb.dataset.galleryAlt);
+        assert.equal(thumb.getAttribute('aria-pressed'), 'true');
+        assert.equal(d.querySelectorAll('[data-gallery-item][aria-pressed="true"]').length, 1);
+        assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'application');
+        assert.equal(d.querySelector('[data-gallery-caption]').textContent, thumb.dataset.galleryLabel);
+      }
+      assert.ok(d.querySelector('.detail-guidance-photo > img').getAttribute('src').includes(approvedImages[slug][0]));
       thumbs[0].click();
       assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'packaging');
+      assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumbs[0].dataset.gallerySrc);
       const technical = d.querySelector('[data-product-section-link="technical"]');
       technical.click();
       assert.equal(technical.getAttribute('aria-current'), 'location');
@@ -278,7 +296,7 @@ test('every product has a working gallery, section navigation and enquiry contex
       assert.deepEqual(p.errors, []);
     } finally { await p.close(); }
   }
-  assert.equal(applicationImages.size, slugs.length, 'Every product has a distinct application image');
+  assert.equal(applicationImages.size, slugs.length * 3, 'All fifteen approved application images are assigned to their respective products');
 });
 
 test('supplied product values and application guidance remain present without review badges', async () => {
@@ -286,7 +304,7 @@ test('supplied product values and application guidance remain present without re
     't-01-tile-adhesive': { values: ['18–20%', 'Approx. 1 hour, depending on climate conditions', 'Approx. 15–20 minutes at 25°C', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
     't-02-tile-adhesive': { values: ['20–23%', 'Approx. 1–2 hours, depending on climate conditions', 'Approx. 15–20 minutes at 25°C', 'TYPE 2', 'Approx. 45–55 sq ft at 3–4 mm thickness', 'Approx. 25–30 sq ft at 6–7 mm thickness'], pack: '20 kg' },
     'ready-mix-plaster': { values: ['17–20%', 'Approx. 17–20 sq. ft./40kg at 10–12 mm', 'Natural graded sand', 'Ordinary Portland cement'], pack: '40 kg' },
-    'block-jointer': { values: ['25–30%', 'Natural graded sand', 'Approximately 24 hours'], pack: '40 kg', coverage: 'Approx. 85 to 110 sq.ft.' },
+    'block-jointer': { values: ['25–30%', 'Natural graded sand', 'Approximately 24 hours', 'Approx. 100–160 sq. ft. at 3 mm thickness'], pack: '40 kg' },
   };
   for (const [slug, expectedData] of Object.entries(expected)) {
     const p = page(`/products/${slug}/`, { scripts: false });
@@ -297,12 +315,13 @@ test('supplied product values and application guidance remain present without re
       assert.equal(d.querySelectorAll('.detail-confirm-label, .needs-confirmation, .detail-values-note, .catalogue-data-status').length, 0);
       assert.doesNotMatch(d.querySelector('main').textContent, /Confirm with team|Confirm marked values|Confirm the marked values|Confirm the marked units/);
       assert.match(d.querySelector('#packaging').textContent, new RegExp(expectedData.pack));
-      assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Bag size']);
+      assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Pack size', 'Shelf life']);
       if (slug === 'block-jointer') {
         const packaging = d.querySelector('#packaging').textContent;
         assert.match(packaging, /Packaging/);
         assert.doesNotMatch(packaging, /Coverage|85 to 110|8 to 10|m²|joint thickness/);
-        assert.doesNotMatch(packaging, /Shelf life|6 months/);
+        assert.match(packaging, /Shelf life6 months/);
+        assert.doesNotMatch(specs, /85 to 110/);
       }
       const guides = [...d.querySelectorAll('[data-application-guide]')];
       assert.equal(guides.length, 3);
@@ -376,8 +395,8 @@ test('T-03 retains its specifications and instructions with clean headings and n
     assert.match(instructions, /4.8–5.4 litres/);
     assert.doesNotMatch(instructions, /Precautions and site conditions/);
     assert.doesNotMatch(instructions, /3–3.5 parts|20–23%|18–20%/);
-    assert.match(d.querySelector('#packaging').textContent, /Bag size/);
-    assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Bag size']);
+    assert.match(d.querySelector('#packaging').textContent, /Pack size/);
+    assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Pack size', 'Shelf life']);
     assert.doesNotMatch(d.querySelector('#packaging').textContent, /Coverage|40 to 60/);
     assert.match(d.querySelector('#packaging').textContent, /20 kg/);
     assert.doesNotMatch(d.querySelector('#packaging').textContent, /Proposed|Target|approval/);
