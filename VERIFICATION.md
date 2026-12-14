@@ -1,5 +1,14 @@
 # Website verification
 
+The approved T-03 gallery is now used on all five product pages. Each gallery has four images, arrow controls, touch navigation and an image counter. Removed the old thumbnail lists and visible slide captions. The production build and all 12 integration tests pass, and Astro reports zero diagnostics. All five local galleries and their 15 application images load successfully.
+
+## T-03 arrow-and-swipe gallery pilot 14 December 2026
+
+- Replaced only T-03's thumbnail list with a four-image sliding gallery. Added yellow/black 44 px arrow buttons, a compact counter, captions and accessible slide announcements. Native horizontal scrolling and CSS snap points support mobile swipes while preserving vertical page scrolling. Keyboard arrows/Home/End, disabled end controls, resize handling and reduced-motion behavior are supported. There is no autoplay. All images, product data and the other four thumbnail galleries remain unchanged; rollout awaits user approval.
+- Production build passes. All 12 integration tests pass, including rapid arrow clicks, boundaries, keyboard input, simulated native swipe positions, resize alignment and reduced motion. Astro/TypeScript reports zero errors, warnings or hints across 35 files. All nine local pages and eighteen checked image responses return HTTP 200.
+- Reviewed T-03 in Chrome: the Next arrow changes the slide and caption, and the thumbnail list is absent. Inspected the 390 px mobile layout in Chrome device emulation and performed a touch drag that advanced to the finished-floor slide with its counter and end-control state updated. Restored desktop view and the initial packaging slide for review. This is browser emulation, not a physical-device test.
+- Synced both local Render source copies and refreshed the upload ZIP. No commit or push performed.
+
 ## Screenshot coverage and packaging data 13 December 2026
 
 - Matched the supplied product screenshots: Block Jointer coverage is Approx. 100–160 sq. ft. at 3 mm thickness, now included in its Product characteristics table; Ready Mix Plaster retains Approx. 17–20 sq. ft./40kg at 10–12 mm; T-01, T-02 and T-03 retain Approx. 45–55 sq ft at 3–4 mm thickness and Approx. 25–30 sq ft at 6–7 mm thickness. Updated Block Jointer's internal coverage metadata too.

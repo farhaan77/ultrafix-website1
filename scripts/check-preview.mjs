@@ -15,11 +15,12 @@ async function getPage(route) {
   assert.doesNotMatch(html, /repair/i, `${route}: construction-focused wording throughout the page and metadata`);
   assert.doesNotMatch(html, /Provisional technical data|Proposed specification|Proposed product facts|Confirm with team|This is provisional guidance|Proposed values · approval pending|PACK DETAILS AWAITING APPROVAL/, `${route}: removed review notices must stay absent`);
   if (slugs.some(slug => route === `/products/${slug}/`)) {
-    assert.equal([...html.matchAll(/\bdata-gallery-item(?:=|\s|>)/g)].length, 4, `${route}: expected packaging and three approved application images`);
-    const thumbnails = [...html.matchAll(/<button\b[^>]*\bdata-gallery-kind="application"[^>]*>/g)];
-    assert.equal(thumbnails.length, 3, `${route}: three application images are present`);
-    for (const [thumbnail] of thumbnails) {
-      const source = thumbnail.match(/\bdata-gallery-src="([^"]+)"/)?.[1];
+    assert.doesNotMatch(html, /\bdata-gallery-(?:item|caption)(?:=|\s|>)/, `${route}: no thumbnails or caption overlays`);
+    assert.equal([...html.matchAll(/\bdata-carousel-slide(?:=|\s|>)/g)].length, 4, `${route}: four carousel slides`);
+    const applicationSlides = [...html.matchAll(/<figure\b[^>]*\bdata-gallery-kind="application"[^>]*>[\s\S]*?<\/figure>/g)];
+    assert.equal(applicationSlides.length, 3, `${route}: three application images are present`);
+    for (const [slide] of applicationSlides) {
+      const source = slide.match(/\bsrc="([^"]+)"/)?.[1];
       assert.ok(source, `${route}: application image source is present`);
       applicationImages.push(source);
     }

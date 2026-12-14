@@ -1,0 +1,56 @@
+---
+import type { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+interface Props {
+  productName: string;
+  categoryLabel: string;
+  images: Array<{ optimized: Awaited<ReturnType<typeof getImage>>; alt: string; label: string; kind: string }>;
+}
+const { productName, categoryLabel, images } = Astro.props;
+---
+<div class="detail-gallery" data-hero-media data-product-carousel role="region" aria-roledescription="carousel" aria-label={`${productName} images`}>
+  <div class="detail-gallery-stage carousel-stage" data-gallery-stage data-gallery-kind="packaging">
+    <div class="carousel-track" data-carousel-track tabindex="0" aria-label="Product images. Swipe or use the left and right arrow keys.">
+      {images.map((image, index) => (
+        <figure class="carousel-slide" data-carousel-slide data-gallery-kind={image.kind} data-gallery-label={image.label} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${images.length}: ${image.label}`} aria-hidden={index !== 0 ? 'true' : 'false'}>
+          <img {...image.optimized.attributes} src={image.optimized.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" draggable="false" />
+        </figure>
+      ))}
+    </div>
+    <span class="detail-image-tag">{categoryLabel}</span>
+    <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous product image" data-carousel-previous disabled><Icon name="chevron" size={23} /></button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Next product image" data-carousel-next><Icon name="chevron" size={23} /></button>
+    <span class="carousel-count" data-carousel-count aria-hidden="true">1 / {images.length}</span>
+  </div>
+  <p class="sr-only" data-gallery-status aria-live="polite" aria-atomic="true">1 of {images.length}: {images[0].label}</p>
+</div>
+
+<style>
+  .carousel-track { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track:focus-visible { outline: 3px solid #b88900; outline-offset: -4px; }
+  .carousel-slide { position: relative; display: grid; place-items: center; flex: 0 0 100%; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 46px 48px 44px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .carousel-slide > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; user-select: none; }
+  .carousel-slide[data-gallery-kind="packaging"] > img { filter: drop-shadow(0 13px 13px #11191d13); }
+  .carousel-slide[data-gallery-kind="application"] { padding: 0; }
+  .carousel-slide[data-gallery-kind="application"] > img { object-fit: cover; }
+  .carousel-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #11191d; border-radius: 50%; background: var(--yellow); color: #11191d; box-shadow: 0 3px 12px #11191d20; transform: translateY(-50%); cursor: pointer; transition: background .2s, opacity .2s; }
+  .carousel-arrow:hover:not(:disabled) { background: #ffda43; }
+  .carousel-arrow:disabled { opacity: .4; cursor: default; }
+  .carousel-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .carousel-previous { left: 12px; }
+  .carousel-next { right: 12px; }
+  .carousel-previous :global(svg) { transform: rotate(90deg); }
+  .carousel-next :global(svg) { transform: rotate(-90deg); }
+  .carousel-stage .detail-image-tag { pointer-events: none; }
+  .carousel-count { position: absolute; bottom: 15px; right: 15px; padding: 5px 9px; border-radius: 3px; background: #ffffffed; color: #26363c; font-size: 11px; font-weight: 600; pointer-events: none; }
+  @media (max-width: 480px) {
+    .carousel-slide { padding: 44px 44px 40px; }
+    .carousel-previous { left: 9px; }
+    .carousel-next { right: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track { scroll-behavior: auto; }
+    .carousel-arrow { transition: none; }
+  }
+</style>

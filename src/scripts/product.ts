@@ -26,26 +26,50 @@ if ('IntersectionObserver' in window) {
   sections.forEach(section => observer.observe(section));
 }
 
-const thumbnails = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]')];
-const mainImage = document.querySelector<HTMLImageElement>('[data-gallery-main]');
-thumbnails.forEach(button => button.addEventListener('click', () => {
-  if (!mainImage || !button.dataset.gallerySrc) return;
-  mainImage.removeAttribute('srcset');
-  mainImage.removeAttribute('sizes');
-  mainImage.src = button.dataset.gallerySrc;
-  mainImage.alt = button.dataset.galleryAlt ?? '';
-  mainImage.width = Number(button.dataset.galleryWidth);
-  mainImage.height = Number(button.dataset.galleryHeight);
-  const stage = document.querySelector<HTMLElement>('[data-gallery-stage]');
-  if (stage) stage.dataset.galleryKind = button.dataset.galleryKind;
-  thumbnails.forEach(thumb => {
-    const active = thumb === button;
-    thumb.setAttribute('aria-pressed', String(active));
-    thumb.classList.toggle('is-active', active);
+document.querySelectorAll<HTMLElement>('[data-product-carousel]').forEach(carousel => {
+  const track = carousel.querySelector<HTMLElement>('[data-carousel-track]')!;
+  const slides = [...carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
+  const previous = carousel.querySelector<HTMLButtonElement>('[data-carousel-previous]')!;
+  const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]')!;
+  const status = carousel.querySelector('[data-gallery-status]')!;
+  const count = carousel.querySelector('[data-carousel-count]')!;
+  const stage = carousel.querySelector<HTMLElement>('[data-gallery-stage]')!;
+  let current = 0;
+  let settleTimer: number | undefined;
+
+  function markCurrent(index: number) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    slides.forEach((slide, position) => slide.setAttribute('aria-hidden', String(position !== current)));
+    const label = slides[current].dataset.galleryLabel!;
+    count.textContent = `${current + 1} / ${slides.length}`;
+    status.textContent = `${current + 1} of ${slides.length}: ${label}`;
+    stage.dataset.galleryKind = slides[current].dataset.galleryKind;
+  }
+
+  function goTo(index: number, behavior: ScrollBehavior = 'smooth') {
+    window.clearTimeout(settleTimer);
+    markCurrent(index);
+    track.scrollTo({ left: current * track.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior });
+  }
+  previous.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      goTo(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
   });
-  const label = button.dataset.galleryLabel ?? 'Product image changed';
-  const caption = document.querySelector('[data-gallery-caption]');
-  const status = document.querySelector('[data-gallery-status]');
-  if (caption) caption.textContent = label;
-  if (status) status.textContent = label;
-}));
+  // Native horizontal scrolling handles touch swipes without blocking vertical page scrolling.
+  track.addEventListener('scroll', () => {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      if (track.clientWidth > 0) markCurrent(Math.round(track.scrollLeft / track.clientWidth));
+    }, 120);
+  }, { passive: true });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => goTo(current, 'instant')).observe(track);
+  }
+  markCurrent(0);
+});

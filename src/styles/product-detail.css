@@ -4,20 +4,8 @@
 .detail-hero > *, .detail-technical-layout > *, .detail-guidance-layout > *, .detail-packaging > * { min-width: 0; }
 .detail-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(35px,6vw,84px); padding-block: 20px 40px; }
 .detail-gallery { min-width: 0; }
-.detail-gallery-stage { position: relative; display: grid; place-items: center; height: 465px; padding: 46px 42px 40px; background: radial-gradient(ellipse at 50% 40%,#fff 15%,#f0f1ed 100%); border: 1px solid #e6e8e2; border-radius: 5px; overflow: hidden; }
-.detail-gallery-stage::after { position: absolute; content: ''; height: 4px; width: 72px; background: var(--yellow); bottom: 0; right: 0; }
-.detail-gallery-stage > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(0 13px 13px #11191d13); }
-.detail-gallery-stage[data-gallery-kind="application"] { padding: 0; }
-.detail-gallery-stage[data-gallery-kind="application"] > img { object-fit: cover; filter: none; }
+.detail-gallery-stage { position: relative; height: 465px; background: radial-gradient(ellipse at 50% 40%,#fff 15%,#f0f1ed 100%); border: 1px solid #e6e8e2; border-radius: 5px; overflow: hidden; }
 .detail-image-tag { position: absolute; z-index: 1; top: 18px; left: 19px; padding: 6px 9px; background: #ffffffed; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
-.detail-gallery-caption { position: absolute; bottom: 15px; left: 19px; background: #ffffffed; padding: 4px 8px; font-size: 11px; color: #5b6467; }
-.detail-thumbnails { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 13px; }
-.detail-thumbnail { display: flex; align-items: center; text-align: left; gap: 10px; min-height: 68px; padding: 7px; border: 1px solid var(--detail-border); background: #fff; border-radius: 3px; transition: border-color .2s,background .2s; }
-.detail-thumbnail:hover { border-color: #ad8400; }
-.detail-thumbnail.is-active { border-color: #b88900; background: #fff9de; box-shadow: inset 0 -2px #ffc400; }
-.detail-thumbnail img { width: 43px; height: 47px; flex-shrink: 0; object-fit: cover; border-radius: 2px; }
-.detail-thumbnail:first-child img { object-fit: contain; }
-.detail-thumbnail span { font-size: 12px; font-weight: 600; line-height: 1.25; }
 .detail-purpose { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 1.35px; text-transform: uppercase; line-height: 1.4; }
 .detail-purpose > span { width: 24px; height: 3px; background: var(--yellow); flex-shrink: 0; }
 .detail-intro h1 { font-size: clamp(51px,5.35vw,77px); letter-spacing: -.7px; line-height: .99; margin-block: 19px 22px; }
@@ -141,10 +129,7 @@
 
 @media(max-width:1100px) {
   .detail-hero { gap: 36px; }
-  .detail-gallery-stage { height: 415px; padding-inline: 28px; }
-  .detail-thumbnail { gap: 7px; }
-  .detail-thumbnail img { width: 31px; height: 42px; }
-  .detail-thumbnail span { font-size: 10px; }
+  .detail-gallery-stage { height: 415px; }
   .detail-summary { font-size: 18px; }
   .detail-technical-layout { grid-template-columns: .7fr 1.5fr; gap: 35px; }
   .detail-guidance-layout { gap: 30px; }
@@ -153,9 +138,7 @@
 @media(max-width:760px) {
   .detail-hero { grid-template-columns: 1fr; gap: 30px; padding-block: 10px 28px; }
   .detail-gallery { width: 100%; max-width: 520px; margin-inline: auto; }
-  .detail-gallery-stage { height: 380px; padding: 44px 35px 37px; }
-  .detail-thumbnail img { width: 42px; height: 45px; }
-  .detail-thumbnail span { font-size: 11px; }
+  .detail-gallery-stage { height: 380px; }
   .detail-purpose { font-size: 10px; }
   .detail-intro h1 { font-size: clamp(48px,11vw,67px); margin-block: 16px 19px; }
   .detail-summary { font-size: 18px; max-width: 600px; }
@@ -207,11 +190,7 @@
   .detail-support h2 { font-size: 39px; }
 }
 @media(max-width:480px) {
-  .detail-gallery-stage { height: 335px; padding-inline: 25px; }
-  .detail-thumbnails { gap: 7px; }
-  .detail-thumbnail { flex-direction: column; gap: 6px; justify-content: center; text-align: center; padding: 9px 5px; }
-  .detail-thumbnail img { width: 48px; height: 45px; }
-  .detail-thumbnail span { font-size: 10px; }
+  .detail-gallery-stage { height: 335px; }
   .detail-purpose { letter-spacing: 1px; }
   .detail-nav-inner { gap: 23px; }
   .detail-nav a > span { display: none; }

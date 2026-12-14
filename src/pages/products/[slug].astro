@@ -5,6 +5,7 @@ import CatalogueCard from '../../components/CatalogueCard.astro';
 import ProductSpecifications from '../../components/ProductSpecifications.astro';
 import Icon from '../../components/Icon.astro';
 import BrandText from '../../components/BrandText.astro';
+import ProductCarousel from '../../components/ProductCarousel.astro';
 import { products, categories, enquiryLink, type Product } from '../../data/products';
 import { site } from '../../data/site';
 import '../../styles/product-detail.css';
@@ -38,22 +39,7 @@ const schema = {
   <div class="product-top-band" slot="hero" aria-hidden="true"></div>
   <article class="detail-page" data-product={product.slug}>
     <section class="container detail-hero" aria-labelledby="product-title">
-      <div class="detail-gallery" data-hero-media>
-        <div class="detail-gallery-stage" data-gallery-stage data-gallery-kind="packaging">
-          <span class="detail-image-tag">{product.galleryLabel ?? category.title}</span>
-          <img {...images[0].optimized.attributes} src={images[0].optimized.src} alt={product.bagAlt} fetchpriority="high" decoding="async" data-gallery-main />
-          <span class="detail-gallery-caption" data-gallery-caption>Product packaging</span>
-        </div>
-        <div class="detail-thumbnails" role="group" aria-label="Product images">
-          {images.map((image, index) => (
-            <button type="button" class:list={['detail-thumbnail', { 'is-active': index === 0 }]} aria-label={`View ${image.label.toLowerCase()}`} aria-pressed={index === 0 ? 'true' : 'false'} data-gallery-item data-gallery-src={image.optimized.src} data-gallery-alt={image.alt} data-gallery-width={image.optimized.attributes.width} data-gallery-height={image.optimized.attributes.height} data-gallery-kind={image.kind} data-gallery-label={image.label}>
-              <Image src={image.source} alt="" width={160} format="webp" quality={82} loading="lazy" />
-              <span>{image.label}</span>
-            </button>
-          ))}
-        </div>
-        <p class="sr-only" data-gallery-status aria-live="polite">Product packaging</p>
-      </div>
+      <ProductCarousel images={images} productName={product.name} categoryLabel={product.galleryLabel ?? category.title} />
       <div class="detail-intro">
         <p class="detail-purpose" data-hero-animate><span></span>{details?.purpose ?? 'Stone and tile fixing'}</p>
         <h1 id="product-title" data-hero-animate><span><BrandText text={product.displayPrefix} /></span>{product.displayTitle}</h1>

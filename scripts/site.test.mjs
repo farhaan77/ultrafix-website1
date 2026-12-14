@@ -257,25 +257,25 @@ test('every product has a working gallery, section navigation and enquiry contex
         assert.doesNotMatch(d.querySelector('#application').textContent, /Review the preparation, working method|Precautions/);
         assert.equal(d.querySelectorAll('[data-application-guide]').length, 3);
       }
-      const thumbs = d.querySelectorAll('[data-gallery-item]');
-      assert.equal(thumbs.length, 4);
-      assert.equal(thumbs[0].dataset.galleryKind, 'packaging');
-      assert.equal(new Set([...thumbs].map(thumb => thumb.dataset.gallerySrc)).size, 4);
-      for (const [index, thumb] of [...thumbs].slice(1).entries()) {
-        assert.ok(thumb.dataset.gallerySrc.includes(approvedImages[slug][index]), `${slug}: correct approved image in position ${index + 1}`);
-        applicationImages.add(thumb.dataset.gallerySrc);
-        thumb.click();
-        assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumb.dataset.gallerySrc);
-        assert.equal(d.querySelector('[data-gallery-main]').getAttribute('alt'), thumb.dataset.galleryAlt);
-        assert.equal(thumb.getAttribute('aria-pressed'), 'true');
-        assert.equal(d.querySelectorAll('[data-gallery-item][aria-pressed="true"]').length, 1);
-        assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'application');
-        assert.equal(d.querySelector('[data-gallery-caption]').textContent, thumb.dataset.galleryLabel);
+      assert.equal(d.querySelector('[data-gallery-item], [data-gallery-caption]'), null);
+      const slides = [...d.querySelectorAll('[data-carousel-slide]')];
+      const next = d.querySelector('[data-carousel-next]');
+      assert.equal(slides.length, 4);
+      assert.equal(slides[0].dataset.galleryKind, 'packaging');
+      assert.equal(d.querySelector('[data-carousel-previous]').disabled, true);
+      for (const [index, slide] of slides.slice(1).entries()) {
+        const source = slide.querySelector('img').getAttribute('src');
+        assert.ok(source.includes(approvedImages[slug][index]), `${slug}: correct approved image in position ${index + 1}`);
+        applicationImages.add(source);
+        next.click();
+        assert.equal(d.querySelector('[data-gallery-status]').textContent, `${index + 2} of ${slides.length}: ${slide.dataset.galleryLabel}`);
+        assert.equal(slide.getAttribute('aria-hidden'), 'false');
+        assert.equal(d.querySelectorAll('[data-carousel-slide][aria-hidden="false"]').length, 1);
       }
-      assert.ok(d.querySelector('.detail-guidance-photo > img').getAttribute('src').includes(approvedImages[slug][0]));
-      thumbs[0].click();
+      assert.equal(next.disabled, true);
+      d.querySelector('[data-carousel-track]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Home' }));
       assert.equal(d.querySelector('[data-gallery-stage]').dataset.galleryKind, 'packaging');
-      assert.equal(d.querySelector('[data-gallery-main]').getAttribute('src'), thumbs[0].dataset.gallerySrc);
+      assert.ok(d.querySelector('.detail-guidance-photo > img').getAttribute('src').includes(approvedImages[slug][0]));
       const technical = d.querySelector('[data-product-section-link="technical"]');
       technical.click();
       assert.equal(technical.getAttribute('aria-current'), 'location');
@@ -297,6 +297,62 @@ test('every product has a working gallery, section navigation and enquiry contex
     } finally { await p.close(); }
   }
   assert.equal(applicationImages.size, slugs.length * 3, 'All fifteen approved application images are assigned to their respective products');
+});
+
+test('T-03 carousel handles arrows, keyboard, swipe position, resizing and reduced motion', async () => {
+  let width = 320;
+  let reducedMotion = false;
+  let resized;
+  const scrolls = [];
+  const p = page('/products/t-03-stone-tile-adhesive/', { beforeScripts: w => {
+    const track = w.document.querySelector('[data-carousel-track]');
+    Object.defineProperty(track, 'clientWidth', { get: () => width });
+    track.scrollTo = options => { scrolls.push(options); track.scrollLeft = options.left; };
+    w.ResizeObserver = class { constructor(callback) { resized = callback; } observe() {} disconnect() {} unobserve() {} };
+    const originalMatchMedia = w.matchMedia.bind(w);
+    w.matchMedia = query => {
+      const media = originalMatchMedia(query);
+      if (query === '(prefers-reduced-motion: reduce)') Object.defineProperty(media, 'matches', { get: () => reducedMotion });
+      return media;
+    };
+  } });
+  try {
+    const { document: d, window: w } = p;
+    const track = d.querySelector('[data-carousel-track]');
+    const previous = d.querySelector('[data-carousel-previous]');
+    const next = d.querySelector('[data-carousel-next]');
+    const count = () => d.querySelector('[data-carousel-count]').textContent;
+    assert.equal(previous.disabled, true);
+    next.click(); next.click(); next.click();
+    assert.equal(count(), '4 / 4');
+    assert.equal(scrolls.at(-1).left, 960);
+    assert.equal(scrolls.at(-1).behavior, 'smooth');
+    assert.equal(next.disabled, true);
+    next.click();
+    assert.equal(count(), '4 / 4');
+    previous.click();
+    assert.equal(count(), '3 / 4');
+    track.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Home' }));
+    assert.equal(count(), '1 / 4');
+    track.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    assert.equal(count(), '2 / 4');
+    track.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'End' }));
+    assert.equal(count(), '4 / 4');
+    reducedMotion = true;
+    previous.click();
+    assert.equal(scrolls.at(-1).behavior, 'instant');
+    // A native touch swipe scrolls the viewport; simulate the resulting scroll position.
+    track.scrollLeft = 320;
+    track.dispatchEvent(new w.Event('scroll'));
+    await new Promise(resolve => setTimeout(resolve, 160));
+    assert.equal(count(), '2 / 4');
+    assert.equal(d.querySelector('[data-gallery-status]').textContent, '2 of 4: Adhesive application');
+    width = 480;
+    resized();
+    assert.equal(scrolls.at(-1).left, 480);
+    assert.equal(count(), '2 / 4');
+    assert.deepEqual(p.errors, []);
+  } finally { await p.close(); }
 });
 
 test('supplied product values and application guidance remain present without review badges', async () => {
