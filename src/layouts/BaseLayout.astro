@@ -18,7 +18,7 @@ const isNotFound = ['/404', '/404/', '/404.html'].includes(Astro.url.pathname);
 const canonical = site.url && !isNotFound ? new URL(Astro.url.pathname, `${site.url}/`).href : undefined;
 const socialImage = site.url ? await getImage({ src: hero, width: 1200, format: 'jpg', quality: 82 }) : undefined;
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, ...(site.url ? { url: site.url } : {}), ...(site.phone ? { telephone: site.phone } : {}), ...(site.email ? { email: site.email } : {}) },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, ...(site.url ? { url: site.url } : {}), telephone: site.phones.map(phone => phone.number), email: site.email },
   ...(structuredData ? [structuredData] : []),
 ];
 ---

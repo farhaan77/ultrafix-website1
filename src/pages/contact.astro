@@ -23,11 +23,18 @@ import '../styles/content-pages.css';
         <h2 id="contact-page-title">LET'S TALK ABOUT<br />YOUR <span>PROJECT</span></h2>
         <p class="contact-page-intro-text">Tell us what you're working on. Our team can help you choose a suitable UltraFix™ solution.</p>
         <div class="contact-page-details">
-          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="phone" size={37} /></span><div><h3>Call Us</h3>{site.phone ? <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a> : <p>[Phone number]</p>}</div></div>
-          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="mail" size={37} /></span><div><h3>Email Us</h3>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <p>[Email address]</p>}</div></div>
-          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="pin" size={37} /></span><div><h3>Visit Us</h3><p>{site.address || '[Company address]'}</p></div></div>
+          <div class="contact-page-detail">
+            <span class="contact-page-detail-icon"><Icon name="phone" size={37} /></span>
+            <div>
+              <h3>Call Us</h3>
+              <div class="contact-page-phone-links">
+                {site.phones.map(phone => <a href={`tel:${phone.number}`}>{phone.label}</a>)}
+              </div>
+            </div>
+          </div>
+          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="mail" size={37} /></span><div><h3>Email Us</h3><a href={`mailto:${site.email}`}>{site.email}</a></div></div>
+          <div class="contact-page-detail"><span class="contact-page-detail-icon"><Icon name="pin" size={37} /></span><div><h3>Visit Us</h3><p>{site.address}</p></div></div>
         </div>
-        {(!site.phone || !site.email || !site.address) && <p class="contact-page-placeholder-note">Contact details to be confirmed.</p>}
       </div>
       <div class="contact-page-form-card" id="enquiry" data-reveal>
         <h2>Send Us a Message</h2>
@@ -39,9 +46,17 @@ import '../styles/content-pages.css';
   <section class="contact-page-location" aria-label="Location and product support">
     <div class="container contact-page-location-grid">
       <div class="contact-page-map" data-reveal>
-        <div class="contact-page-map-art" aria-hidden="true"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice"><rect width="600" height="500" fill="#e9eae8"/><g fill="#dfe1de"><path d="m18 25 95-20 34 84-97 33Z"/><path d="m187 20 100 0-12 79-71 26Z"/><path d="m345 30 87-25 50 80-110 45Z"/><path d="m50 210 117-28 20 103-101 34Z"/><path d="m248 187 105 8 6 94-117 13Z"/><path d="m448 178 98-11 29 102-105 36Z"/><path d="m19 382 116-26 37 102-129 37Z"/><path d="m239 366 108-24 30 104-115 28Z"/><path d="m452 375 130-22 33 105-142 38Z"/></g><g stroke="#fff" stroke-width="16" fill="none"><path d="M-30 172 620 11M-20 367 629 180M-25 540 625 343M110-35 278 540M310-35 466 540M508-35 647 440M-30 98 510 540M99-40 625 360"/></g><g stroke="#f9faf8" stroke-width="7" fill="none"><path d="M-20 249 620 63M-10 438 625 257M29-35 186 535M411-35 566 540"/></g></svg></div>
-        <div class="contact-page-map-marker" aria-hidden="true"><svg viewBox="0 0 64 82" fill="none"><path d="M32 1C14.9 1 1 14.7 1 31.6 1 54.5 32 81 32 81s31-26.5 31-49.4C63 14.7 49.1 1 32 1Z" fill="#ffc400"/><circle cx="32" cy="31" r="12" fill="#fff"/></svg></div>
-        <div class="contact-page-map-label">{site.mapUrl ? <><span>{site.address || 'Find UltraFix™'}</span><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open Map <Icon name="arrow" size={17} /></a></> : <p>Location map — address to be confirmed</p>}</div>
+        <iframe
+          class="contact-page-map-frame"
+          src={site.mapEmbedUrl}
+          title="Google Maps location for UltraFix"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <div class="contact-page-map-label">
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <Icon name="arrow" size={17} /></a>
+        </div>
       </div>
       <aside class="contact-page-support" data-reveal>
         <p class="eyebrow">THE RIGHT SOLUTION STARTS HERE</p>

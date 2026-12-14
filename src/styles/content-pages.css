@@ -57,19 +57,15 @@
 .contact-page-detail a, .contact-page-detail p { font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
 .contact-page-detail a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .contact-page-detail a:hover { text-decoration: underline; text-decoration-color: #c99700; }
-.contact-page-placeholder-note { margin-top: 30px; color: #657075; font-size: 14px; font-style: italic; }
+.contact-page-phone-links { display: grid; gap: 5px; justify-items: start; }
 .contact-page-form-card { background: #fff; border: 1px solid #dfe2e1; border-radius: 7px; padding: 31px 32px 33px; box-shadow: 0 6px 30px #11191d08; scroll-margin-top: 125px; }
 .contact-page-form-card > h2 { font-size: 35px; line-height: 1.1; margin-bottom: 25px; }
 .contact-page-location { padding-block: 48px; background: #f3f4f1; }
 .contact-page-location-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: stretch; }
-.contact-page-map { position: relative; min-height: 475px; border: 5px solid #fff; border-radius: 9px; overflow: hidden; background: #e9eae8; }
-.contact-page-map-art { position: absolute; inset: 0; }
-.contact-page-map-art > svg { width: 100%; height: 100%; }
-.contact-page-map-marker { position: absolute; width: 68px; height: 87px; top: 39%; left: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 7px 5px #00000010); }
-.contact-page-map-label { position: absolute; top: 56%; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 36px); padding: 11px 15px; text-align: center; background: #fffffff0; border: 1px solid #d5d9d6; border-radius: 5px; box-shadow: 0 3px 9px #11191d0a; }
-.contact-page-map-label p, .contact-page-map-label > span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-style: italic; font-size: 19px; line-height: 1.3; }
-.contact-page-map-label > span { white-space: pre-line; display: block; }
-.contact-page-map-label a { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px 1px; font-size: 14px; font-weight: 600; }
+.contact-page-map { display: grid; grid-template-rows: minmax(410px, 1fr) auto; min-width: 0; border: 5px solid #fff; border-radius: 9px; overflow: hidden; background: #e9eae8; }
+.contact-page-map-frame { display: block; width: 100%; height: 100%; border: 0; }
+.contact-page-map-label { border-top: 1px solid #d5d9d6; text-align: center; background: #fff; }
+.contact-page-map-label a { display: inline-flex; align-items: center; gap: 10px; padding: 12px; font-size: 14px; font-weight: 600; }
 .contact-page-map-label a:hover { color: #9b7400; }
 .contact-page-support { padding: 33px 31px 0; background: #fff; border-radius: 7px; overflow: hidden; }
 .contact-page-support > .eyebrow { font-size: 10px; letter-spacing: 1.8px; margin-bottom: 20px; }
@@ -143,9 +139,6 @@
   .contact-page-form-card > h2 { font-size: 31px; margin-bottom: 22px; }
   .contact-page-location { padding-block: 35px; }
   .contact-page-location-grid { gap: 22px; grid-template-columns: 1fr 1fr; }
-  .contact-page-map { min-height: 450px; }
-  .contact-page-map-label { padding-inline: 12px; }
-  .contact-page-map-label p { font-size: 17px; }
   .contact-page-support { padding: 25px 22px 0; }
   .contact-page-support > .eyebrow { font-size: 8px; letter-spacing: 1px; gap: 8px; }
   .contact-page-support > .eyebrow::before { width: 16px; }
@@ -206,15 +199,11 @@
   .contact-page-detail-icon svg { width: 32px; }
   .contact-page-detail h3 { font-size: 24px; }
   .contact-page-detail a, .contact-page-detail p { font-size: 17px; }
-  .contact-page-placeholder-note { margin-top: 26px; font-size: 13px; }
   .contact-page-form-card { padding: 25px 22px 28px; }
   .contact-page-form-card > h2 { font-size: 33px; }
   .contact-page-location { padding-block: 29px; }
   .contact-page-location-grid { grid-template-columns: 1fr; gap: 25px; }
-  .contact-page-map { min-height: 360px; }
-  .contact-page-map-marker { top: 41%; width: 62px; height: 80px; }
-  .contact-page-map-label { top: 59%; }
-  .contact-page-map-label p { font-size: 18px; }
+  .contact-page-map { grid-template-rows: minmax(320px, 1fr) auto; }
   .contact-page-support { padding: 28px 24px 0; }
   .contact-page-support > .eyebrow { font-size: 9px; letter-spacing: 1.5px; gap: 10px; margin-bottom: 20px; }
   .contact-page-support > .eyebrow::before { width: 22px; }
