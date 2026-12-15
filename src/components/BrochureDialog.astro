@@ -9,9 +9,9 @@ import MarketingConsent from './MarketingConsent.astro';
   </div>
   <p id="brochure-intro">Enter your name and phone number to download the PDF.</p>
   <form action="/api/brochure" method="post" data-brochure-form>
-    <label for="brochure-name">Full name</label>
+    <label for="brochure-name">Full name <b aria-hidden="true">*</b></label>
     <input id="brochure-name" name="name" autocomplete="name" maxlength="120" required autofocus />
-    <label for="brochure-phone">Phone number</label>
+    <label for="brochure-phone">Phone number <b aria-hidden="true">*</b></label>
     <input id="brochure-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="brochure-phone-hint" required />
     <p id="brochure-phone-hint">For numbers outside India, include the country code, such as +44.</p>
     <MarketingConsent />
@@ -28,6 +28,7 @@ import MarketingConsent from './MarketingConsent.astro';
   #brochure-intro { margin-block: 14px 22px; color: var(--muted); }
   form { display: grid; }
   label { margin-bottom: 6px; font-weight: 700; }
+  label b { color: #b23b26; }
   input:not([type="checkbox"]) { width: 100%; min-height: 46px; margin-bottom: 16px; padding: 10px 12px; border: 1px solid #68777c; border-radius: 3px; color: var(--ink); font-size: 16px; }
   input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   input[aria-invalid='true'] { border-color: #a01e24; }

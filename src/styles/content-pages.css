@@ -58,12 +58,15 @@
 .contact-page-intro h2 { font-size: clamp(42px, 4.35vw, 62px); line-height: .99; }
 .contact-page-intro-text { margin-top: 26px; font-size: 19px; line-height: 1.48; max-width: 390px; }
 .contact-page-detail { display: flex; align-items: center; gap: 15px; margin-top: 24px; }
+.contact-page-detail + .contact-page-detail { margin-top: 16px; }
+.contact-page-detail > div { min-width: 0; }
 .contact-page-detail-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 5px; color: #11191d; background: #ffc400; }
 .contact-page-detail h3 { font-size: 25px; line-height: 1.1; }
-.contact-page-detail a { font-size: 17px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
-.contact-page-detail a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact-page-detail a { font-size: 17px; font-weight: 600; line-height: 1.4; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .contact-page-detail a:hover { text-decoration: underline; text-decoration-color: #c99700; }
 .contact-page-phone-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+.contact-page-phone-links a { white-space: nowrap; }
+.contact-page-email-link { display: block; margin-top: 4px; overflow-wrap: anywhere; }
 .contact-page-form-card { grid-area: form; background: #fff; border: 1px solid #dfe2e1; border-radius: 7px; padding: 31px 32px 33px; box-shadow: 0 6px 30px #11191d08; scroll-margin-top: 125px; }
 .contact-page-form-card > h2 { font-size: 35px; line-height: 1.1; margin-bottom: 25px; }
 .contact-page-support { grid-area: support; padding: 20px; background: #f3f4f1; border: 1px solid #dfe2e1; border-radius: 7px; }

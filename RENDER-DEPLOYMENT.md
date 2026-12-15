@@ -34,7 +34,7 @@ Use one setup method for this website; there is no need to create both services.
 ## Client-preview behavior
 
 - All pages, product filters, galleries, section links, expandable application guides, search and animations are included.
-- The Contact page shows both phone numbers, product guidance and the enquiry form.
+- The Contact page shows both phone numbers, an email link, product guidance and the enquiry form.
 - Enquiries stay in preview mode and are not sent.
 - The preview is excluded from search indexing with metadata and robots rules.
 - The brochure requires a name, valid phone number and marketing consent. The site discards the submitted form data after validation.

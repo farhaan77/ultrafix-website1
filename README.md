@@ -42,7 +42,7 @@ This also checks that all five product galleries contain only the packaging and 
 - `/products/t-02-tile-adhesive/`
 - `/products/t-03-stone-tile-adhesive/`
 - `/about/` - independent brand identity, equipment-only company introduction, values, purpose and application areas. The independent-identity paragraph is also used in the page's search and social-sharing descriptions.
-- `/contact/` - phone links, product guidance, and the product enquiry form.
+- `/contact/` - phone and email links, product guidance, and the product enquiry form.
 - Custom 404 page, `robots.txt`, and `sitemap.xml`.
 
 The product template provides a two-image gallery (product packaging and application), sticky section links, specification tables, native expandable application guides, packaging and storage information, related products and preselected enquiry links. The old numerical facts strip is removed, with section navigation following the product hero directly. Hero descriptions may be followed by a compact three-icon highlights strip adapted from the supplied reference image; Block Jointer omits this strip. All main sections remain visible without JavaScript. Search works across all five products. Native dialogs support product search; the contact form validates and safely previews messages without sending them.
@@ -92,9 +92,9 @@ The Download Brochure button on each product page opens a form requiring name, p
 
 ## Connecting real enquiries
 
-Copy `.env.example` to `.env` and set `PUBLIC_ENQUIRY_ENDPOINT` to an HTTPS form-service endpoint that accepts JSON with `name`, `email`, `phone`, `product`, `message`, `marketingConsent`, and `source` fields. The `product` string contains `All` when every option is selected, a comma-separated list for a subset, or an empty string when the checklist is cleared. Require the boolean value `true` for `marketingConsent`. The endpoint must support the website origin through CORS and return a successful HTTP status only when the enquiry is accepted. Set `PUBLIC_BUSINESS_PHONE` to override the phone links and `PUBLIC_BUSINESS_EMAIL` to update the email in the site's organization metadata.
+Copy `.env.example` to `.env` and set `PUBLIC_ENQUIRY_ENDPOINT` to an HTTPS form-service endpoint that accepts JSON with `name`, `email`, `phone`, `product`, `message`, `marketingConsent`, and `source` fields. The `product` string contains `All` when every option is selected, a comma-separated list for a subset, or an empty string when the checklist is cleared. Require the boolean value `true` for `marketingConsent`. The endpoint must support the website origin through CORS and return a successful HTTP status only when the enquiry is accepted. Set `PUBLIC_BUSINESS_PHONE` to override the phone links and `PUBLIC_BUSINESS_EMAIL` to update the email on the Contact page and in the site's organization metadata.
 
-The form provides validation, a honeypot, duplicate-submit protection, a timeout, error recovery and a success state. Configure server-side validation, spam protection and rate limiting with the chosen service. Keep private delivery credentials on the service; `PUBLIC_` variables are included in the browser build.
+The form requires a phone number and provides validation, a honeypot, duplicate-submit protection, a timeout, error recovery and a success state. Configure server-side validation, spam protection and rate limiting with the chosen service. Keep private delivery credentials on the service; `PUBLIC_` variables are included in the browser build.
 
 An empty endpoint enables preview mode. The form explicitly states that messages are not sent.
 

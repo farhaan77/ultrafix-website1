@@ -71,7 +71,7 @@ const submitBrochure = (fields) => fetch(brochurePath, {
   body: JSON.stringify(fields),
   signal: AbortSignal.timeout(15000),
 });
-for (const fields of [{ name: ' ', phone: '+12025550123' }, { name: 'Download Test', phone: '12345' }, { name: 'Download Test', phone: '9999999999' }, { name: 'Download Test', phone: 'Call +12025550123' }]) {
+for (const fields of [{ name: ' ', phone: '+12025550123' }, { name: 'Download Test' }, { name: 'Download Test', phone: '12345' }, { name: 'Download Test', phone: '9999999999' }, { name: 'Download Test', phone: 'Call +12025550123' }]) {
   const denied = await submitBrochure({ ...fields, marketingConsent: true });
   assert.equal(denied.status, 422, 'Missing names or invalid phone numbers are rejected');
   assert.match(denied.headers.get('content-type'), /application\/json/);
