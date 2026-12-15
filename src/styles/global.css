@@ -168,10 +168,8 @@ h2 > span { color: #b68200; }
 .footer-main nav a { padding-block: 9px; transition: color .2s; }
 .footer-main nav a:hover { color: var(--yellow); }
 .footer-bottom { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 24px; border-top: 1px solid #ffffff35; padding-block: 19px 25px; font-size: 15px; }
-.footer-legal { grid-column: 2; min-width: 0; font-size: 14px; line-height: 1.5; text-align: center; }
+.footer-legal { grid-column: 2; min-width: 0; font-size: 13px; font-weight: 400; line-height: 1.5; text-align: center; }
 .footer-brand { display: inline-block; }
-.footer-brand a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
-.footer-brand a:hover { color: #ffdc55; }
 .back-to-top { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 14px; color: #cbd0d2; font-size: 12px; white-space: nowrap; }
 .back-to-top span { color: var(--yellow); font-size: 19px; }
 
