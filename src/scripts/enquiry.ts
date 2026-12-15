@@ -56,7 +56,7 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
     event.preventDefault();
     if (pending) return;
     if (status) status.textContent = '';
-    for (const name of ['name', 'message']) {
+    for (const name of ['name', 'phone', 'message']) {
       const input = form.elements.namedItem(name);
       if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) {
         input.setCustomValidity(input.value.trim() ? '' : 'Please complete this field.');
