@@ -44,7 +44,13 @@ test('all pages have complete metadata, valid links and optimized local assets',
       assert.match(document.querySelector('.footer-bottom').textContent, /© \d{4} UltraFix™\. All Rights Reserved\./);
       assert.doesNotMatch(document.body.textContent, /\b(?:UltraFix|ULTRAFIX)(?!™)/, `${route}: brand mentions include the trademark`);
       assert.doesNotMatch(document.body.textContent, /™™/, `${route}: trademark is not duplicated`);
-      assert.match(document.querySelector('.footer-brand').textContent, /A Brand of Skylark Associates\./);
+      const attribution = document.querySelector('.footer-brand');
+      assert.equal(attribution.textContent, 'A Brand of Skylark Associates.');
+      assert.equal(attribution.tagName, 'SPAN');
+      assert.equal(attribution.childElementCount, 0);
+      const favicon = document.querySelector('link[rel="icon"]');
+      assert.equal(favicon.getAttribute('type'), 'image/svg+xml');
+      assert.ok(existsSync(path.join(dist, new URL(favicon.href).pathname)));
       assert.equal(document.querySelectorAll('h1').length, 1, `${route}: one main heading`);
       assert.equal(document.documentElement.lang, 'en');
       assert.ok(document.title.includes('UltraFix™'));
@@ -155,11 +161,6 @@ test('footer corrects a cached year and rolls over at New Year without reloading
     setClock(new Date(2032, 0, 2).getTime());
     p.window.dispatchEvent(new p.window.Event('focus'));
     assert.equal(year.textContent, '2032', 'Returning to a suspended page refreshes the year');
-    const brandLink = p.document.querySelector('.footer-brand a');
-    assert.equal(brandLink.href, 'https://www.skylarkgroup.co/');
-    assert.equal(brandLink.target, '_blank');
-    assert.ok(brandLink.relList.contains('noopener'));
-    assert.ok(brandLink.relList.contains('noreferrer'));
     assert.deepEqual(p.errors, []);
   } finally { await p.close(); }
 });
