@@ -1,0 +1,26 @@
+<label class="marketing-consent">
+  <input type="checkbox" name="marketingConsent" value="yes" required />
+  <span>I agree to receive marketing and promotional communications from the company via WhatsApp, SMS, email and phone calls. I can opt out at any time. <b aria-hidden="true">*</b></span>
+</label>
+
+<style>
+  .marketing-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-block: 14px 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .marketing-consent input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--yellow);
+  }
+
+  .marketing-consent b { color: #b23b26; }
+</style>

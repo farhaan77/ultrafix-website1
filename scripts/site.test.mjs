@@ -102,15 +102,11 @@ test('all pages have complete metadata, valid links and optimized local assets',
     const phoneLinks = [...contact.querySelectorAll('.contact-page-phone-links a')];
     assert.deepEqual(phoneLinks.map(link => link.textContent), phones);
     assert.deepEqual(phoneLinks.map(link => link.getAttribute('href')), phones.map(phone => `tel:${phone.replace(/[^\d+]/g, '')}`));
-    assert.equal(contact.querySelector('.contact-page-detail a[href^="mailto:"]').getAttribute('href'), `mailto:${process.env.PUBLIC_BUSINESS_EMAIL?.trim() || 'info@skylarkgroup.co'}`);
-    const mapUrl = new URL(process.env.PUBLIC_MAP_URL?.trim() || 'https://maps.app.goo.gl/1QZzgZ839oQ4Kzic8').href.replace(/\/$/, '');
-    assert.equal(contact.querySelector('.contact-page-map-label a').href, mapUrl);
-    const mapFrame = contact.querySelector('.contact-page-map iframe');
-    const mapEmbedUrl = new URL(process.env.PUBLIC_MAP_EMBED_URL?.trim() || 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s7612337330136384422').href.replace(/\/$/, '');
-    assert.equal(mapFrame.getAttribute('src'), mapEmbedUrl);
-    assert.equal(mapFrame.getAttribute('loading'), 'lazy');
-    assert.ok(mapFrame.title);
-    assert.doesNotMatch(contact.querySelector('.contact-page-details').textContent, /\[(?:Phone number|Email address|Company address)\]/);
+    const contactMain = contact.querySelector('.contact-page-main');
+    assert.ok(contactMain.querySelector('#contact-enquiry'));
+    assert.ok(contactMain.querySelector('.contact-page-support'));
+    assert.equal(contact.querySelector('main iframe, main a[href^="mailto:"]'), null);
+    assert.doesNotMatch(contact.querySelector('main').textContent, /Email Us|Visit Us|Open in Google Maps|Survey No 242/i);
     const robot = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
     assert.match(robot, /Disallow: \//);
     const sitemap = readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
@@ -496,26 +492,34 @@ test('catalogue and related product cards omit review labels for every product',
   } finally { await p.close(); }
 });
 
-function fillForm(p) {
+function fillForm(p, consent = true) {
   const form = p.document.querySelector('[data-enquiry-form]');
   form.elements.namedItem('name').value = 'Demo Client';
   form.elements.namedItem('email').value = 'demo@example.com';
   form.elements.namedItem('message').value = 'Please advise on tile fixing. <script>window.injected = true</script>';
+  form.elements.namedItem('marketingConsent').checked = consent;
   return form;
 }
 function submitForm(p, form) { form.dispatchEvent(new p.window.Event('submit', { bubbles: true, cancelable: true })); }
 
 test('contact form preselects product, validates input and safely previews without sending', async () => {
   let requests = 0;
-  const p = page('/contact/?product=t-02-tile-adhesive&enquiry=Technical%20support', { beforeScripts: w => { w.fetch = async () => { requests++; throw new Error('Preview must not send'); }; } });
+  const p = page('/contact/?product=t-02-tile-adhesive', { beforeScripts: w => { w.fetch = async () => { requests++; throw new Error('Preview must not send'); }; } });
   try {
     const d = p.document;
     const form = d.querySelector('[data-enquiry-form]');
-    assert.equal(form.elements.namedItem('product').value, 't-02-tile-adhesive');
-    assert.equal(form.elements.namedItem('enquiryType').value, 'Technical support');
+    assert.deepEqual([...form.querySelectorAll('input[name="product"]:checked')].map(input => input.value), ['t-02-tile-adhesive']);
+    assert.equal(form.querySelector('[data-all-products]').indeterminate, true);
+    assert.equal(form.elements.namedItem('enquiryType'), null);
+    const consent = form.elements.namedItem('marketingConsent');
+    assert.equal(consent.required, true);
+    assert.equal(consent.checked, false);
     submitForm(p, form);
     assert.equal(d.querySelector('[data-enquiry-preview]').hidden, true);
-    fillForm(p);
+    fillForm(p, false);
+    submitForm(p, form);
+    assert.equal(d.querySelector('[data-enquiry-preview]').hidden, true);
+    consent.checked = true;
     form.elements.namedItem('name').value = '  ';
     submitForm(p, form);
     assert.equal(d.querySelector('[data-enquiry-preview]').hidden, true);
@@ -546,6 +550,21 @@ test('configured form handles failure, retry and duplicate submissions without l
   } });
   try {
     const form = fillForm(p);
+    const allProducts = form.querySelector('[data-all-products]');
+    const products = [...form.querySelectorAll('input[name="product"]')];
+    assert.equal(allProducts.checked, true);
+    assert.deepEqual(products.map(choice => choice.value), slugs);
+    assert.equal(products.every(choice => choice.checked), true);
+    allProducts.click();
+    assert.equal(products.some(choice => choice.checked), false);
+    products[0].click();
+    products[2].click();
+    assert.equal(allProducts.indeterminate, true);
+    allProducts.click();
+    assert.equal(products.every(choice => choice.checked), true);
+    products[1].click();
+    products[3].click();
+    products[4].click();
     submitForm(p, form);
     submitForm(p, form);
     assert.equal(calls.length, 1);
@@ -561,6 +580,9 @@ test('configured form handles failure, retry and duplicate submissions without l
     assert.equal(calls.length, 2);
     const payload = JSON.parse(calls[1].options.body);
     assert.equal(payload.name, 'Demo Client');
+    assert.equal(payload.product, 'Block Jointer, T-01 Tile Adhesive');
+    assert.equal(payload.marketingConsent, true);
+    assert.equal(payload.enquiryType, undefined);
     assert.equal(payload.source, '/contact/');
     assert.equal(payload.company_website, undefined);
     respond({ ok: true });
@@ -568,6 +590,9 @@ test('configured form handles failure, retry and duplicate submissions without l
     assert.equal(p.document.querySelector('[data-enquiry-preview]').hidden, false);
     assert.match(p.document.querySelector('[data-result-message]').textContent, /message has been sent/);
     assert.equal(form.elements.namedItem('name').value, '');
+    assert.equal(form.elements.namedItem('marketingConsent').checked, false);
+    assert.equal(products.every(choice => choice.checked), true);
+    assert.equal(allProducts.indeterminate, false);
     assert.deepEqual(p.errors, []);
   } finally { await p.close(); }
 });

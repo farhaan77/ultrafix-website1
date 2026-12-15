@@ -11,26 +11,31 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
   let pending = false;
   if (submit) submit.disabled = false;
 
-  const params = new URLSearchParams(window.location.search);
-  const product = form.elements.namedItem('product');
-  const enquiryType = form.elements.namedItem('enquiryType');
-  if (product instanceof HTMLSelectElement) {
-    const requested = params.get('product') ?? '';
-    const option = [...product.options].find(item => item.value === requested || item.textContent === requested);
-    if (option) product.value = option.value;
+  const allProducts = form.querySelector<HTMLInputElement>('[data-all-products]')!;
+  const productChoices = [...form.querySelectorAll<HTMLInputElement>('input[name="product"]')];
+  const requested = new URLSearchParams(window.location.search).get('product');
+  const linkedProduct = productChoices.find(choice => choice.value === requested || choice.dataset.productName === requested);
+  if (linkedProduct) productChoices.forEach(choice => { choice.checked = choice === linkedProduct; });
+
+  function syncAllProducts() {
+    allProducts.checked = productChoices.every(choice => choice.checked);
+    allProducts.indeterminate = !allProducts.checked && productChoices.some(choice => choice.checked);
   }
-  if (enquiryType instanceof HTMLSelectElement) {
-    const requested = params.get('enquiry');
-    if ([...enquiryType.options].some(item => item.value === requested)) enquiryType.value = requested!;
-  }
+  syncAllProducts();
+  allProducts.addEventListener('change', () => {
+    productChoices.forEach(choice => { choice.checked = allProducts.checked; });
+    syncAllProducts();
+  });
+  productChoices.forEach(choice => choice.addEventListener('change', syncAllProducts));
+
   form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach(input => {
     input.addEventListener('input', () => input.setCustomValidity(''));
   });
 
   function showResult(data: Record<string, string>, sent: boolean) {
-    for (const field of ['name', 'email', 'phone', 'enquiryType', 'product', 'message']) {
+    for (const field of ['name', 'email', 'phone', 'product', 'message']) {
       const output = widget!.querySelector(`[data-preview-${field}]`);
-      if (output) output.textContent = data[field] || (field === 'product' ? 'Help me choose a product' : 'Not provided');
+      if (output) output.textContent = data[field] || 'Not provided';
     }
     if (formView) formView.hidden = true;
     if (result) result.hidden = false;
@@ -40,7 +45,10 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
     if (message) message.textContent = sent ? 'Your message has been sent. The UltraFix™ team will be in touch.' : 'This is a preview. No message has been sent.';
     const edit = widget!.querySelector('[data-edit-enquiry]');
     if (edit) edit.textContent = sent ? 'Write Another Enquiry' : 'Edit Enquiry';
-    if (sent) form.reset();
+    if (sent) {
+      form.reset();
+      syncAllProducts();
+    }
     title?.focus();
   }
 
@@ -60,9 +68,15 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
       if (status) status.textContent = 'Unable to process this enquiry. Please check the form and try again.';
       return;
     }
-    const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
-    delete data.company_website;
-    if (product instanceof HTMLSelectElement) data.product = product.selectedOptions[0]?.textContent ?? '';
+    const fields = new FormData(form);
+    const selected = productChoices.filter(choice => choice.checked);
+    const data = {
+      name: String(fields.get('name') ?? '').trim(),
+      email: String(fields.get('email') ?? '').trim(),
+      phone: String(fields.get('phone') ?? '').trim(),
+      product: selected.length === productChoices.length ? 'All' : selected.map(choice => choice.dataset.productName).join(', '),
+      message: String(fields.get('message') ?? '').trim(),
+    };
     if (preview) { showResult(data, false); return; }
 
     pending = true;
@@ -76,7 +90,7 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, source: window.location.pathname }), signal: controller.signal,
+        body: JSON.stringify({ ...data, marketingConsent: fields.get('marketingConsent') === 'yes', source: window.location.pathname }), signal: controller.signal,
       });
       if (!response.ok) throw new Error('Submission failed');
       showResult(data, true);

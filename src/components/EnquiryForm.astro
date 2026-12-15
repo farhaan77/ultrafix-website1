@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { products } from '../data/products';
 import Icon from './Icon.astro';
+import MarketingConsent from './MarketingConsent.astro';
 interface Props { id?: string }
 const { id = 'enquiry-form' } = Astro.props;
 const preview = !site.enquiryEndpoint;
@@ -13,12 +14,24 @@ const preview = !site.enquiryEndpoint;
         <label for={`${id}-name`}><span>Your Name <b aria-hidden="true">*</b></span><input id={`${id}-name`} name="name" autocomplete="name" maxlength="100" required /></label>
         <label for={`${id}-phone`}><span>Phone Number</span><input id={`${id}-phone`} type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
       </div>
-      <div class="form-grid">
-        <label for={`${id}-email`}><span>Email Address <b aria-hidden="true">*</b></span><input id={`${id}-email`} type="email" name="email" autocomplete="email" maxlength="180" required /></label>
-        <label for={`${id}-type`}><span>Enquiry Type</span><select id={`${id}-type`} name="enquiryType"><option>Product enquiry</option><option>Technical support</option><option>Project assistance</option><option>General enquiry</option></select></label>
-      </div>
-      <label for={`${id}-product`}><span>Product of Interest</span><select id={`${id}-product`} name="product"><option value="">Help me choose a product</option>{products.map(product => <option value={product.slug}>{product.name}</option>)}</select></label>
+      <label for={`${id}-email`}><span>Email Address <b aria-hidden="true">*</b></span><input id={`${id}-email`} type="email" name="email" autocomplete="email" maxlength="180" required /></label>
+      <fieldset class="product-checklist">
+        <legend>Product of Interest</legend>
+        <div class="product-checklist-options">
+          <label class="product-choice product-choice-all">
+            <input type="checkbox" data-all-products checked />
+            <span>All</span>
+          </label>
+          {products.map(product => (
+            <label class="product-choice">
+              <input type="checkbox" name="product" value={product.slug} data-product-name={product.name} checked />
+              <span>{product.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <label for={`${id}-message`}><span>Your Message <b aria-hidden="true">*</b></span><textarea id={`${id}-message`} name="message" rows="5" maxlength="2000" placeholder="Tell us about your surface, application and project…" required></textarea></label>
+      <MarketingConsent />
       <div class="form-honeypot" aria-hidden="true"><label for={`${id}-website`}>Leave this field empty<input id={`${id}-website`} name="company_website" tabindex="-1" autocomplete="off" /></label></div>
       <p class="form-required">Fields marked * are required.</p>
       {preview && <p class="form-note">Client preview: enquiries are not sent. You can preview your message below.</p>}
@@ -31,7 +44,7 @@ const preview = !site.enquiryEndpoint;
     <span class="preview-check"><Icon name="check" size={29} /></span>
     <h3 tabindex="-1" data-result-title>Your enquiry preview</h3>
     <p class="dialog-intro" data-result-message>This is a preview. No message has been sent.</p>
-    <dl class="enquiry-summary"><div><dt>Name</dt><dd data-preview-name></dd></div><div><dt>Email</dt><dd data-preview-email></dd></div><div><dt>Phone</dt><dd data-preview-phone></dd></div><div><dt>Enquiry</dt><dd data-preview-enquiryType></dd></div><div><dt>Product</dt><dd data-preview-product></dd></div><div><dt>Message</dt><dd data-preview-message></dd></div></dl>
+    <dl class="enquiry-summary"><div><dt>Name</dt><dd data-preview-name></dd></div><div><dt>Email</dt><dd data-preview-email></dd></div><div><dt>Phone</dt><dd data-preview-phone></dd></div><div><dt>Products of interest</dt><dd data-preview-product></dd></div><div><dt>Message</dt><dd data-preview-message></dd></div></dl>
     <button class="button button-outline" type="button" data-edit-enquiry>Edit Enquiry <Icon name="arrow" size={20} /></button>
   </div>
 </div>

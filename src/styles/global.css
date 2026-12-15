@@ -210,10 +210,10 @@ h2 > span { color: #b68200; }
 .range-bottom { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
 .range-bottom p { max-width: 260px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .range-bottom .button { flex-shrink: 0; font-size: 17px; gap: 12px; padding-inline: 16px; }
-#enquiry-form label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+#enquiry-form label:not(:where(.product-choice, .marketing-consent)) { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
 #enquiry-form label > span { display: block; }
 #enquiry-form label b { color: #b13a27; font-weight: 600; }
-#enquiry-form input, #enquiry-form select, #enquiry-form textarea { width: 100%; border: 1px solid #cdd1d3; background: #fcfcfb; border-radius: 4px; padding: 11px 12px; font-size: 16px; font-weight: 400; min-height: 45px; }
+#enquiry-form input:not([type="checkbox"]), #enquiry-form textarea { width: 100%; border: 1px solid #cdd1d3; background: #fcfcfb; border-radius: 4px; padding: 11px 12px; font-size: 16px; font-weight: 400; min-height: 45px; }
 #enquiry-form textarea { resize: vertical; min-height: 105px; }
 .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .form-note { font-size: 12px; color: #657075; margin-block: 2px 18px; line-height: 1.4; }

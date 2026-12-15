@@ -92,7 +92,6 @@ export const products: Product[] = [
   },
 ];
 
-export function enquiryLink(product?: string, enquiry = 'Product enquiry') {
-  const query = new URLSearchParams({ ...(product ? { product } : {}), enquiry });
-  return `/contact/?${query.toString()}#enquiry`;
+export function enquiryLink(product: string) {
+  return `/contact/?product=${encodeURIComponent(product)}#enquiry`;
 }

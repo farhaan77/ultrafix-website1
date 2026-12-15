@@ -107,10 +107,24 @@
 .related-grid .catalogue-product p { font-size: 16px; }
 
 /* Enquiry form */
-.enquiry-form label { display: flex; flex-direction: column; min-width: 0; gap: 7px; font-size: 14px; font-weight: 600; margin-bottom: 17px; }
+.enquiry-form label:not(:where(.product-choice, .marketing-consent)) { display: flex; flex-direction: column; min-width: 0; gap: 7px; font-size: 14px; font-weight: 600; margin-bottom: 17px; }
 .enquiry-form label b { color: #b23b26; font-weight: 600; }
-.enquiry-form input,.enquiry-form select,.enquiry-form textarea { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #cdd3d4; border-radius: 4px; background: #fcfcfb; padding: 11px 12px; font-size: 16px; font-weight: 400; color: var(--ink); }
+.enquiry-form input:not([type="checkbox"]),.enquiry-form textarea { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #cdd3d4; border-radius: 4px; background: #fcfcfb; padding: 11px 12px; font-size: 16px; font-weight: 400; color: var(--ink); }
 .enquiry-form textarea { resize: vertical; min-height: 130px; }
+.product-checklist { min-inline-size: 0; margin: 0 0 17px; padding: 0; border: 0; }
+.product-checklist legend { margin-bottom: 7px; padding: 0; font-size: 14px; font-weight: 600; }
+.product-checklist-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0 12px;
+  padding: 4px 12px 8px;
+  border: 1px solid #cdd3d4;
+  border-radius: 4px;
+  background: #fcfcfb;
+}
+.product-choice { display: flex; align-items: center; gap: 9px; padding-block: 7px; font-size: 14px; cursor: pointer; }
+.product-choice-all { grid-column: 1 / -1; margin-bottom: 2px; border-bottom: 1px solid #dfe2e1; font-weight: 600; }
+.product-choice input { flex: none; width: 17px; height: 17px; accent-color: var(--yellow); }
 .form-required { color: #637075; font-size: 12px; font-style: italic; margin-bottom: 12px; }
 .form-submit { width: 100%; font-size: 21px; margin-top: 4px; }
 .form-submit:disabled { opacity: .55; }
