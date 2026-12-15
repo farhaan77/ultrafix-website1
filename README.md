@@ -1,8 +1,8 @@
 # UltraFix website
 
-Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. All five product pages include supplied product information with consistent headings, specification tables and application guidance. Source-review notes are retained internally; product pages and cards omit disclaimer badges and approval notices as requested. Enquiries use preview mode until a delivery endpoint is configured.
+Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. All five product pages include supplied product information with consistent headings, specification tables and application guidance. Source-review notes are retained internally; product pages and cards omit disclaimer badges and approval notices as requested. Business contact details remain provisional. Enquiries use preview mode until a delivery endpoint is configured.
 
-For a shareable hosted client preview, see `RENDER-DEPLOYMENT.md`. The included `render.yaml` and `.node-version` configure a Render Static Site. Render's assigned URL is detected automatically at build time.
+For the hosted site, see `RENDER-DEPLOYMENT.md`. The included `render.yaml` and `.node-version` configure a Render Web Service. Render's assigned URL is detected automatically at build time.
 
 ## Run locally
 
@@ -88,7 +88,7 @@ The footer displays `© [current year] UltraFix. All Rights Reserved.` and **A B
 
 The homepage benefits strip highlights long-lasting performance, high bond strength, heavy-duty applications and low maintenance. It uses four equal columns on desktop and a two-by-two grid with aligned icons, readable labels and dividers on mobile.
 
-Product pages have a Download Brochure button below the enquiry action. It is disabled while `brochureUrl` in `src/data/site.ts` is empty. When the client supplies the final PDF, add it under `public/brochures/` and set `brochureUrl` to its public path, such as `/brochures/ultrafix-brochure.pdf`. The button then becomes a download link across all five product pages.
+The Download Brochure button on each product page opens a form requiring name, phone number and marketing consent. The download endpoint validates the complete phone number using `libphonenumber-js`, with India as the default for numbers entered without a country code. It serves the PDF from `private/brochures/ultrafix-brochure.pdf` after validation. The server discards the form submission after validation. To update the brochure, replace that file and rebuild the service.
 
 ## Connecting real enquiries
 
@@ -103,7 +103,7 @@ An empty endpoint enables preview mode. The form explicitly states that messages
 1. Confirm business details, product copy, packaging artwork and technical documents.
 2. Connect and verify real enquiry delivery.
 3. Set `PUBLIC_SITE_URL` to the final HTTPS origin and `PUBLIC_INDEX_SITE=true` when public indexing is intended.
-4. Run code checks, tests and a production build. Deploy `dist/` to the selected static host, with its normal clean-URL and custom-404 support.
+4. Run code checks, tests and a production build. Run `npm start` from the project root on a Node.js web service so the brochure endpoint can read the private PDF.
 5. Verify the public site, HTTPS, form delivery, canonical URLs and social sharing previews.
 
 The current preview remains `noindex, nofollow`, and robots.txt disallows indexing. Canonical URLs and absolute social images are emitted when a site URL is configured. The sitemap uses the local preview origin until that value is provided.

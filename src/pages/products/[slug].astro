@@ -6,6 +6,7 @@ import ProductSpecifications from '../../components/ProductSpecifications.astro'
 import Icon from '../../components/Icon.astro';
 import BrandText from '../../components/BrandText.astro';
 import ProductCarousel from '../../components/ProductCarousel.astro';
+import BrochureDialog from '../../components/BrochureDialog.astro';
 import { products, categories, enquiryLink, type Product } from '../../data/products';
 import { site } from '../../data/site';
 import '../../styles/product-detail.css';
@@ -47,7 +48,7 @@ const schema = {
         {product.highlights.length > 0 && <ul class="detail-highlights" aria-label="Product highlights" data-hero-animate>{product.highlights.map(highlight => <li><span class="detail-highlight-icon"><Icon name={highlight.icon} size={30} strokeWidth={1.6} /></span><span class="detail-highlight-label">{highlight.label}</span></li>)}</ul>}
         <div class="detail-actions product-hero-actions" data-hero-animate>
           <a class="button button-yellow" href={enquiryLink(product.slug)}>Enquire About This Product <Icon name="arrow" size={21} /></a>
-          {site.brochureUrl ? <a class="button button-brochure" href={site.brochureUrl} download>Download Brochure <Icon name="download" size={21} /></a> : <button class="button button-brochure" type="button" disabled title="Brochure coming soon" aria-label="Download Brochure — coming soon">Download Brochure <Icon name="download" size={21} /></button>}
+          <button class="button button-brochure" type="button" data-open-brochure aria-haspopup="dialog" aria-controls="brochure-dialog">Download Brochure <Icon name="download" size={21} /></button>
         </div>
         <p class="detail-intro-note">Need help choosing? <a href={enquiryLink(product.slug)}>Talk to our technical team.</a></p>
       </div>
@@ -103,5 +104,6 @@ const schema = {
     <section class="detail-support"><div class="container"><div><p class="eyebrow">LET’S BUILD SOMETHING STRONGER</p><h2>The right product.<br />The right guidance.</h2><p>Get help with product selection, quantities and application.</p></div><a class="button button-yellow" href={enquiryLink(product.slug)}>Discuss Your Project <Icon name="arrow" size={23} /></a></div></section>
     <section class="container related-products" aria-labelledby="related-title"><div class="section-heading" data-reveal><p class="eyebrow">COMPLETE YOUR PROJECT</p><h2 id="related-title">Explore <span>Related Products</span></h2></div><div class="related-grid" data-reveal>{related.map(item => <CatalogueCard product={item} />)}</div></section>
   </article>
+  <BrochureDialog />
 </PageLayout>
 <script>import '../../scripts/product';</script>

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 const base = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:4321/');
 assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local preview URL.');
@@ -57,8 +59,42 @@ const results = await Promise.all([...bannerImages, ...platformImages, ...logoIm
 await Promise.all(routes.slice(1).map(getPage));
 assert.equal(new Set(applicationImages).size, slugs.length * 3, 'All fifteen approved images have distinct URLs.');
 const applicationResults = await Promise.all(applicationImages.map(checkImage));
+
+const brochurePath = new URL('/api/brochure', base);
+const direct = await fetch(brochurePath, { signal: AbortSignal.timeout(15000) });
+assert.equal(direct.status, 405, 'The brochure cannot be fetched directly');
+const privateFile = await fetch(new URL('/private/brochures/ultrafix-brochure.pdf', base), { signal: AbortSignal.timeout(15000) });
+assert.equal(privateFile.status, 404, 'The PDF stays outside the public files');
+const submitBrochure = (fields) => fetch(brochurePath, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(fields),
+  signal: AbortSignal.timeout(15000),
+});
+for (const fields of [{ name: ' ', phone: '+12025550123' }, { name: 'Download Test', phone: '12345' }, { name: 'Download Test', phone: '9999999999' }, { name: 'Download Test', phone: 'Call +12025550123' }]) {
+  const denied = await submitBrochure({ ...fields, marketingConsent: true });
+  assert.equal(denied.status, 422, 'Missing names or invalid phone numbers are rejected');
+  assert.match(denied.headers.get('content-type'), /application\/json/);
+  await denied.text();
+}
+for (const marketingConsent of [undefined, false, 'true']) {
+  const denied = await submitBrochure({ name: 'Download Test', phone: '+12025550123', marketingConsent });
+  assert.equal(denied.status, 422);
+  assert.equal((await denied.json()).field, 'marketingConsent');
+}
+const pdf = await readFile(new URL('../private/brochures/ultrafix-brochure.pdf', import.meta.url));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+for (const phone of ['98450 12345', '+1 (202) 555-0123']) {
+  const download = await submitBrochure({ name: 'Download Test', phone, marketingConsent: true });
+  assert.equal(download.status, 200);
+  assert.equal(download.headers.get('content-type'), 'application/pdf');
+  assert.match(download.headers.get('content-disposition'), /^attachment;/);
+  assert.equal(download.headers.get('cache-control'), 'no-store');
+  assert.equal(sha256(Buffer.from(await download.arrayBuffer())), sha256(pdf));
+}
+
 console.log(JSON.stringify({
   preview: base.origin, contentPages: routes.length, pageStatus: 200,
   bannerImages: bannerImages.length, platformImages: platformImages.length, logoImages: logoImages.length, imageStatus: 200, productGalleries: slugs.length,
-  imagesPerGallery: 4, applicationImages: applicationResults.length, images: [...results, ...applicationResults],
+  imagesPerGallery: 4, applicationImages: applicationResults.length, brochureValidated: true, images: [...results, ...applicationResults],
 }, null, 2));

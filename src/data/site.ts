@@ -11,8 +11,6 @@ const phoneLabels = businessPhones?.length ? businessPhones : ['+91 9969929292',
 
 export const site = {
   name: 'UltraFix™',
-  // Add the approved PDF under public/brochures, then set its public path here.
-  brochureUrl: '',
   phones: phoneLabels.map(label => ({ label, number: label.replace(/[^\d+]/g, '') })),
   email: import.meta.env.PUBLIC_BUSINESS_EMAIL?.trim() || 'info@skylarkgroup.co',
   enquiryEndpoint: optionalHttpUrl(import.meta.env.PUBLIC_ENQUIRY_ENDPOINT),

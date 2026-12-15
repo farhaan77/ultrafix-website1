@@ -8,36 +8,36 @@ The repository root must contain `package.json`, `package-lock.json`, `astro.con
 
 All required photographs, product packaging, code and configuration are included. Build output, installed dependencies, local caches and private environment files are excluded. Render installs dependencies and creates the optimized website from these source files.
 
-## 2. Create a Render Static Site
+## 2. Create a Render Web Service
 
-In the Render Dashboard, select **New > Static Site**, connect the GitHub repository and use these settings:
+Select **New > Web Service** in Render and connect the GitHub repository. The brochure needs a Node.js service to validate submissions and return the PDF. Existing Render Static Sites need a separate Web Service before switching the live address.
 
 | Setting | Value |
 | --- | --- |
-| Name | `ultrafix-client-preview` or another available name |
+| Name | `ultrafix-web` or another available name |
 | Branch | Your uploaded branch, usually `main` |
 | Root Directory | Leave blank |
 | Build Command | `npm ci && npm run build` |
-| Publish Directory | `dist` |
 | Node.js | 24, selected by the included `.node-version` file |
-| Start Command | Not required for a Static Site |
+| Start Command | `npm start` |
 
-Under Environment, set `PUBLIC_INDEX_SITE=false` for the client preview. You can also set `SKIP_INSTALL_DEPS=true`; the build command already installs the locked dependencies.
+Under Environment, set `HOST=0.0.0.0` and `PUBLIC_INDEX_SITE=false` for the client preview. Render supplies the port. Set `SKIP_INSTALL_DEPS=true` to use the locked dependency install in the build command.
 
-Click **Deploy Static Site**. When the deploy succeeds, open the HTTPS `onrender.com` address shown by Render and share that address with the client. This hosted address works independently of your computer and local preview terminal.
+Deploy the Web Service, then open its HTTPS `onrender.com` address. Check the product pages and the brochure form before pointing a custom domain to the new service.
 
 ## Optional: use the included Blueprint
 
-Instead of manually creating the Static Site, select **New > Blueprint**, connect the same repository and use `render.yaml`. It declares the static build settings, Node version, automatic deployment on commits and asset caching.
+To create the Web Service from configuration, select **New > Blueprint** and connect the repository. `render.yaml` declares the Node.js runtime, build and start commands, and deployment behavior.
 
 Use one setup method for this website; there is no need to create both services.
 
 ## Client-preview behavior
 
 - All pages, product filters, galleries, section links, expandable application guides, search and animations are included.
-- Business phone, email and address remain placeholders.
+- The Contact page shows both phone numbers, product guidance and the enquiry form.
 - Enquiries stay in preview mode and are not sent.
-- The preview is excluded from search indexing with metadata and robots rules. This is a shareable website, not a password-protected service.
+- The preview is excluded from search indexing with metadata and robots rules.
+- The brochure requires a name, valid phone number and marketing consent. The site discards the submitted form data after validation.
 - The site automatically uses Render's `RENDER_EXTERNAL_URL` for hosted metadata and sitemap URLs. No localhost URL needs to be entered in Render.
 - Do not add a catch-all rewrite to `/index.html`. Astro builds separate HTML pages for the product, About and Contact routes.
 
@@ -48,8 +48,8 @@ Update the same source repository and push the changes. With auto-deploy enabled
 ## Troubleshooting
 
 - If Render cannot find `package.json`, check that the project files are at the repository root and Root Directory is blank.
-- If you intentionally place all project files in a `website` subfolder, set Root Directory to `website`; keep Publish Directory as `dist`.
+- If the project is in a `website` subfolder, set Root Directory to `website` so the service can locate the brochure.
 - If a build uses an older Node version, set `NODE_VERSION=24` in the Render environment settings and deploy again.
-- Use the Static Site service type. Running `npm run dev` as a Render Web Service is unnecessary for this project.
+- For brochure errors, check the health of the Node.js service and confirm the deployed source includes `private/brochures/ultrafix-brochure.pdf`.
 
-Official references: [Deploy Astro on Render](https://render.com/docs/deploy-astro), [Static Sites](https://render.com/docs/static-sites), [Node.js versions](https://render.com/docs/node-version), [Blueprint reference](https://render.com/docs/blueprint-spec).
+See [Render Web Services](https://render.com/docs/web-services), [Node.js versions](https://render.com/docs/node-version) and the [Blueprint reference](https://render.com/docs/blueprint-spec).

@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import MarketingConsent from './MarketingConsent.astro';
+---
+<dialog id="brochure-dialog" class="site-dialog brochure-dialog" aria-labelledby="brochure-title" aria-describedby="brochure-intro">
+  <div class="brochure-dialog-heading">
+    <h2 id="brochure-title">Download Brochure</h2>
+    <button type="button" class="icon-button dialog-close" aria-label="Close brochure form" data-close-brochure><Icon name="close" /></button>
+  </div>
+  <p id="brochure-intro">Enter your name and phone number to download the PDF.</p>
+  <form action="/api/brochure" method="post" data-brochure-form>
+    <label for="brochure-name">Full name</label>
+    <input id="brochure-name" name="name" autocomplete="name" maxlength="120" required autofocus />
+    <label for="brochure-phone">Phone number</label>
+    <input id="brochure-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="brochure-phone-hint" required />
+    <p id="brochure-phone-hint">For numbers outside India, include the country code, such as +44.</p>
+    <MarketingConsent />
+    <p class="brochure-status" data-brochure-status role="status"></p>
+    <button class="button button-yellow" type="submit" data-brochure-submit>Download PDF <Icon name="download" size={21} /></button>
+  </form>
+</dialog>
+
+<style>
+  .brochure-dialog { max-width: 490px; }
+  .brochure-dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+  .brochure-dialog-heading h2 { font-size: clamp(29px, 6vw, 42px); line-height: 1.05; }
+  .brochure-dialog .dialog-close { flex: none; }
+  #brochure-intro { margin-block: 14px 22px; color: var(--muted); }
+  form { display: grid; }
+  label { margin-bottom: 6px; font-weight: 700; }
+  input:not([type="checkbox"]) { width: 100%; min-height: 46px; margin-bottom: 16px; padding: 10px 12px; border: 1px solid #68777c; border-radius: 3px; color: var(--ink); font-size: 16px; }
+  input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  input[aria-invalid='true'] { border-color: #a01e24; }
+  #brochure-phone { margin-bottom: 6px; }
+  #brochure-phone-hint { color: var(--muted); font-size: 13px; }
+  .brochure-status { color: var(--ink); }
+  .brochure-status:not(:empty) { margin-top: 12px; }
+  .brochure-status[data-error] { color: #a01e24; }
+  form .button { justify-self: stretch; justify-content: space-between; margin-top: 20px; }
+  form .button:disabled { opacity: .7; cursor: wait; }
+</style>
+
+<script>
+  import '../scripts/brochure';
+</script>

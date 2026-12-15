@@ -21,9 +21,7 @@
 .detail-summary + .detail-actions.product-hero-actions { margin-top: 26px; }
 .detail-actions.product-hero-actions .button { justify-content: center; gap: 22px; font-size: 20px; min-height: 51px; }
 .button-brochure { color: var(--ink); background: #fff; border-color: #293a40; }
-.button-brochure:not(:disabled):hover { color: #fff; background: #17262d; }
-.button-brochure:disabled { color: #657176; background: #f6f7f4; border-color: #c9d0cd; }
-.button-brochure:disabled:hover svg { transform: none; }
+.button-brochure:hover { color: #fff; background: #17262d; }
 .detail-intro-note { margin-top: 22px; color: #687176; font-size: 12px; line-height: 1.5; }
 .detail-intro-note a { color: #29383d; text-decoration: underline; text-underline-offset: 3px; }
 .detail-nav { position: sticky; top: var(--header-height); z-index: 20; background: #fff; border-block: 1px solid var(--detail-border); box-shadow: 0 5px 12px #11191d04; }

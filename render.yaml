@@ -1,18 +1,18 @@
 services:
   - type: web
-    name: ultrafix-client-preview
-    runtime: static
+    name: ultrafix-web
+    runtime: node
+    plan: free
     buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    startCommand: npm start
+    healthCheckPath: /
     autoDeployTrigger: commit
     envVars:
+      - key: HOST
+        value: 0.0.0.0
       - key: NODE_VERSION
         value: "24"
       - key: SKIP_INSTALL_DEPS
         value: "true"
       - key: PUBLIC_INDEX_SITE
         value: "false"
-    headers:
-      - path: /_astro/*
-        name: Cache-Control
-        value: public, max-age=31536000, immutable

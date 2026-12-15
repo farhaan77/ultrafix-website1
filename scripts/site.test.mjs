@@ -6,7 +6,7 @@ import path from 'node:path';
 import { Window } from 'happy-dom';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(root, 'dist');
+const dist = path.join(root, 'dist', 'client');
 const expectedSiteUrl = (process.env.PUBLIC_SITE_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim() || '').replace(/\/$/, '');
 const slugs = ['block-jointer', 'ready-mix-plaster', 't-01-tile-adhesive', 't-02-tile-adhesive', 't-03-stone-tile-adhesive'];
 const routes = ['/', '/products/', ...slugs.map(slug => `/products/${slug}/`), '/about/', '/contact/', '/404.html'];
@@ -244,6 +244,16 @@ test('every product has a working gallery, section navigation and enquiry contex
       assert.equal(d.querySelector('.detail-highlights'), null);
       assert.ok(d.querySelector('[data-product-section-link="benefits"]'));
       assert.equal(d.querySelector('#packaging-title').textContent, 'Packaging');
+      d.querySelector('[data-open-brochure]').click();
+      const brochureDialog = d.querySelector('#brochure-dialog');
+      assert.equal(brochureDialog.open, true);
+      assert.ok(brochureDialog.querySelector('input[name="name"][required]'));
+      assert.ok(brochureDialog.querySelector('input[name="phone"][type="tel"][required]'));
+      const brochureConsent = brochureDialog.querySelector('input[name="marketingConsent"]');
+      assert.equal(brochureConsent.required, true);
+      assert.equal(brochureConsent.checked, false);
+      brochureDialog.querySelector('[data-close-brochure]').click();
+      assert.equal(brochureDialog.open, false);
       assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dt')].map(item => item.textContent), ['Pack size', 'Shelf life']);
       const masonryProduct = ['block-jointer', 'ready-mix-plaster'].includes(slug);
       assert.deepEqual([...d.querySelectorAll('.detail-pack-facts dd')].map(item => item.textContent), masonryProduct ? ['40 kg', '6 months'] : ['20 kg', '12 months']);

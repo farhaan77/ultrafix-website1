@@ -1,5 +1,9 @@
 # Website verification
 
+## Brochure download form
+
+All five product pages open a form for the visitor’s name and phone number. The production Node.js preview rejected direct download attempts, blank names and invalid numbers. Valid Indian and international examples returned the exact supplied PDF. The server discards the form details after validation. The production build, all 12 integration tests and the Astro checks passed.
+
 The approved T-03 gallery is now used on all five product pages. Each gallery has four images, arrow controls, touch navigation and an image counter. Removed the old thumbnail lists and visible slide captions. The production build and all 12 integration tests pass, and Astro reports zero diagnostics. All five local galleries and their 15 application images load successfully.
 
 ## T-03 arrow-and-swipe gallery pilot 14 December 2026
