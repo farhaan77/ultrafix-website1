@@ -36,7 +36,7 @@ Use one setup method for this website; there is no need to create both services.
 
 - All pages, product filters, galleries, section links, expandable application guides, search and animations are included.
 - Business phone, email and address remain placeholders.
-- Enquiries stay in preview mode and are not sent.
+- The Contact form sends enquiries through Web3Forms. Set `PUBLIC_ENQUIRY_PREVIEW=true` for a build that previews submissions locally.
 - The preview is excluded from search indexing with metadata and robots rules. This is a shareable website, not a password-protected service.
 - The site automatically uses Render's `RENDER_EXTERNAL_URL` for hosted metadata and sitemap URLs. No localhost URL needs to be entered in Render.
 - Do not add a catch-all rewrite to `/index.html`. Astro builds separate HTML pages for the product, About and Contact routes.

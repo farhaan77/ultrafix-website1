@@ -9,7 +9,16 @@ const preview = !site.enquiryEndpoint;
 ---
 <div class="enquiry-widget" data-enquiry-widget>
   <div data-enquiry-form-view>
-    <form class="enquiry-form" id={id} method="post" action={site.enquiryEndpoint || undefined} data-enquiry-form data-endpoint={site.enquiryEndpoint} data-preview-mode={preview ? 'true' : 'false'}>
+    <form
+      class="enquiry-form"
+      id={id}
+      method="post"
+      action={site.enquiryEndpoint || undefined}
+      data-enquiry-form
+      data-endpoint={site.enquiryEndpoint}
+      data-web3forms-access-key={site.web3FormsAccessKey || undefined}
+      data-preview-mode={preview ? 'true' : 'false'}
+    >
       <div class="form-grid">
         <label for={`${id}-name`}><span>Your Name <b aria-hidden="true">*</b></span><input id={`${id}-name`} name="name" autocomplete="name" maxlength="100" required /></label>
         <label for={`${id}-phone`}><span>Phone Number <b aria-hidden="true">*</b></span><input id={`${id}-phone`} type="tel" name="phone" autocomplete="tel" maxlength="40" required /></label>

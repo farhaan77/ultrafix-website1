@@ -109,7 +109,20 @@ test('all pages have complete metadata, valid links and optimized local assets',
     assert.deepEqual(phoneLinks.map(link => link.textContent), phones);
     assert.deepEqual(phoneLinks.map(link => link.getAttribute('href')), phones.map(phone => `tel:${phone.replace(/[^\d+]/g, '')}`));
     const contactMain = contact.querySelector('.contact-page-main');
-    assert.ok(contactMain.querySelector('#contact-enquiry'));
+    const enquiryForm = contactMain.querySelector('#contact-enquiry');
+    const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+    const overriddenEndpoint = process.env.PUBLIC_ENQUIRY_ENDPOINT?.trim();
+    const expectedEndpoint = process.env.PUBLIC_ENQUIRY_PREVIEW === 'true'
+      ? '' : overriddenEndpoint ? new URL(overriddenEndpoint).href.replace(/\/$/, '') : web3FormsEndpoint;
+    assert.equal(enquiryForm.getAttribute('action') ?? '', expectedEndpoint);
+    const accessKey = enquiryForm.dataset.web3formsAccessKey;
+    if (expectedEndpoint === web3FormsEndpoint) {
+      const overriddenKey = process.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+      if (overriddenKey) assert.equal(accessKey, overriddenKey);
+      else assert.match(accessKey, /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i);
+    } else {
+      assert.equal(accessKey, undefined);
+    }
     assert.ok(contactMain.querySelector('.contact-page-support'));
     const email = process.env.PUBLIC_BUSINESS_EMAIL?.trim() || 'ultrafixsonline@gmail.com';
     const emailSection = phoneLinks[0].closest('.contact-page-detail').nextElementSibling;
@@ -512,7 +525,10 @@ function submitForm(p, form) { form.dispatchEvent(new p.window.Event('submit', {
 
 test('contact form preselects product, validates input and safely previews without sending', async () => {
   let requests = 0;
-  const p = page('/contact/?product=t-02-tile-adhesive', { beforeScripts: w => { w.fetch = async () => { requests++; throw new Error('Preview must not send'); }; } });
+  const p = page('/contact/?product=t-02-tile-adhesive', { beforeScripts: w => {
+    w.document.querySelector('[data-enquiry-form]').dataset.endpoint = '';
+    w.fetch = async () => { requests++; throw new Error('Preview must not send'); };
+  } });
   try {
     const d = p.document;
     const form = d.querySelector('[data-enquiry-form]');
@@ -553,7 +569,9 @@ test('configured form handles failure, retry and duplicate submissions without l
   const calls = [];
   let respond;
   const p = page('/contact/', { beforeScripts: w => {
-    w.document.querySelector('[data-enquiry-form]').dataset.endpoint = 'https://forms.example.test/enquiry';
+    const { dataset } = w.document.querySelector('[data-enquiry-form]');
+    dataset.endpoint = 'https://forms.example.test/enquiry';
+    delete dataset.web3formsAccessKey;
     w.fetch = async (url, options) => { calls.push({ url, options }); return new Promise(resolve => { respond = resolve; }); };
   } });
   try {
@@ -604,6 +622,7 @@ test('configured form handles failure, retry and duplicate submissions without l
     assert.equal(payload.enquiryType, undefined);
     assert.equal(payload.source, '/contact/');
     assert.equal(payload.company_website, undefined);
+    assert.equal(payload.access_key, undefined);
     respond({ ok: true });
     await tick();
     assert.equal(p.document.querySelector('[data-enquiry-preview]').hidden, false);
@@ -612,6 +631,43 @@ test('configured form handles failure, retry and duplicate submissions without l
     assert.equal(form.elements.namedItem('marketingConsent').checked, false);
     assert.equal(products.every(choice => choice.checked), true);
     assert.equal(allProducts.indeterminate, false);
+    assert.deepEqual(p.errors, []);
+  } finally { await p.close(); }
+});
+
+test('Web3Forms receives the enquiry and the form waits for a success acknowledgement', async () => {
+  const calls = [];
+  const endpoint = 'https://api.web3forms.com/submit';
+  const testKey = '11111111-1111-4111-8111-111111111111';
+  const p = page('/contact/', { beforeScripts: w => {
+    const { dataset } = w.document.querySelector('[data-enquiry-form]');
+    dataset.endpoint = endpoint;
+    dataset.web3formsAccessKey = testKey;
+    w.fetch = async (url, options) => {
+      calls.push({ url, options });
+      return { ok: true, json: async () => ({ success: calls.length === 2 }) };
+    };
+  } });
+  try {
+    const form = fillForm(p);
+    submitForm(p, form);
+    await tick();
+    assert.match(form.querySelector('[data-form-status]').textContent, /could not be sent/);
+    assert.equal(form.elements.namedItem('name').value, 'Demo Client');
+    submitForm(p, form);
+    await tick();
+    assert.deepEqual(calls.map(call => call.url), [endpoint, endpoint]);
+    const payload = JSON.parse(calls[1].options.body);
+    assert.equal(payload.access_key, testKey);
+    assert.equal(payload.subject, 'New UltraFix™ website enquiry');
+    assert.equal(payload.email, 'demo@example.com');
+    assert.equal(payload.phone, '+1 202 555 0123');
+    assert.equal(payload.product, 'All');
+    assert.equal(payload.marketingConsent, true);
+    assert.ok(payload.message.includes('Please advise'));
+    assert.equal(payload.source, '/contact/');
+    assert.equal(p.document.querySelector('[data-enquiry-preview]').hidden, false);
+    assert.match(p.document.querySelector('[data-result-message]').textContent, /message has been sent/);
     assert.deepEqual(p.errors, []);
   } finally { await p.close(); }
 });

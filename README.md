@@ -1,6 +1,6 @@
 # UltraFix website
 
-Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. All five product pages include supplied product information with consistent headings, specification tables and application guidance. Source-review notes are retained internally; product pages and cards omit disclaimer badges and approval notices as requested. Enquiries use preview mode until a delivery endpoint is configured.
+Complete website for client review, built with Astro, TypeScript, Tailwind CSS, custom CSS and GSAP. All five product pages include supplied product information with consistent headings, specification tables and application guidance. Source-review notes are retained internally; product pages and cards omit disclaimer badges and approval notices as requested. The Contact form submits enquiries through Web3Forms.
 
 For a shareable hosted client preview, see `RENDER-DEPLOYMENT.md`. The included `render.yaml` and `.node-version` configure a Render Static Site. Render's assigned URL is detected automatically at build time.
 
@@ -92,11 +92,11 @@ Product pages have a Download Brochure button below the enquiry action. It is di
 
 ## Connecting real enquiries
 
-Copy `.env.example` to `.env` and set `PUBLIC_ENQUIRY_ENDPOINT` to an HTTPS form-service endpoint that accepts JSON with `name`, `email`, `phone`, `product`, `message`, `marketingConsent`, and `source` fields. The `product` string contains `All` when every option is selected, a comma-separated list for a subset, or an empty string when the checklist is cleared. Require the boolean value `true` for `marketingConsent`. The endpoint must support the website origin through CORS and return a successful HTTP status only when the enquiry is accepted. Set `PUBLIC_BUSINESS_PHONE` to override the phone links and `PUBLIC_BUSINESS_EMAIL` to update the email on the Contact page and in the site's organization metadata.
+The Contact form uses the supplied public Web3Forms access key and sends enquiries to the notification inbox configured for that key. Confirm that the Web3Forms form is set to deliver to `farhaan786in@gmail.com`. Set `PUBLIC_WEB3FORMS_ACCESS_KEY` to use a different Web3Forms form, or set `PUBLIC_ENQUIRY_PREVIEW=true` to preview enquiries without sending email.
 
-The form requires a phone number and provides validation, a honeypot, duplicate-submit protection, a timeout, error recovery and a success state. Configure server-side validation, spam protection and rate limiting with the chosen service. Keep private delivery credentials on the service; `PUBLIC_` variables are included in the browser build.
+The payload contains `name`, `email`, `phone`, `product`, `message`, `marketingConsent`, and `source`. The `product` string contains `All` when every option is selected, a comma-separated list for a subset, or an empty string when the checklist is cleared. Set `PUBLIC_ENQUIRY_ENDPOINT` to use another HTTPS form service. That service must accept JSON, allow requests from the website through CORS, and validate the required fields and affirmative consent. Keep private service credentials outside `PUBLIC_` variables, which are included in the browser build.
 
-An empty endpoint enables preview mode. The form explicitly states that messages are not sent.
+Set `PUBLIC_BUSINESS_PHONE` to override the phone links and `PUBLIC_BUSINESS_EMAIL` to update the email shown on the Contact page and in the organization metadata.
 
 ## Public launch when requested
 
