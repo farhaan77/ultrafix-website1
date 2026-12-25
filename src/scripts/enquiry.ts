@@ -7,6 +7,7 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
   const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
   const label = form.querySelector<HTMLElement>('[data-submit-label]');
   const endpoint = form.dataset.endpoint ?? '';
+  const web3FormsAccessKey = form.dataset.web3formsAccessKey;
   const preview = !endpoint;
   let pending = false;
   if (submit) submit.disabled = false;
@@ -88,11 +89,22 @@ document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach(form =
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
+      const payload = {
+        ...data,
+        marketingConsent: fields.get('marketingConsent') === 'yes',
+        source: window.location.pathname,
+        ...(web3FormsAccessKey && {
+          access_key: web3FormsAccessKey,
+          subject: 'New UltraFix™ website enquiry',
+          from_name: 'UltraFix™ Website',
+        }),
+      };
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, marketingConsent: fields.get('marketingConsent') === 'yes', source: window.location.pathname }), signal: controller.signal,
+        body: JSON.stringify(payload), signal: controller.signal,
       });
       if (!response.ok) throw new Error('Submission failed');
+      if (web3FormsAccessKey && (await response.json()).success !== true) throw new Error('Submission rejected');
       showResult(data, true);
     } catch {
       if (status) status.textContent = 'Your enquiry could not be sent. Your message is still here; please try again.';

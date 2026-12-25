@@ -35,7 +35,7 @@ Use one setup method for this website; there is no need to create both services.
 
 - All pages, product filters, galleries, section links, expandable application guides, search and animations are included.
 - The Contact page shows both phone numbers, an email link, product guidance and the enquiry form.
-- Enquiries stay in preview mode and are not sent.
+- The Contact form sends enquiries through Web3Forms. Set `PUBLIC_ENQUIRY_PREVIEW=true` for a build that previews submissions locally.
 - The preview is excluded from search indexing with metadata and robots rules.
 - The brochure requires a name, valid phone number and marketing consent. The site discards the submitted form data after validation.
 - The site automatically uses Render's `RENDER_EXTERNAL_URL` for hosted metadata and sitemap URLs. No localhost URL needs to be entered in Render.
